@@ -43,6 +43,7 @@ interface PortalFileUploadProps {
   onChange: (fileList: UploadedFile[]) => void;
   onUploadStart: (upload: Promise<void>) => void;
   onUploadEnd: (upload: Promise<void>) => void;
+  getClearCount: () => number;
   informatieobjecttype?: string;
   getBeschrijving?: () => string | undefined;
   initialValue?: UploadedFile[];
@@ -58,6 +59,7 @@ const PortalFileUpload = ({
   onChange,
   onUploadStart,
   onUploadEnd,
+  getClearCount,
   informatieobjecttype,
   getBeschrijving,
   initialValue = [],
@@ -102,6 +104,7 @@ const PortalFileUpload = ({
     );
 
   const uploadFile = (file: File) => {
+    const clearCountAtUploadStart = getClearCount();
     const restUri = sessionStorage.getItem("REST_URI");
     const uploadLink = `${restUri}/taak/${taakId}/document/content`;
     setErrorMessageId(null);
@@ -140,6 +143,7 @@ const PortalFileUpload = ({
       .then(async (response) => {
         if (!response.ok) {
           const errorResponse = await response.json().catch(() => null);
+          if (clearCountAtUploadStart !== getClearCount()) return;
           handleError(
             tempId,
             errorResponse?.error === "BESCHRIJVING_TOO_LONG"
@@ -150,6 +154,8 @@ const PortalFileUpload = ({
         }
 
         const jsonResponse = await response.json();
+        if (clearCountAtUploadStart !== getClearCount()) return;
+
         if (typeof jsonResponse?.url !== "string" || !jsonResponse.url.trim()) {
           handleError(tempId);
           return;
@@ -172,6 +178,8 @@ const PortalFileUpload = ({
         );
       })
       .catch(() => {
+        if (clearCountAtUploadStart !== getClearCount()) return;
+
         handleError(tempId);
       });
 
@@ -234,6 +242,7 @@ const FieldComponent = Components.components.field;
 class FormIoUploader extends FieldComponent {
   private reactRoot: Root | null;
   private pendingUploads = new Set<Promise<void>>();
+  private clearCount = 0;
   static globalOidcToken = "";
 
   constructor(component: any, options: any, data: any) {
@@ -323,7 +332,11 @@ class FormIoUploader extends FieldComponent {
     return typeof value === "string" && value.trim() ? value : undefined;
   };
 
+  getClearCount = () => this.clearCount;
+
   deleteValue() {
+    // Ignore results from uploads started before the field was cleared.
+    this.clearCount++;
     super.deleteValue();
     this.pendingUploads?.forEach(this.onUploadEndHandler);
   }
@@ -354,6 +367,7 @@ class FormIoUploader extends FieldComponent {
           onChange={this.onChangeHandler}
           onUploadStart={this.onUploadStartHandler}
           onUploadEnd={this.onUploadEndHandler}
+          getClearCount={this.getClearCount}
           informatieobjecttype={this.component.informatieobjecttype || ""}
           getBeschrijving={this.getBeschrijving}
           initialValue={this.dataValue}
