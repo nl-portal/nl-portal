@@ -31,6 +31,7 @@ import org.springframework.http.HttpStatus
 import org.springframework.web.server.ResponseStatusException
 import java.util.UUID
 import nl.nlportal.openproduct.client.domain.OpenProductActieDmnMapping
+import nl.nlportal.openproduct.client.domain.OpenProductActieType
 
 class OpenProductDmnService(
     val openProductDmnClient: OpenProductDmnClient,
@@ -44,7 +45,11 @@ class OpenProductDmnService(
     suspend fun getProductDecision(
         product: OpenProductProduct,
     ): List<Map<String, OpenProductDmnResponse>> {
-        val acties = openProductService.getProductActies(product.producttype.uuid)
+        val acties =
+            openProductService.getProductActies(
+                productTypeId = product.producttype.uuid,
+                type = OpenProductActieType.DMN,
+            )
 
         val decisions = mutableListOf<Map<String, OpenProductDmnResponse>>()
 
@@ -89,6 +94,7 @@ class OpenProductDmnService(
             openProductService.getProductActies(
                 productTypeId = product.producttype.uuid,
                 naam = naam,
+                type = OpenProductActieType.DMN,
             )
         if (actie.isEmpty()) {
             logger.warn { NO_ACTIES_FOUND_BY_NAME + naam }
@@ -202,7 +208,5 @@ class OpenProductDmnService(
             "Could not found product with id: "
         const val SOURCE_MAPPING_FAILED: String =
             "Source mapping failed for DMN, check mapping of actie: "
-        const val ACTIE_MAPPING_KEY_STATIC: String = "static"
-        const val ACTIE_MAPPING_KEY_PRODUCT: String = "product"
     }
 }

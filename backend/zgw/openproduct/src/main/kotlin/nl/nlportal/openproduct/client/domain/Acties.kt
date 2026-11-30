@@ -67,8 +67,8 @@ data class OpenProductDmnVariable(
     val type: OpenProductDmnVariableType,
 )
 
-data class OpenProductProductVariable(
-    val product: Map<String, Any>,
+data class OpenProductActieFormApiVariable(
+    val product: Map<String, String>,
 )
 
 enum class OpenProductDmnVariableType(
@@ -112,6 +112,9 @@ enum class OpenProductActieType(
     DMN("dmn"),
     FORMULIER("formulier"),
     API("api"),
+    ;
+
+    override fun toString() = this.value
 }
 
 interface OpenProductActieMapping
@@ -126,13 +129,13 @@ data class OpenProductActieDmnMapping(
 @JsonIgnoreProperties(ignoreUnknown = true)
 @JsonInclude(JsonInclude.Include.NON_NULL)
 data class OpenProductActieFormMapping(
-    val variabelen: OpenProductProductVariable,
+    val variabelen: OpenProductActieFormApiVariable,
 ) : OpenProductActieMapping
 
 @JsonIgnoreProperties(ignoreUnknown = true)
 @JsonInclude(JsonInclude.Include.NON_NULL)
 data class OpenProductActieApiMapping(
-    val variabelen: OpenProductProductVariable,
+    val variabelen: OpenProductActieFormApiVariable,
 ) : OpenProductActieMapping
 
 enum class OpenProductActiesFilters(
@@ -149,6 +152,7 @@ enum class OpenProductActiesFilters(
     PRODUCTTYPE_NAAM("producttype__naam"),
     PRODUCTTYPE_UUID("producttype__uuid"),
     UNIFORM_PRODUCT_NAAM("uniforme_product_naam"),
+    TYPE("type"),
     ;
 
     override fun toString() = this.value

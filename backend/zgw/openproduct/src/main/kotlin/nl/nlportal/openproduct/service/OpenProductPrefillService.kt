@@ -16,6 +16,7 @@
 package nl.nlportal.openproduct.service
 
 import com.github.wnameless.json.unflattener.JsonUnflattener
+import com.jayway.jsonpath.JsonPath
 import io.github.oshai.kotlinlogging.KotlinLogging
 import java.time.LocalDate
 import java.time.format.DateTimeFormatter
@@ -28,6 +29,9 @@ import nl.nlportal.commonground.authentication.CommonGroundAuthentication
 import nl.nlportal.core.util.CoreUtils
 import nl.nlportal.core.util.Mapper
 import nl.nlportal.openproduct.autoconfigure.OpenProductModuleConfiguration.OpenProductConfigurationProperties.OpenProductPrefillConfigurationProperties
+import nl.nlportal.openproduct.client.domain.OpenProductActieDmnMapping
+import nl.nlportal.openproduct.client.domain.OpenProductActieFormMapping
+import nl.nlportal.openproduct.client.domain.OpenProductActieType
 import nl.nlportal.openproduct.client.domain.OpenProductActiesFilters
 import nl.nlportal.openproduct.client.domain.OpenProductPrefillObject
 import nl.nlportal.openproduct.client.domain.OpenProductPrefillObjectIdentificatie
@@ -67,25 +71,37 @@ class OpenProductPrefillService(
             listOf<Pair<OpenProductActiesFilters, Any>>(
                 OpenProductActiesFilters.NAAM to naam,
                 OpenProductActiesFilters.PRODUCTTYPE_UUID to product.producttype.uuid,
+                OpenProductActiesFilters.TYPE to OpenProductActieType.FORMULIER.toString(),
             )
-        val acties =
+        val actie =
             openProductService
                 .getActies(
                     pageNumber = 1,
                     pageSize = 1,
                     extraSearchVariables = searchVariables,
                 ).results
+                .firstOrNull()
 
-        if (acties.isEmpty()) {
-            throw ResponseStatusException(HttpStatus.BAD_REQUEST, "Prefill actie kan niet gevonden worden voor$naam")
+        if (actie == null) {
+            throw ResponseStatusException(HttpStatus.BAD_REQUEST, "Prefill actie kan niet gevonden worden voor $naam")
         }
 
-        val prefillData = mutableMapOf<String, Any>()
-        prefillData.put(PRODUCT_UUID, productId.toString())
+        val prefillMapping =
+            actie.mapping as? OpenProductActieFormMapping ?: throw ResponseStatusException(
+                HttpStatus.BAD_REQUEST,
+                "Prefill actie mapping kan niet gevonden worden voor $naam",
+            )
+
+        val prefillData =
+            mapPrefillVariables(
+                variables = prefillMapping.variabelen.product,
+                source = Mapper.get().writeValueAsString(product),
+            ).toMutableMap()
+        prefillData[PRODUCT_UUID] = productId.toString()
         val json = JsonUnflattener.unflatten(prefillData)
         return hashAndCreateObject(
             json = json,
-            formulierUrl = acties[0].url,
+            formulierUrl = actie.url,
             authentication = authentication,
         )
     }
@@ -121,6 +137,27 @@ class OpenProductPrefillService(
             hash = hash,
             formulierUrl = formulierUrl,
         )
+    }
+
+    /**
+     * Map the prefill mapping from the source
+     *
+     */
+    private fun mapPrefillVariables(
+        variables: Map<String, String>,
+        source: String,
+    ): Map<String, Any> {
+        val inputJsonPath = JsonPath.parse(source)
+        val mapped = mutableMapOf<String, Any>()
+        variables.forEach { (k, v) ->
+            try {
+                mapped.put(k, inputJsonPath.read<Any>(v))
+            } catch (ex: Exception) {
+                logger.warn { "Problem with parsing variables: ${ex.message}" }
+            }
+        }
+
+        return mapped
     }
 
     /**
