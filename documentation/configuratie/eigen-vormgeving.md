@@ -21,11 +21,14 @@ Een voorbeeld van een design token:
 
 Hiermee wordt de kleur van de header bar ingesteld op #03801f.
 
+Zonder Configuration Panel zet je logo en stijl met `nl-portal.frontend.theme.logo` en `nl-portal.frontend.theme.style`
+(env: `NLPORTAL_FRONTEND_THEME_LOGO`, `NLPORTAL_FRONTEND_THEME_STYLE`); zie [Frontend-features](frontend-features.md).
+
 Zie de [Configuration Panel](configuration-panel.md) pagina voor het opzetten van het Configuration Panel.
 
 ## Een thema activeren met een theme class
 
-Een NL Design System-thema wordt geactiveerd met een class op het root-element. Zet de feature-eigenschap `nl-portal.config.features.properties.theme-class` (env: `NLPORTAL_CONFIG_FEATURES_PROPERTIES_THEMECLASS`) op de naam van je thema, bijvoorbeeld `denhaag-theme`. De frontend plaatst die class op het `<html>`-element, conform de [NL Design System-richtlijn](https://nldesignsystem.nl/handboek/developer/thema-maken/) dat de theme class op `<html>` (of `<body>`) hoort, zodat de token-overrides in het hele document doorwerken.
+Een NL Design System-thema wordt geactiveerd met een class op het root-element. Zet de eigenschap `nl-portal.frontend.properties.theme-class` (env: `NLPORTAL_FRONTEND_PROPERTIES_THEMECLASS`) op de naam van je thema, bijvoorbeeld `denhaag-theme`. De frontend plaatst die class op het `<html>`-element, conform de [NL Design System-richtlijn](https://nldesignsystem.nl/handboek/developer/thema-maken/) dat de theme class op `<html>` (of `<body>`) hoort, zodat de token-overrides in het hele document doorwerken.
 
 Dit staat los van de CSS-editor hierboven: die injecteert je token-overrides rechtstreeks. Schrijf die overrides op `:root` als je geen benoemd thema gebruikt; `theme-class` is alleen nodig wanneer je CSS onder een thema-class is gescoped.
 
@@ -43,4 +46,4 @@ Als je de vormgeving wilt beheren in versiebeheer of meer controle nodig hebt, k
 
 Ga naar het bestand `frontend/packages/app/src/styles/nl-portal-design-tokens.css` en voeg je eigen designtokens toe die de standaard waardes overschrijven. Bouw vervolgens je eigen images met `RUN_MODE=local docker compose --profile zgw --profile haalcentraal up -d --build`.
 
-Zie [Opzetten NL Portal](opzetten-nl-portal.md) voor meer informatie over het forken en bouwen van eigen images.
+Zie [Ontwikkelomgeving](ontwikkelomgeving.md) voor meer informatie over het bouwen van eigen images.

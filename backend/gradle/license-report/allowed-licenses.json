@@ -134,6 +134,10 @@
             "moduleName": "org.antlr:ST4"
         },
         {
+            "moduleLicense": "FSL-1.1-ALv2",
+            "moduleName": "org.liquibase:liquibase-core"
+        },
+        {
             "moduleLicense": "\n                Dual license consisting of the CDDL v1.1 and GPL v2\n            ",
             "moduleVersion": "1.0.4",
             "moduleName": "org.glassfish:javax.json"

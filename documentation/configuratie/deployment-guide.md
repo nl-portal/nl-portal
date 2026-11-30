@@ -43,25 +43,14 @@ NLPORTAL_CONFIG_ZAKENAPI_PROPERTIES_CLIENTID=nl-portal
 NLPORTAL_CONFIG_ZAKENAPI_PROPERTIES_SECRET=<secret>
 ```
 
-**Let op:** de zaken-functionaliteit vereist dat de Zaken API, Catalogi API én Open Object modules alle drie enabled zijn.
+**Let op:** de zaken-functionaliteit vereist dat de Zaken API, Catalogi API én Objecten API modules alle drie enabled zijn. Elke functionaliteit en bouwsteen beschrijft zijn properties op zijn eigen pagina onder [Functionaliteiten](../functionaliteiten/overzicht.md).
 
 Alle module properties, inclusief de optionele, zijn met inline documentatie te vinden in `docker-compose/imports/backend.env` in de monorepo.
 
 ### Frontend features
 
-De frontend haalt zijn feature-toggles en -eigenschappen op via `GET /api/public/frontend`, gevuld vanuit `nl-portal.frontend` op de backend. Deze volgen dezelfde relaxed-binding naamconventie, bijvoorbeeld `NLPORTAL_FRONTEND_TOGGLES_OVERVIEWMAINTENANCEALERTENABLED=true`.
-
-- `nl-portal.frontend.toggles.*` — booleans, zoals `messageCountEnabled`, `casesPartialSearchEnabled`, `openProductEnabled`, `casesResultExplanationEnabled`, `myInhabitantCountEnabled`, `casesContactMomentsEnabled`, `overviewIntroEnabled`, `overviewMaintenanceAlertEnabled`.
-- `nl-portal.frontend.properties.*` — waarden, zoals `messageCountPollingInterval`, `overviewCurrentCasesPreviewLength`, `overviewCurrentTasksPreviewLength`, `themeClass`, de `overviewMaintenanceAlert{Title,Text}{Nl,En}` teksten en de BRP/adres-URL's.
-
-De onderhoudsmelding op de overzichtspagina zet je bijvoorbeeld aan met:
-
-```shell
-NLPORTAL_FRONTEND_TOGGLES_OVERVIEWMAINTENANCEALERTENABLED=true
-NLPORTAL_FRONTEND_PROPERTIES_OVERVIEWMAINTENANCEALERTTITLENL=Onderhoud
-NLPORTAL_FRONTEND_PROPERTIES_OVERVIEWMAINTENANCEALERTTEXTNL=Deze omgeving is tijdelijk in onderhoud.
-```
-
-Zie [Eigen vormgeving](eigen-vormgeving.md) voor `themeClass` en theming.
+De frontend haalt zijn feature-toggles en -eigenschappen op via `GET /api/public/frontend`, gevuld vanuit
+`nl-portal.frontend` op de backend (env `NLPORTAL_FRONTEND_*`). Zie [Frontend-features](frontend-features.md) voor alle
+instellingen.
 
 Zie de [Keycloak configuratie](keycloak.md) pagina voor het instellen van de bijbehorende clients in Keycloak. Kies daar ook de variant van de token exchange: [standard (v2)](keycloak-token-exchange-v2.md) voor nieuwe omgevingen, of [legacy (v1)](keycloak-token-exchange-v1.md) — de standaardwaarde — voor bestaande.

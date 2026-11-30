@@ -2,49 +2,57 @@
 
 * [Welkom bij NL Portal](README.md)
 
-## Fundamentals
+## Over NL Portal
 
-* [Wat is NL Portal](fundamentals/wat-is-nl-portal.md)
-* [Architectuur](fundamentals/architectuur/README.md)
-    * [5-lagenmodel](fundamentals/architectuur/5-lagenmodel.md)
-    * [Integraties](fundamentals/architectuur/integraties/README.md)
-        * [Zaak](fundamentals/architectuur/integraties/zaak.md)
-        * [Mijn gegevens](fundamentals/architectuur/integraties/mijn-gegevens.md)
-        * [Product](fundamentals/architectuur/integraties/product.md)
-    * [Patronen](fundamentals/architectuur/patronen/README.md)
-        * [Verzoek](fundamentals/architectuur/patronen/verzoek.md)
-        * [Externe Taak](fundamentals/architectuur/patronen/externe-taak.md)
-    * [Authentication en authorization](fundamentals/architectuur/authentication-en-authorization.md)
-* [Features](features/features.md)
-* [Document filtering](features/document-filtering/document-filtering.md)
-* [Open source](fundamentals/open-source.md)
+* [Wat is NL Portal](over-nl-portal/wat-is-nl-portal.md)
+* [Architectuur](over-nl-portal/architectuur/README.md)
+    * [5-lagenmodel](over-nl-portal/architectuur/5-lagenmodel.md)
+    * [Authenticatie en autorisatie](over-nl-portal/architectuur/authentication-en-authorization.md)
+    * [Patronen](over-nl-portal/architectuur/patronen/README.md)
+        * [Verzoek](over-nl-portal/architectuur/patronen/verzoek.md)
+* [Open source](over-nl-portal/open-source.md)
+* [Impressies](over-nl-portal/impressies.md)
+
+## Functionaliteiten
+
+* [Overzicht](functionaliteiten/overzicht.md)
+* [Zaken](functionaliteiten/zaken.md)
+* [Taken](functionaliteiten/taken.md)
+* [Berichten](functionaliteiten/berichten.md)
+* [Producten](functionaliteiten/producten.md)
+* [Formulieren](functionaliteiten/formulieren.md)
+* [Mijn gegevens](functionaliteiten/mijn-gegevens.md)
+* [Contactgegevens](functionaliteiten/contactgegevens.md)
+* [Integraties en bouwstenen](functionaliteiten/integraties-en-bouwstenen/README.md)
+    * [Zaken API](functionaliteiten/integraties-en-bouwstenen/zaken-api.md)
+    * [Catalogi API](functionaliteiten/integraties-en-bouwstenen/catalogi-api.md)
+    * [Documenten API](functionaliteiten/integraties-en-bouwstenen/documenten-api.md)
+    * [Besluiten API](functionaliteiten/integraties-en-bouwstenen/besluiten-api.md)
+    * [Objecten API](functionaliteiten/integraties-en-bouwstenen/objecten-api.md)
+    * [Betalingen](functionaliteiten/integraties-en-bouwstenen/betalingen.md)
+    * [Virusscan](functionaliteiten/integraties-en-bouwstenen/virusscan.md)
+    * [Verificatie](functionaliteiten/integraties-en-bouwstenen/verificatie.md)
+    * [Machtigingsdienst](functionaliteiten/integraties-en-bouwstenen/machtigingsdienst.md)
 
 ## Configuratie
 
-* [Opzetten NL Portal](configuratie/opzetten-nl-portal.md)
-* [Module Dependency Guide](configuratie/module-dependency-guide.md)
+* [Aan de slag](configuratie/aan-de-slag.md)
+    * [Opzetten NL Portal](configuratie/opzetten-nl-portal.md)
+    * [Ontwikkelomgeving](configuratie/ontwikkelomgeving.md)
+* [Basisconfiguratie](configuratie/basisconfiguratie.md)
+    * [Deployment guide](configuratie/deployment-guide.md)
+    * [Keycloak](configuratie/keycloak.md)
+        * [Standard token exchange (v2)](configuratie/keycloak-token-exchange-v2.md)
+        * [Legacy token exchange (v1)](configuratie/keycloak-token-exchange-v1.md)
+    * [Database](configuratie/database.md)
+    * [Beveiliging](configuratie/beveiliging/README.md)
+        * [Actuator](configuratie/beveiliging/actuator.md)
+    * [Connectiviteit](configuratie/connectiviteit.md)
+    * [Frontend-features](configuratie/frontend-features.md)
 * [Configuration Panel](configuratie/configuration-panel.md)
-  * [Versleuteling](configuratie/configuration-panel-versleuteling.md)
+    * [Versleuteling](configuratie/configuration-panel-versleuteling.md)
 * [Eigen vormgeving](configuratie/eigen-vormgeving.md)
-* [Connectiviteit](configuratie/connectiviteit.md)
-* [Deployment guide](configuratie/deployment-guide.md)
-* [Beveiliging](configuratie/beveiliging/README.md)
-  * [Actuator](configuratie/beveiliging/actuator.md)
-* [Keycloak configuratie](configuratie/keycloak.md)
-  * [Standard token exchange (v2)](configuratie/keycloak-token-exchange-v2.md)
-  * [Legacy token exchange (v1)](configuratie/keycloak-token-exchange-v1.md)
-
-## Support en resources
-
-* [Best practices](support-en-resources/best-practices.md)
-* [Community en support](support-en-resources/community-en-support.md)
-* [Repositories](support-en-resources/repositories.md)
-* [Impressies](support-en-resources/impressies.md)
-
-## Product management
-
-* [Governance](product-management/governance.md)
-* [Roadmap](product-management/roadmap.md)
+* [Module afhankelijkheden](configuratie/module-dependency-guide.md)
 
 ## Release notes
 
@@ -52,6 +60,18 @@
 * 4.x.x
     * [4.0.0](release-notes/4.x.x/4.0.0/release-notes.md)
 
-## Contributing to NL portal
+## Support
 
-* [Contributing to NL portal](contributing/contributing.md)
+* [Community en support](support/community-en-support.md)
+* [Best practices](support/best-practices.md)
+
+## Product management
+
+* [Governance](product-management/governance.md)
+* [Roadmap](product-management/roadmap.md)
+
+## Bijdragen
+
+* [Bijdragen aan NL Portal](bijdragen/bijdragen-aan-nl-portal.md)
+* [Repositories](bijdragen/repositories.md)
+* [Documentatie schrijven](bijdragen/documentatie-schrijven.md)
