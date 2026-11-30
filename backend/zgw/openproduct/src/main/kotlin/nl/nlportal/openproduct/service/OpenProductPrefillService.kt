@@ -21,15 +21,12 @@ import io.github.oshai.kotlinlogging.KotlinLogging
 import java.time.LocalDate
 import java.time.format.DateTimeFormatter
 import java.util.UUID
-import kotlin.Any
-import kotlin.Pair
 import nl.nlportal.commonground.authentication.BedrijfAuthentication
 import nl.nlportal.commonground.authentication.BurgerAuthentication
 import nl.nlportal.commonground.authentication.CommonGroundAuthentication
 import nl.nlportal.core.util.CoreUtils
 import nl.nlportal.core.util.Mapper
 import nl.nlportal.openproduct.autoconfigure.OpenProductModuleConfiguration.OpenProductConfigurationProperties.OpenProductPrefillConfigurationProperties
-import nl.nlportal.openproduct.client.domain.OpenProductActieDmnMapping
 import nl.nlportal.openproduct.client.domain.OpenProductActieFormMapping
 import nl.nlportal.openproduct.client.domain.OpenProductActieType
 import nl.nlportal.openproduct.client.domain.OpenProductActiesFilters
@@ -37,7 +34,6 @@ import nl.nlportal.openproduct.client.domain.OpenProductPrefillObject
 import nl.nlportal.openproduct.client.domain.OpenProductPrefillObjectIdentificatie
 import nl.nlportal.openproduct.client.domain.OpenProductPrefillObjectIdentificatieType
 import nl.nlportal.openproduct.client.domain.OpenProductPrefillResponse
-import nl.nlportal.openproduct.client.domain.OpenProductProductenFilters
 import nl.nlportal.zgw.objectenapi.client.ObjectsApiClient
 import nl.nlportal.zgw.objectenapi.domain.CreateObjectsApiObjectRequest
 import nl.nlportal.zgw.objectenapi.domain.CreateObjectsApiObjectRequestRecord
@@ -86,18 +82,19 @@ class OpenProductPrefillService(
             throw ResponseStatusException(HttpStatus.BAD_REQUEST, "Prefill actie kan niet gevonden worden voor $naam")
         }
 
-        val prefillMapping =
-            actie.mapping as? OpenProductActieFormMapping ?: throw ResponseStatusException(
-                HttpStatus.BAD_REQUEST,
-                "Prefill actie mapping kan niet gevonden worden voor $naam",
-            )
-
-        val prefillData =
-            mapPrefillVariables(
-                variables = prefillMapping.variabelen.product,
-                source = Mapper.get().writeValueAsString(product),
-            ).toMutableMap()
+        val prefillData = mutableMapOf<String, Any>()
         prefillData[PRODUCT_UUID] = productId.toString()
+        val prefillMapping = actie.mapping as? OpenProductActieFormMapping
+
+        if (prefillMapping != null) {
+            prefillData.putAll(
+                mapPrefillVariables(
+                    variables = prefillMapping.variabelen.product,
+                    source = Mapper.get().writeValueAsString(product),
+                ),
+            )
+        }
+
         val json = JsonUnflattener.unflatten(prefillData)
         return hashAndCreateObject(
             json = json,
