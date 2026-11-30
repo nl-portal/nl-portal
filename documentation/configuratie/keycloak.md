@@ -2,7 +2,7 @@
 
 NL Portal gebruikt Keycloak voor de authenticatie van gebruikers. Deze pagina beschrijft alle vereisten om een Keycloak in te richten voor gebruik met de NL Portal: de clients, de token exchange, gebruikersattributen en claims.
 
-Deze documentatie beschrijft de **burger flow** (gebruiker met BSN, ingelogd via DigiD) en de **generieke gebruikersflow** (Keycloak gebruiker zonder BSN of KVK). Voor overige flows, zoals bedrijven (eHerkenning) en machtigingen, verwijzen we naar de broncode of [support](../support-en-resources/community-en-support.md). Zie [Overige flows](#overige-flows).
+Deze documentatie beschrijft de **burger flow** (gebruiker met BSN, ingelogd via DigiD) en de **generieke gebruikersflow** (Keycloak gebruiker zonder BSN of KVK). Voor overige flows, zoals bedrijven (eHerkenning) en machtigingen, verwijzen we naar de broncode of [support](../support/community-en-support.md). Zie [Overige flows](#overige-flows).
 
 ## Token exchange
 
@@ -37,13 +37,13 @@ De volledige inrichting per variant staat op de [v2-pagina](keycloak-token-excha
 
 De koppeling met de backend verloopt in beide gevallen via dezelfde environment variabelen van de app image (zie ook de [Deployment guide](deployment-guide.md)):
 
-| Variabele | Betekenis |
-| --------- | --------- |
-| `JWKS_URI` | Wijst de backend naar het realm waarmee hij tokens valideert: `<keycloak-url>/realms/<realm>/protocol/openid-connect/certs`. Draait je Keycloak onder een pad (zoals de demo-omgeving, met `KC_HTTP_RELATIVE_PATH=/auth`), neem dat pad dan mee: `<keycloak-url>/auth/realms/<realm>/protocol/openid-connect/certs`. |
-| `KEYCLOAK_TOKEN_EXCHANGE_VERSION` | `v1` of `v2`. Standaard `v1`. |
-| `KEYCLOAK_CLIENT_ID` | Client id van de m2m (backend) client |
-| `KEYCLOAK_CLIENT_SECRET` | Secret van de m2m (backend) client |
-| `KEYCLOAK_TOKEN_EXCHANGE_AUDIENCE` | Client id van de token-exchange client. Alleen voor `v1`, waar de waarde verplicht is. Laat leeg bij `v2`. |
+| Variabele | Property | Betekenis |
+| --------- | -------- | --------- |
+| `JWKS_URI` | `spring.security.oauth2.resourceserver.jwt.jwk-set-uri` | Wijst de backend naar het realm waarmee hij tokens valideert: `<keycloak-url>/realms/<realm>/protocol/openid-connect/certs`. Draait je Keycloak onder een pad (zoals de demo-omgeving, met `KC_HTTP_RELATIVE_PATH=/auth`), neem dat pad dan mee: `<keycloak-url>/auth/realms/<realm>/protocol/openid-connect/certs`. |
+| `KEYCLOAK_TOKEN_EXCHANGE_VERSION` | `nl-portal.authentication.keycloak.token-exchange-version` | `v1` of `v2`. Standaard `v1`. |
+| `KEYCLOAK_CLIENT_ID` | `nl-portal.authentication.keycloak.resource` | Client id van de m2m (backend) client |
+| `KEYCLOAK_CLIENT_SECRET` | `nl-portal.authentication.keycloak.credentials.secret` | Secret van de m2m (backend) client |
+| `KEYCLOAK_TOKEN_EXCHANGE_AUDIENCE` | `nl-portal.authentication.keycloak.audience` | Client id van de token-exchange client. Alleen voor `v1`, waar de waarde verplicht is. Laat leeg bij `v2`. |
 
 De redirect-URI van de `nl-portal` (frontend) client moet overeenkomen met de frontend-variabele `OIDC_REDIRECT_URI`. De SPA plaatst zijn OIDC-callback automatisch op dat pad, dus elk pad op je eigen origin werkt; registreer die redirect-URI op de client.
 
@@ -154,4 +154,4 @@ Draai dit vanuit de map `docker-compose/`. **Let op:** `-v` verwijdert de volume
 
 ## Overige flows
 
-Naast de burger flow en de generieke gebruikersflow ondersteunt de NL Portal ook bedrijven (KVK / eHerkenning) en machtigingsflows (`machtigen`, `bewindvoering`). Deze flows zijn niet in deze documentatie uitgewerkt. Raadpleeg hiervoor de broncode (de `common-ground-authentication`-module onder `backend/` en de frontend-app onder `frontend/packages/app` in de monorepo) of neem contact op via [Community en support](../support-en-resources/community-en-support.md).
+Naast de burger flow en de generieke gebruikersflow ondersteunt de NL Portal ook bedrijven (KVK / eHerkenning) en machtigingsflows (`machtigen`, `bewindvoering`). Deze flows zijn niet in deze documentatie uitgewerkt. Raadpleeg hiervoor de broncode (de `common-ground-authentication`-module onder `backend/` en de frontend-app onder `frontend/packages/app` in de monorepo) of neem contact op via [Community en support](../support/community-en-support.md).
