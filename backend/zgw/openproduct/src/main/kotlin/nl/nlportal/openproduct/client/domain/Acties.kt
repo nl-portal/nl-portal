@@ -40,6 +40,7 @@ data class OpenProductActie(
     )
     val mapping: OpenProductActieMapping? = null,
 )
+
 data class OpenProductActieDmnMappingVariable(
     val name: String,
     val classType: OpenProductDmnVariableType,
@@ -60,7 +61,6 @@ data class OpenProductDmnRequest(
 data class OpenProductDmnRequestMapping(
     val variables: Map<String, OpenProductDmnVariable>,
 )
-
 
 data class OpenProductDmnVariable(
     val value: Any,
@@ -111,7 +111,7 @@ enum class OpenProductActieType(
 ) {
     DMN("dmn"),
     FORMULIER("formulier"),
-    API("api");
+    API("api"),
 }
 
 interface OpenProductActieMapping
@@ -120,21 +120,20 @@ interface OpenProductActieMapping
 @JsonInclude(JsonInclude.Include.NON_NULL)
 data class OpenProductActieDmnMapping(
     val static: List<OpenProductActieDmnMappingVariable>? = null,
-    val product: List<OpenProductActieDmnMappingVariable>
-): OpenProductActieMapping
+    val product: List<OpenProductActieDmnMappingVariable>,
+) : OpenProductActieMapping
 
 @JsonIgnoreProperties(ignoreUnknown = true)
 @JsonInclude(JsonInclude.Include.NON_NULL)
 data class OpenProductActieFormMapping(
     val variabelen: OpenProductProductVariable,
-): OpenProductActieMapping
+) : OpenProductActieMapping
 
 @JsonIgnoreProperties(ignoreUnknown = true)
 @JsonInclude(JsonInclude.Include.NON_NULL)
 data class OpenProductActieApiMapping(
     val variabelen: OpenProductProductVariable,
-): OpenProductActieMapping
-
+) : OpenProductActieMapping
 
 enum class OpenProductActiesFilters(
     @JsonValue val value: String,
