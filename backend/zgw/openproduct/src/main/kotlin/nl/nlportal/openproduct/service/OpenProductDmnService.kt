@@ -21,7 +21,7 @@ import nl.nlportal.commonground.authentication.CommonGroundAuthentication
 import nl.nlportal.core.util.Mapper
 import nl.nlportal.openproduct.client.OpenProductDmnClient
 import nl.nlportal.openproduct.client.domain.OpenProductActie
-import nl.nlportal.openproduct.client.domain.OpenProductActieMappingVariable
+import nl.nlportal.openproduct.client.domain.OpenProductActieDmnMappingVariable
 import nl.nlportal.openproduct.client.domain.OpenProductDmnRequest
 import nl.nlportal.openproduct.client.domain.OpenProductDmnRequestMapping
 import nl.nlportal.openproduct.client.domain.OpenProductDmnResponse
@@ -30,6 +30,7 @@ import nl.nlportal.openproduct.client.domain.OpenProductProduct
 import org.springframework.http.HttpStatus
 import org.springframework.web.server.ResponseStatusException
 import java.util.UUID
+import nl.nlportal.openproduct.client.domain.OpenProductActieDmnMapping
 
 class OpenProductDmnService(
     val openProductDmnClient: OpenProductDmnClient,
@@ -111,18 +112,19 @@ class OpenProductDmnService(
     ): List<Map<String, OpenProductDmnResponse>> {
         try {
             val variablesMapping = mutableMapOf<String, OpenProductDmnVariable>()
+            val dmnMapping = actie.mapping as? OpenProductActieDmnMapping
             // add the product mapping
-            if (actie.mapping != null) {
+            if (dmnMapping != null) {
                 variablesMapping.putAll(
                     mapActieMappingVariables(
-                        actieMappingVariables = actie.mapping[ACTIE_MAPPING_KEY_PRODUCT]!!,
+                        actieMappingVariables = dmnMapping.product,
                         source = Mapper.get().writeValueAsString(product),
                     ),
                 )
 
                 // add the static mapping
                 // handle the configured static variables
-                actie.mapping[ACTIE_MAPPING_KEY_STATIC]?.let {
+                dmnMapping.static?.let {
                     variablesMapping.putAll(
                         mapActieMappingVariables(
                             it,
@@ -152,7 +154,7 @@ class OpenProductDmnService(
     }
 
     private fun mapActieMappingVariables(
-        actieMappingVariables: List<OpenProductActieMappingVariable>,
+        actieMappingVariables: List<OpenProductActieDmnMappingVariable>,
         source: String? = null,
     ): Map<String, OpenProductDmnVariable> {
         val variablesMapping = mutableMapOf<String, OpenProductDmnVariable>()
