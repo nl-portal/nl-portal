@@ -44,6 +44,7 @@ class DigitaleAdresMutation(
         authentication: CommonGroundAuthentication,
         @Argument digitaleAdresRequest: DigitaleAdresRequest,
     ): DigitaleAdresResponse? {
+        var verificatieDatum: LocalDate? = null
         if (verificatieService != null &&
             verificatieModuleConfiguration.properties.typesNeedVerification.contains(DigitaleAdresType.toVerificationType(digitaleAdresRequest.type))
         ) {
@@ -51,13 +52,13 @@ class DigitaleAdresMutation(
             val response = doVerificatie(digitaleAdresRequest)
             if (response != null) return response
 
-            digitaleAdresRequest.verificatieDatum = LocalDate.now()
+            verificatieDatum = LocalDate.now()
         }
 
         val digitaleAdres =
             openklant2Service.createDigitaleAdres(
                 authentication = authentication,
-                digitaleAdres = digitaleAdresRequest.asOpenKlant2DigitaleAdres(),
+                digitaleAdres = digitaleAdresRequest.asOpenKlant2DigitaleAdres(verificatieDatum = verificatieDatum),
             )
         return digitaleAdres?.let { DigitaleAdresResponse.fromOpenKlant2DigitaleAdres(digitaleAdres, verificatieModuleConfiguration, verificatieService) }
     }
@@ -67,20 +68,29 @@ class DigitaleAdresMutation(
         authentication: CommonGroundAuthentication,
         @Argument digitaleAdresRequest: DigitaleAdresRequest,
     ): DigitaleAdresResponse? {
+        val digitalAdres =
+            openklant2Service.findDigitalAdres(
+                uuid = digitaleAdresRequest.uuid!!,
+            ) ?: return null
+
+        var verificatieDatum = digitalAdres.verificatieDatum
         if (verificatieService != null &&
             verificatieModuleConfiguration.properties.typesNeedVerification.contains(DigitaleAdresType.toVerificationType(digitaleAdresRequest.type)) &&
-            digitaleAdresRequest.verificatieDatum == null
+            verificatieDatum == null
         ) {
             // verificate flow
             val response = doVerificatie(digitaleAdresRequest)
             if (response != null) return response
-            digitaleAdresRequest.verificatieDatum = LocalDate.now()
+            verificatieDatum = LocalDate.now()
         }
         val digitaleAdres =
             openklant2Service
                 .updateDigitaleAdresById(
                     authentication = authentication,
-                    digitaleAdres = digitaleAdresRequest.asOpenKlant2DigitaleAdresUpdate(),
+                    digitaleAdres =
+                        digitaleAdresRequest.asOpenKlant2DigitaleAdresUpdate(
+                            verificatieDatum = verificatieDatum,
+                        ),
                 )
 
         return digitaleAdres?.let { DigitaleAdresResponse.fromOpenKlant2DigitaleAdres(digitaleAdres, verificatieModuleConfiguration, verificatieService) }
