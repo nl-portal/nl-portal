@@ -12,7 +12,7 @@ Schrijf in het Nederlands. Documenteer functionaliteit in dezelfde pull request 
 | Over NL Portal | `over-nl-portal/` | Wat NL Portal is, architectuur, open source, impressies. |
 | Functionaliteiten | `functionaliteiten/` | Eén pagina per functionaliteit. Bouwstenen en koppelingen staan in `functionaliteiten/integraties-en-bouwstenen/`. |
 | Configuratie | `configuratie/` | Opzetten, deployen en de basisconfiguratie die nodig is om NL Portal te draaien. |
-| Release notes | `release-notes/` | Eén pagina per versie, op basis van `release-notes/template/release-notes.md`. |
+| Release notes | `release-notes/` | Eén pagina per versie in `release-notes/<versie>/`, op basis van `release-notes/template/release-notes.md`. |
 | Support | `support/` | Community, support en best practices. |
 | Product management | `product-management/` | Governance en roadmap. |
 | Bijdragen | `bijdragen/` | Werkwijze voor bijdragers. |
@@ -81,6 +81,22 @@ Noem in deze aanduidingen geen versienummer: welke minor de wijziging bevat, sta
 
 Bij een release vervang je elke aanduiding van functionaliteit in die release door `Beschikbaar vanaf NL Portal <versie>.`
 De checklist in het release-notes template herinnert hieraan.
+
+## Release notes
+
+Elk punt in de release notes begint met een korte kop in vet, die zegt wat er is veranderd. Is er meer uitleg nodig,
+zet die dan op de volgende regel: sluit de kop af met twee spaties en laat de toelichting met twee spaties inspringen.
+Laat de toelichting weg als de kop genoeg zegt.
+
+```markdown
+* **Productstatus `in_aanvraag` werkt weer.**  
+  De toegestane status `in_aanvraag` van een product ging mis bij het serialiseren en deserialiseren.
+* **Den Haag-componenten bijgewerkt naar de laatste versie.**
+```
+
+Migratie-instructies volgen hetzelfde patroon, als alinea zonder inspringing.
+
+Zet een nieuwe versie als subpagina onder Release notes in `SUMMARY.md`.
 
 ## Inhoudsopgave
 
