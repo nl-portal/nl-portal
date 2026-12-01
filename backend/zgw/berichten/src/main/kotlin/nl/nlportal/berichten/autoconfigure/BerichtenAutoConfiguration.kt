@@ -18,6 +18,7 @@ package nl.nlportal.berichten.autoconfigure
 import nl.nlportal.berichten.graphql.BerichtenQuery
 import nl.nlportal.berichten.graphql.VTBBerichtenQuery
 import nl.nlportal.berichten.security.config.BerichtDocumentResourceHttpSecurityConfigurer
+import nl.nlportal.berichten.security.config.VTBBerichtDocumentResourceHttpSecurityConfigurer
 import nl.nlportal.berichten.service.BerichtenService
 import nl.nlportal.berichten.web.rest.BerichtDocumentResource
 import nl.nlportal.berichten.web.rest.VTBBerichtDocumentResource
@@ -78,4 +79,9 @@ class BerichtenAutoConfiguration {
         VTBBerichtDocumentResource(
             vtbBerichtenService = vtbBerichtenService,
         )
+
+    @Bean
+    @ConditionalOnMissingBean(VTBBerichtDocumentResourceHttpSecurityConfigurer::class)
+    @ConditionalOnProperty(prefix = "nl-portal.config", name = ["vtbapi.enabled"], havingValue = "true")
+    fun vtbBerichtDocumentResourceHttpSecurityConfigurer(): HttpSecurityConfigurer = VTBBerichtDocumentResourceHttpSecurityConfigurer()
 }
