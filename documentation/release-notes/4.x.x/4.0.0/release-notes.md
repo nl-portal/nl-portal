@@ -5,9 +5,9 @@ NL-Portal is samengevoegd tot een monorepo met een enkele, gedeelde versie voor 
 ## Nieuwe Functionaliteit
 
 * **Monorepo met uniforme versionering.** Backend-libraries, frontend-libraries en de app zijn samengevoegd in één repository (`nl-portal/nl-portal`) met een gedeeld versienummer. App-images worden vanuit de monorepo gepubliceerd op hetzelfde versienummer als de libraries. De docker-compose-stack schakelt met `RUN_MODE` tussen `remote`, `local` en `sources`; zie `GETTING_STARTED.md`.
-* **Frontend-features vanuit de backend.** De frontend haalt feature-toggles en -eigenschappen op via `GET /api/public/frontend` (`nl-portal.frontend.features.*`, env `NLPORTAL_FRONTED_FEATURES_*`) in plaats van via `window.*`. Hiermee zijn onder andere de onderhoudsmelding op de overzichtspagina, de contactmomenten op de zaakdetailpagina en het aantal zaken in het overzichtsvoorbeeld configureerbaar. Zie de [Deployment guide](../../../configuratie/deployment-guide.md#frontend-features).
+* **Frontend-features vanuit de backend.** De frontend haalt feature-toggles en -eigenschappen op via `GET /api/public/frontend` (`nl-portal.frontend.toggles.*` en `nl-portal.frontend.properties.*`, env `NLPORTAL_FRONTEND_*`) in plaats van via `window.*`. Hiermee zijn onder andere de onderhoudsmelding op de overzichtspagina, de contactmomenten op de zaakdetailpagina en het aantal zaken in het overzichtsvoorbeeld configureerbaar. Zie [Frontend-features](../../../configuratie/frontend-features.md).
 * **Snelle links in de mobiele weergave.** Frontend-`MenuItems` kunnen nu ook worden getoond in de nieuwe sectie **Quick Links** op de overzichtspagina. Zo kunnen gebruikers in de mobiele weergave sneller naar belangrijke onderdelen navigeren.
-* **Uniforme documentafhandeling.** Besluiten-, openproduct- en productdocumenten worden nu op dezelfde manier getoond en gedownload als zaak- en berichtdocumenten. Zie [Document filtering](../../../features/document-filtering/document-filtering.md).
+* **Uniforme documentafhandeling.** Besluiten-, openproduct- en productdocumenten worden nu op dezelfde manier getoond en gedownload als zaak- en berichtdocumenten. Zie [Document filtering](../../../functionaliteiten/integraties-en-bouwstenen/documenten-api.md#document-filtering).
 * Den Haag-componenten bijgewerkt naar de laatste versie.
 * Er is een optie toegevoegd om het zoeken naar klantcontact(en) te beperken op basis van de referentie van het gekoppelde object. Hiermee kunnen implementaties het zoeken naar contacten beperken tot contacten die zijn gekoppeld aan een OpenZaak-zaak, een OpenProduct-product of beide.
 * Voor monitoring tools is er een ping endpoint beschikbaar gekomen `GET /api/public/ping`, response is platte tekst. Dit endpoint is standaard uit gezet. Via property kan deze aangezet worden via `nl-portal.support.ping-endpoint.enabled=true` of met de environment variabele `NLPORTAL_SUPPORT_PINGENDPOINT_ENABLED=true`.
@@ -69,18 +69,16 @@ Kom je van een oudere 3.x-versie? Lees eerst de release notes van de 3.x-versies
 
 **Keycloak token exchange v1 → v2 (optioneel).** Niet verplicht voor 4.x: laat je alles staan, dan blijft je omgeving op `v1` werken. Wil je nu al over, dan beschrijft [Migratie van v1 naar v2](../../../configuratie/keycloak-token-exchange-v2.md#migratie-van-v1-naar-v2) het pad zonder downtime, inclusief terugrolstap. Let op: zet `KEYCLOAK_TOKEN_EXCHANGE_VERSION=v2` en maak `KEYCLOAK_TOKEN_EXCHANGE_AUDIENCE` in dezelfde wijziging leeg — een audience die uit de v1-opstelling blijft staan laat elke exchange mislukken.
 
-**Frontend-features naar de backend.** Verplaats de voorheen via `window.*` gezette features naar `nl-portal.config.features.*` (of de env-vorm `NLPORTAL_CONFIG_FEATURES_*` met relaxed binding). Mapping oude `window.*` var → nieuwe backend-property:
+**Frontend-features naar de backend.** Verplaats de voorheen via `window.*` gezette features naar `nl-portal.frontend.*` (of de env-vorm `NLPORTAL_FRONTEND_*` met relaxed binding). Mapping oude `window.*` var → nieuwe backend-property:
 
 | Oude `window.*` var | Nieuwe backend-property |
 |---|---|
-| `USE_THEME_API` | `toggles.theme-api-enabled` |
 | `MESSAGE_COUNT_ENABLE` | `toggles.message-count-enabled` |
 | `MESSAGE_COUNT_POLLING_INTERVAL` | `properties.message-count-polling-interval` |
 | `CASES_PARTIAL_SEARCH` | `toggles.cases-partial-search-enabled` |
 | `SHOW_INHABITANT_AMOUNT` | `toggles.my-inhabitant-count-enabled` |
 | `OPEN_PRODUCTEN` | `toggles.open-product-enabled` |
 | `SHOW_CASE_RESULT_EXPLANATION` | `toggles.cases-result-explanation-enabled` |
-| `USE_LEGACY_OGONE_PAYMENT` | `toggles.legacy-payment-enabled` |
 | `OVERVIEW_INTRO_ENABLED` | `toggles.overview-intro-enabled` |
 | `OVERVIEW_MAINTENANCE_ALERT_ENABLED` | `toggles.overview-maintenance-alert-enabled` |
 | `OVERVIEW_MAINTENANCE_ALERT_TITLE_NL/EN` | `properties.overview-maintenance-alert-title-nl/en` |
@@ -89,7 +87,7 @@ Kom je van een oudere 3.x-versie? Lees eerst de release notes van de 3.x-versies
 | `THEME_CLASS` | `properties.theme-class` |
 | BRP/adres-URL's (`ADDRESS_RESEARCH_URL`, etc.) | `properties.my-address-research-url`, etc. |
 
-Verwijderde variabelen zonder vervanging (werden niet meer gebruikt): `OPEN_KLANT_VERSION`, `ACCOUNT_SHOW_NOTIFICATION_SUBSECTION`, `OVERVIEW_SHOW_CURRENT_CASES_PREVIEW`.
+Verwijderde variabelen zonder vervanging: `USE_THEME_API` (logo en stijl komen uit `nl-portal.frontend.theme`), `USE_LEGACY_OGONE_PAYMENT`, `OPEN_KLANT_VERSION`, `ACCOUNT_SHOW_NOTIFICATION_SUBSECTION`, `OVERVIEW_SHOW_CURRENT_CASES_PREVIEW`.
 
 **Images bijwerken.** De `-app`-infix in de imagenaam vervalt. Werk de image-referenties in je deployment (docker-compose, Helm-values, Kubernetes-manifests) bij:
 
