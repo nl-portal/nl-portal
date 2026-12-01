@@ -67,7 +67,8 @@ helper container has the alias `nl-portal`.
 | OpenKlant 2 Database (postgres)         | -    | `--profile zgw`, `--profile openklant`                                                                      |
 | Open Object                             | 8010 | `--profile zgw`, `--profile objecten`                                                                       |
 | Open Notificaties                       | 8012 | `--profile zgw`, `--profile objecten`                                                                       |
-| OpenProduct                             | 8015 | `--profile zgw`, `--profile openproduct`                                                                    |
+| OpenProduct                             | 8015 | `--profile zgw`, `--profile openproduct                                                                    |
+| OpenVTB                             | 8016 | `--profile zgw`, `--profile openvtb                                                                    |
 | Redis                                   | -    | `--profile zgw`, `--profile openzaak`, `--profile objecten`, `--profile openklant`, `--profile openproduct` |
 | Haalcentraal BRP                        | 5010 | `--profile haalcentraal`                                                                                    |
 | Haalcentraal Bewoning                   | 5011 | `--profile haalcentraal`                                                                                    |

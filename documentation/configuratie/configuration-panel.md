@@ -25,7 +25,7 @@ Via het Configuration Panel kun je de backend modules in- en uitschakelen en con
 | Verificatie | [Verificatie](../functionaliteiten/integraties-en-bouwstenen/verificatie.md) van e-mailadressen en telefoonnummers |
 | Form | [Formulieren](../functionaliteiten/formulieren.md) |
 | OpenProduct | [Producten](../functionaliteiten/producten.md) uit Open Product |
-| OpenVTB | Koppeling met OpenVTB API voor berichten, taken en verzoeken |
+| OpenVTB | [VTBAPI](../functionaliteiten/vtb.md)Koppeling met OpenVTB API voor berichten, taken en verzoeken |
 | Product | [Module Product (verouderd)](../functionaliteiten/producten.md#module-product-verouderd) |
 | DMN | [Module Product (verouderd)](../functionaliteiten/producten.md#module-product-verouderd): beslissingen |
 | Prefill | [Module Product (verouderd)](../functionaliteiten/producten.md#module-product-verouderd): voorinvullen van formulieren |
