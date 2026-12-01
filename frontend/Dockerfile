@@ -5,6 +5,8 @@
 #   CI/release — reuse the build-once output (packages/app/build/ already produced):
 #     docker build --build-arg BUILD_MODE=ci -t nl-portal-frontend frontend/
 # BuildKit (default since Docker 23.0) skips the unused build stage entirely.
+# nginx config per mode: local serves packages/app/conf/nginx.local.conf, ci serves nginx.ci.conf
+# with the backend proxy opt-in via BACKEND_PROXY_ENABLED / BACKEND_PROXY_URL.
 ARG BUILD_MODE=local
 
 # --- local: compile the app together with its workspace lib deps (topological order) ---
@@ -13,11 +15,14 @@ WORKDIR /workspace
 COPY . .
 ENV CI=true
 RUN npm i -g pnpm@11 && pnpm i && pnpm --filter "nl-portal-app..." build
+RUN mkdir -p conf/snippets && cp packages/app/conf/nginx.local.conf conf/nginx.conf
 
 # --- ci: reuse the pre-built app output from the context (build-once); no compile ---
 FROM alpine AS build-ci
 WORKDIR /workspace
 COPY packages/app/build ./packages/app/build
+COPY packages/app/conf/nginx.ci.conf ./conf/nginx.conf
+COPY packages/app/conf/backend-proxy.ci.conf ./conf/snippets/backend-proxy.conf
 
 # --- select the build source via BUILD_MODE; BuildKit prunes the other stage ---
 FROM build-${BUILD_MODE} AS build
@@ -30,8 +35,9 @@ RUN rm /etc/nginx/conf.d/default.conf
 # Static files (built app), owned by nginx user 101
 COPY --chown=101:101 --from=build /workspace/packages/app/build /usr/share/nginx/html
 
-# nginx config template + entrypoint (static source, mode-independent — copied from context)
-COPY --chown=101:101 packages/app/conf/nginx.conf /etc/nginx/templates/nginx.conf.template
+# nginx config template and snippets (mode-specific, from the build stage) + entrypoint (from context)
+COPY --chown=101:101 --from=build /workspace/conf/nginx.conf /etc/nginx/templates/nginx.conf.template
+COPY --chown=101:101 --from=build /workspace/conf/snippets /etc/nginx/snippets
 COPY --chown=101:101 --chmod=+x packages/app/entrypoint.sh /docker-entrypoint.d/40-envsubst-config.sh
 
 # nginx-unprivileged already defaults to this user; pinned explicitly so the
