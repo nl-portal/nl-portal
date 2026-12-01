@@ -24,3 +24,10 @@ Er zijn geen migratie-instructies
 ## Bekende problemen
 
 Er zijn geen bekende problemen
+
+<!--
+Checklist bij de release (verwijder dit blok in de release notes):
+- Vervang in documentation/ elke aanduiding "Beschikbaar in een toekomstige versie van NL Portal." en
+  "(toekomstige versie)" van functionaliteit in deze release door "Beschikbaar vanaf NL Portal x.x.x.".
+  Zie bijdragen/documentatie-schrijven.md.
+-->
