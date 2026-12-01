@@ -4,6 +4,8 @@
 
 De volgende functionaliteiten zijn nieuw toegevoegd:
 
+* **Korte kop.**  
+  Toelichting, alleen als die nodig is.
 
 ## Bugfixes
 
