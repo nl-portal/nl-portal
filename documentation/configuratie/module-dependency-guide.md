@@ -13,6 +13,8 @@ flowchart TB
         taken["Taken"]
         berichten["Berichten"]
         account["Account"]
+        producten["Producten"]
+        betalingen["Betalingen"]
     end
 
     subgraph modules["Modules"]
@@ -24,6 +26,8 @@ flowchart TB
         berichtenmod["berichten"]
         openklant2["openklant2"]
         haalcentraal2["haalcentraal2"]
+        openproduct["openproduct"]
+        paymentdirect["payment.direct"]
     end
 
     zaken --> zakenapi
@@ -31,7 +35,7 @@ flowchart TB
     zaken --> documentenapis
     zaken --> objectenapi
     zaken --> taak
-    zaken -.->|"showContactTimeline"| openklant2
+    zaken -.->|"cases-contact-moments-enabled"| openklant2
     
     taken --> objectenapi
     taken --> taak
@@ -43,15 +47,28 @@ flowchart TB
     
     account --> haalcentraal2
     account --> openklant2
+
+    producten --> openproduct
+    producten --> objectenapi
+    producten --> taak
+    producten --> zakenapi
+    producten --> documentenapis
+
+    betalingen --> taak
+    betalingen --> paymentdirect
 ```
 
 ## Afhankelijkheidsmatrix
 
-| Feature | zakenapi | catalogiapi | documentenapis | objectenapi | taak | berichten | openklant2 | haalcentraal2 |
-|---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
-| Zaken | ✓ | ✓ | ✓ | ✓ | ✓ | | ¹ | |
-| Taken | | | ✓ | ✓ | ✓ | | | |
-| Berichten | | | ✓ | ✓ | | ✓ | | |
-| Account | | | | | | | ✓ | ✓ |
+| Feature | zakenapi | catalogiapi | documentenapis | objectenapi | taak | berichten | openklant2 | haalcentraal2 | openproduct | payment.direct |
+|---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
+| Zaken | ✓ | ✓ | ✓ | ✓ | ✓ | | ¹ | | | |
+| Taken | | | ✓ | ✓ | ✓ | | | | | |
+| Berichten | | | ✓ | ✓ | | ✓ | | | | |
+| Account | | | | | | | ✓ | ✓ | | |
+| Producten | ✓ | | ✓ | ✓ | ✓ | | | | ✓ | |
+| Betalingen | | | | ✓ | ✓ | | | | | ✓ |
 
-¹ Alleen vereist als `showContactTimeline` aan staat
+¹ Alleen vereist als `nl-portal.frontend.toggles.cases-contact-moments-enabled` aan staat
+
+Account is de pagina [Mijn gegevens](../functionaliteiten/mijn-gegevens.md). Een ondernemer heeft daarvoor `haalcentraal.hr` nodig in plaats van `haalcentraal2`.

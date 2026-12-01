@@ -45,25 +45,10 @@ De NL Portal is daarna bereikbaar op `http://localhost:3000`. Je kunt inloggen m
 
 De volledige tabel met services, poorten en profielen vind je in `docker-compose/README.md` in de monorepo.
 
-### Route 2: Zelf bouwen (local)
+### Route 2: Zelf bouwen of vanuit de broncode
 
-Draai je eigen wijzigingen zoals ze verscheept zouden worden, of zit je op een branch zonder gepubliceerde images? Bouw de images uit je checkout. Dit werkt op elke branch. Start vanuit `docker-compose/` met:
-
-```shell
-RUN_MODE=local docker compose --profile zgw --profile haalcentraal up -d --build
-```
-
-De NL Portal is bereikbaar op `http://localhost:3000` met dezelfde testgebruikers als hierboven.
-
-### Route 3: Vanuit broncode (sources)
-
-Voor actieve ontwikkeling draai je alleen de ondersteunende services in compose en start je de backend en frontend zelf (snelle reload). Start vanuit `docker-compose/` met:
-
-```shell
-docker compose --profile zgw up -d
-```
-
-Start daarna de backend (`./gradlew :app:bootRun` vanuit `backend/`; vereist een `.env.properties`, zie `backend/app/README.md`) en de frontend (`pnpm install && pnpm dev` vanuit `frontend/`). Zie [`GETTING_STARTED.md`](https://github.com/nl-portal/nl-portal/blob/main/GETTING_STARTED.md) en `docker-compose/README.md` voor de details.
+Zit je op een branch zonder gepubliceerde images, of wil je NL Portal aanpassen? Bouw de images uit je checkout
+(`RUN_MODE=local`) of draai backend en frontend vanuit de broncode. Zie [Ontwikkelomgeving](ontwikkelomgeving.md).
 
 ### Configureren via het Configuration Panel
 
@@ -77,7 +62,7 @@ Het Configuration Panel is bereikbaar op `http://localhost:3001` met gebruikersn
 
 ### Maatwerk
 
-Voor uitbreidingen die niet via configuratie mogelijk zijn (eigen componenten, plugins of authenticatiemethoden) dienen de app-directories `backend/app` en `frontend/packages/app` als startpunt. Bouw en draai zoals in Route 2.
+Voor uitbreidingen die niet via configuratie mogelijk zijn (eigen componenten, plugins of authenticatiemethoden) dienen de app-directories `backend/app` en `frontend/packages/app` als startpunt. Bouw en draai zoals beschreven in [Ontwikkelomgeving](ontwikkelomgeving.md).
 
 ### Configuratie via environment variabelen
 

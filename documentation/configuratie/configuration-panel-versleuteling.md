@@ -6,10 +6,10 @@ ongewijzigd gebruikt.
 
 ## Instellingen
 
-| Env-variabele | Helm-waarde (`nl-portal-backend`) | Standaard | Verplicht |
-|---|---|---|---|
-| `CONFIGURATION_PANEL_ENCRYPTION_ENABLED` | `settings.app.features.configurationPanel.encryption.enabled` | `true` | nee |
-| `CONFIGURATION_PANEL_ENCRYPTION_KEY` | `settings.app.features.configurationPanel.encryption.key` (Secret) | geen | als `CONFIGURATION_PANEL_ENABLED` en versleuteling aan staan |
+| Env-variabele | Property | Helm-waarde (`nl-portal-backend`) | Standaard | Verplicht |
+|---|---|---|---|---|
+| `CONFIGURATION_PANEL_ENCRYPTION_ENABLED` | `nl-portal.configuration-panel.encryption-enabled` | `settings.app.features.configurationPanel.encryption.enabled` | `true` | nee |
+| `CONFIGURATION_PANEL_ENCRYPTION_KEY` | `nl-portal.configuration-panel.encryption-key` | `settings.app.features.configurationPanel.encryption.key` (Secret) | geen | als `CONFIGURATION_PANEL_ENABLED` en versleuteling aan staan |
 
 - De instellingen werken alleen met `CONFIGURATION_PANEL_ENABLED=true`. Zonder Configuration Panel is geen sleutel nodig.
 - De sleutel is een Base64-gecodeerde sleutel van 32 bytes, gelijk aan `CONFIG_ENCRYPTION_KEY` van het Configuration

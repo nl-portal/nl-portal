@@ -8,27 +8,34 @@ Zie de [nl-portal-configuration-panel repository](https://github.com/nl-portal/n
 
 ### Backend modules
 
-Via het Configuration Panel kun je alle backend modules in- en uitschakelen en configureren:
+Via het Configuration Panel kun je de backend modules in- en uitschakelen en configureren. Waarden uit het Configuration Panel hebben voorrang op environment variabelen.
 
-| Module                 | Beschrijving                                                 |
-|------------------------|--------------------------------------------------------------|
-| Zaken API              | Koppeling met Open Zaak voor zaken                           |
-| Catalogi API           | Zaaktypen en informatieobjecttypen                           |
-| Documenten APIs        | Documentopslag (meerdere configuraties mogelijk)             |
-| Besluiten API          | Besluiten bij zaken                                          |
-| Open Object            | Objectregistratie voor taken en berichten                    |
-| OpenKlant 2            | Klantgegevens en contactmomenten                             |
-| HaalCentraal BRP v2    | Persoonsgegevens uit de BRP                                  |
-| HaalCentraal HR        | Bedrijfsgegevens uit het Handelsregister                     |
-| Taak                   | Externe taken via Open Object                                |
-| Berichten              | Berichtenfunctionaliteit                                     |
-| Product                | Productweergave                                              |
-| OpenProduct            | Koppeling met OpenProduct API                                |
-| OpenVTB                | Koppeling met OpenVTB API voor berichten, taken en verzoeken |
-| DMN                    | Decision Model and Notation                                  |
-| Prefill                | Voorinvullen van formulieren                                 |
-| Payment (Ogone/Direct) | Betalingsintegraties                                         |
-| ClamAV                 | Virusscanning van uploads                                    |
+| Pagina | Beschrijving |
+|--------|--------------|
+| Zaken API | [Zaken API](../functionaliteiten/integraties-en-bouwstenen/zaken-api.md) (Open Zaak) |
+| Catalogi API | [Catalogi API](../functionaliteiten/integraties-en-bouwstenen/catalogi-api.md): zaaktypen, statustypen, resultaattypen |
+| Documenten APIs | [Documenten API](../functionaliteiten/integraties-en-bouwstenen/documenten-api.md) (meerdere configuraties mogelijk) |
+| Besluiten API | [Besluiten API](../functionaliteiten/integraties-en-bouwstenen/besluiten-api.md) |
+| Objecten API | [Objecten API](../functionaliteiten/integraties-en-bouwstenen/objecten-api.md) (Open Object) |
+| OpenKlant 2 | [Contactgegevens](../functionaliteiten/contactgegevens.md): digitale adressen en contactmomenten |
+| HaalCentraal 2 | [Mijn gegevens](../functionaliteiten/mijn-gegevens.md): persoonsgegevens uit de BRP |
+| HaalCentraal HR | [Mijn gegevens](../functionaliteiten/mijn-gegevens.md): bedrijfsgegevens uit het Handelsregister |
+| Taak | [Taken](../functionaliteiten/taken.md) |
+| Berichten | [Berichten](../functionaliteiten/berichten.md) |
+| Verificatie | [Verificatie](../functionaliteiten/integraties-en-bouwstenen/verificatie.md) van e-mailadressen en telefoonnummers |
+| Form | [Formulieren](../functionaliteiten/formulieren.md) |
+| OpenProduct | [Producten](../functionaliteiten/producten.md) uit Open Product |
+| OpenVTB | Koppeling met OpenVTB API voor berichten, taken en verzoeken |
+| Product | [Module Product (verouderd)](../functionaliteiten/producten.md#module-product-verouderd) |
+| DMN | [Module Product (verouderd)](../functionaliteiten/producten.md#module-product-verouderd): beslissingen |
+| Prefill | [Module Product (verouderd)](../functionaliteiten/producten.md#module-product-verouderd): voorinvullen van formulieren |
+| Payment Direct | [Betalingen](../functionaliteiten/integraties-en-bouwstenen/betalingen.md) via Worldline Direct |
+| Virusscan ClamAV | [Virusscan](../functionaliteiten/integraties-en-bouwstenen/virusscan.md) van uploads |
+| Portaalinterface | [Frontend-features](frontend-features.md) |
+
+Niet in te stellen via het Configuration Panel: [Keycloak](keycloak.md), de
+[Machtigingsdienst](../functionaliteiten/integraties-en-bouwstenen/machtigingsdienst.md), de [database](database.md) en
+de [beveiliging](beveiliging/README.md).
 
 ### Theming
 
