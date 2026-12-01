@@ -31,6 +31,8 @@
   `payment-direct` gaat nauwkeuriger om met decimalen in bedragen.
 * **`payment-direct` controleert de return URL.**  
   `payment-direct` gebruikt een meegegeven return URL alleen als die dezelfde origin heeft als de `return-url` van het betaalprofiel, anders die `return-url`.
+* **Beveiligingsheaders in het frontend-image.**  
+  Het frontend-image stuurt nu `X-Frame-Options`, `Strict-Transport-Security` (met `includeSubDomains` en `preload`), `X-Content-Type-Options` en `Referrer-Policy` mee. De Content-Security-Policy bevat `frame-src` en `frame-ancestors` en geen `localhost` meer. Foutpagina's en de `Server`-header tonen geen nginx-versie meer.
 
 ## Breaking changes
 
@@ -45,6 +47,8 @@
   Elke configuratie onder `nl-portal.config.documentenapis.properties.configurations.<naam>` moet nu een `rsin` en een `document-type-url` hebben (env: `NLPORTAL_CONFIG_DOCUMENTENAPIS_PROPERTIES_CONFIGURATIONS_<NAAM>_RSIN` en `..._DOCUMENTTYPEURL`). `document-type-url` is het standaard informatieobjecttype (bijvoorbeeld "Bijlage") voor uploads waarbij het formulier geen specifiek type meegeeft, zodat elk document een type heeft. Ontbrak een van beide, dan gaf uploaden een nullpointer; nu weigert de Documenten API de upload. Zie migratie-instructies.
 * **Actuator-toegang is opt-in.**  
   Alleen `/actuator/health` is nog open. `/actuator/refresh`, `/actuator/restart` en andere actuator-endpoints zijn alleen bereikbaar als je actuator-toegang aanzet. Zie migratie-instructies.
+* **Backend-proxy in het frontend-image is opt-in.**  
+  Het frontend-image stuurt `/graphql` en `/api` standaard niet meer door naar `localhost:8080`. Zet de proxy aan met `BACKEND_PROXY_ENABLED=true` en `BACKEND_PROXY_URL`, of routeer deze paden via de ingress naar de backend. Zie migratie-instructies.
 * **Configuration Panel 3.0.0 vereist, met versleuteling.**  
   NL Portal 4.0 werkt niet met een Configuration Panel 2.x. Met `CONFIGURATION_PANEL_ENABLED=true` is `CONFIGURATION_PANEL_ENCRYPTION_KEY` verplicht, tenzij `CONFIGURATION_PANEL_ENCRYPTION_ENABLED=false`. Zie migratie-instructies.
 
@@ -90,6 +94,9 @@ Verwijder de dependency `nl.nl-portal:messaging` uit je `pom.xml` of `build.grad
 
 **Actuator-toegang.**  
 Roep je `/actuator/refresh`, `/actuator/restart` of andere actuator-endpoints aan (bijvoorbeeld notify van het Configuration Panel), zet dan `NLPORTAL_SECURITY_ACTUATOR_JWKSETURI` en geef de aanroepende client de actuator-autoriteit (standaard `ROLE_ACTUATOR`). `/actuator/health` werkt zonder wijziging. Zie [Actuator](../../configuratie/beveiliging/actuator.md).
+
+**Backend-proxy in het frontend-image.**  
+Stuurt je omgeving `/graphql` of `/api` via het frontend-image naar de backend (`GRAPHQL_URI`/`REST_URI` zonder eigen host), zet dan `BACKEND_PROXY_ENABLED=true` en `BACKEND_PROXY_URL` (alleen schema, host en poort, bijvoorbeeld `http://nl-portal-backend:8080`). Routeert je ingress deze paden al naar de backend, dan hoef je niets te doen.
 
 **Configuration Panel.**  
 NL Portal 4.0 breekt een bestaand Configuration Panel 2.x. Werk daarom eerst het Configuration Panel bij naar 3.0.0, met versleuteling uit (`CONFIG_ENCRYPTION_ENABLED=false`, zodat je NL Portal 3.x blijft werken), en upgrade daarna NL Portal met `CONFIGURATION_PANEL_ENCRYPTION_ENABLED=false`. Zet versleuteling pas aan als alle NL Portal-instanties op 4.0 draaien, met dezelfde sleutel in beide: eerst in NL Portal (`CONFIGURATION_PANEL_ENCRYPTION_KEY`), dan in het Configuration Panel. Zie [Configuration Panel versleuteling](../../configuratie/configuration-panel-versleuteling.md) en de release notes van Configuration Panel 3.0.0.
