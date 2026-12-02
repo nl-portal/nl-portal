@@ -45,6 +45,8 @@
   Het gaat om `config.js` en `config.template.js`. `window.*` bevat nu alleen nog OIDC- en API-URL-configuratie; alle feature-toggles en -eigenschappen worden nu op de backend gezet. Zie migratie-instructies.
 * **Documenten API: `rsin` en `document-type-url` zijn verplicht.**  
   Elke configuratie onder `nl-portal.config.documentenapis.properties.configurations.<naam>` moet nu een `rsin` en een `document-type-url` hebben (env: `NLPORTAL_CONFIG_DOCUMENTENAPIS_PROPERTIES_CONFIGURATIONS_<NAAM>_RSIN` en `..._DOCUMENTTYPEURL`). `document-type-url` is het standaard informatieobjecttype (bijvoorbeeld "Bijlage") voor uploads waarbij het formulier geen specifiek type meegeeft, zodat elk document een type heeft. Ontbrak een van beide, dan gaf uploaden een nullpointer; nu weigert de Documenten API de upload. Zie migratie-instructies.
+* **Uploads zijn standaard maximaal 5 MB per bestand.**  
+  Spring Boot 4.2 begrenst een geüpload bestand standaard op 1 MB. NL Portal zet die grens op 5 MB (`spring.webflux.multipart.max-disk-usage-per-part`); een groter bestand geeft een fout. Pas de grens aan met `SPRING_WEBFLUX_MULTIPART_MAXDISKUSAGEPERPART` (bijvoorbeeld `25MB`) en laat de maximale bestandsgrootte in je formulieren daarop aansluiten.
 * **Actuator-toegang is opt-in.**  
   Alleen `/actuator/health` is nog open. `/actuator/refresh`, `/actuator/restart` en andere actuator-endpoints zijn alleen bereikbaar als je actuator-toegang aanzet. Zie migratie-instructies.
 * **Backend-proxy in het frontend-image is opt-in.**  
