@@ -51,7 +51,6 @@ class DigitaleAdresMutation(
             // verificate flow
             val response = doVerificatie(digitaleAdresRequest)
             if (response != null) return response
-
             verificatieDatum = LocalDate.now()
         }
 
@@ -68,15 +67,9 @@ class DigitaleAdresMutation(
         authentication: CommonGroundAuthentication,
         @Argument digitaleAdresRequest: DigitaleAdresRequest,
     ): DigitaleAdresResponse? {
-        val digitalAdres =
-            openklant2Service.findDigitalAdres(
-                uuid = digitaleAdresRequest.uuid!!,
-            ) ?: return null
-
-        var verificatieDatum = digitalAdres.verificatieDatum
+        var verificatieDatum: LocalDate? = null
         if (verificatieService != null &&
-            verificatieModuleConfiguration.properties.typesNeedVerification.contains(DigitaleAdresType.toVerificationType(digitaleAdresRequest.type)) &&
-            verificatieDatum == null
+            verificatieModuleConfiguration.properties.typesNeedVerification.contains(DigitaleAdresType.toVerificationType(digitaleAdresRequest.type))
         ) {
             // verificate flow
             val response = doVerificatie(digitaleAdresRequest)
