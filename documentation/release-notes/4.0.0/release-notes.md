@@ -49,7 +49,7 @@
   Alleen `/actuator/health` is nog open. `/actuator/refresh`, `/actuator/restart` en andere actuator-endpoints zijn alleen bereikbaar als je actuator-toegang aanzet. Zie migratie-instructies.
 * **Backend-proxy in het frontend-image is opt-in.**  
   Het frontend-image stuurt `/graphql` en `/api` standaard niet meer door naar `localhost:8080`. Zet de proxy aan met `BACKEND_PROXY_ENABLED=true` en `BACKEND_PROXY_URL`, of routeer deze paden via de ingress naar de backend. Zie migratie-instructies.
-* **Configuration Panel 3.0.0 vereist, met versleuteling.**  
+* **[Configuration Panel 3.0.0](https://github.com/nl-portal/nl-portal-configuration-panel/blob/release/3.x/documentation/release-notes/3.x.x/3.0.0/release-notes.md) vereist, met versleuteling.**  
   NL Portal 4.0 werkt niet met een Configuration Panel 2.x. Met `CONFIGURATION_PANEL_ENABLED=true` is `CONFIGURATION_PANEL_ENCRYPTION_KEY` verplicht, tenzij `CONFIGURATION_PANEL_ENCRYPTION_ENABLED=false`. Zie migratie-instructies.
 
 **Alleen voor broncode-ontwikkelaars en maatwerkimplementaties:**
@@ -99,7 +99,7 @@ Roep je `/actuator/refresh`, `/actuator/restart` of andere actuator-endpoints aa
 Stuurt je omgeving `/graphql` of `/api` via het frontend-image naar de backend (`GRAPHQL_URI`/`REST_URI` zonder eigen host), zet dan `BACKEND_PROXY_ENABLED=true` en `BACKEND_PROXY_URL` (alleen schema, host en poort, bijvoorbeeld `http://nl-portal-backend:8080`). Routeert je ingress deze paden al naar de backend, dan hoef je niets te doen.
 
 **Configuration Panel.**  
-NL Portal 4.0 breekt een bestaand Configuration Panel 2.x. Werk daarom eerst het Configuration Panel bij naar 3.0.0, met versleuteling uit (`CONFIG_ENCRYPTION_ENABLED=false`, zodat je NL Portal 3.x blijft werken), en upgrade daarna NL Portal met `CONFIGURATION_PANEL_ENCRYPTION_ENABLED=false`. Zet versleuteling pas aan als alle NL Portal-instanties op 4.0 draaien, met dezelfde sleutel in beide: eerst in NL Portal (`CONFIGURATION_PANEL_ENCRYPTION_KEY`), dan in het Configuration Panel. Zie [Configuration Panel versleuteling](../../configuratie/configuration-panel-versleuteling.md) en de release notes van Configuration Panel 3.0.0.
+NL Portal 4.0 breekt een bestaand Configuration Panel 2.x. Werk daarom eerst het Configuration Panel bij naar 3.0.0, met versleuteling uit (`CONFIG_ENCRYPTION_ENABLED=false`, zodat je NL Portal 3.x blijft werken), en upgrade daarna NL Portal met `CONFIGURATION_PANEL_ENCRYPTION_ENABLED=false`. Zet versleuteling pas aan als alle NL Portal-instanties op 4.0 draaien, met dezelfde sleutel in beide: eerst in NL Portal (`CONFIGURATION_PANEL_ENCRYPTION_KEY`), dan in het Configuration Panel. Zie [Configuration Panel versleuteling](../../configuratie/configuration-panel-versleuteling.md) en de [release notes van Configuration Panel 3.0.0](https://github.com/nl-portal/nl-portal-configuration-panel/blob/release/3.x/documentation/release-notes/3.x.x/3.0.0/release-notes.md).
 
 **Documenten API-configuratie.**  
 Controleer dat elke documenten-API-configuratie een `rsin` en een `document-type-url` heeft. Ontbreekt er een, dan mislukken uploads naar die documenten-API.
@@ -137,6 +137,8 @@ De `-app`-infix in de imagenaam vervalt. Werk de image-referenties in je deploym
 | `ghcr.io/nl-portal/nl-portal-app-frontend:3.x.x` | `ghcr.io/nl-portal/nl-portal-frontend:4.0.0` |
 
 Tags zijn beschikbaar per volledige versie (`4.0.0`), minor (`4.0`) en major (`4`).
+
+Gebruik je de [Helm charts](https://github.com/nl-portal/helm-charts), werk dan bij naar `nl-portal-backend` 4.0.0, `nl-portal-frontend` 4.0.0, `nl-portal-configpanel-backend` 4.0.0 en `nl-portal-configpanel-frontend` 4.0.0.
 
 **Den Haag design tokens 1.6.2.**  
 Werk `@gemeente-denhaag/design-tokens` bij naar 1.6.2 en hernoem de Den Haag-tokens die je in je eigen thema overschrijft of gebruikt:
