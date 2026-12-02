@@ -21,6 +21,9 @@ management:
 spring:
     application:
         name: nl-portal-app
+    webflux:
+        multipart:
+            max-disk-usage-per-part: 5MB
     security:
         oauth2:
             resourceserver:
