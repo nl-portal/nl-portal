@@ -13,6 +13,8 @@ De volgende functionaliteiten zijn nieuw toegevoegd:
 * **Aantal taken in het voorbeeld instelbaar.**  
   `nl-portal.frontend.properties.overview-current-tasks-preview-length` (standaard `5`) bepaalt het aantal taken op de overzichtspagina en de themapagina's. De themapagina's gebruiken ook `overview-current-cases-preview-length` voor het aantal zaken. Zie [Frontend-features](../../configuratie/frontend-features.md#eigenschappen).
 * **Form.io wordt pas geladen als een taakformulier opent.**
+* **Document voor informatieobjecttype**
+  Als documentapi property mee gegeven bij de upload zal deze als eerste gebruikt worden om de document configuratie te vinden, voor dat eventueel de informatieobjecttypeurl gebruikt wordt
 
 ## Bugfixes
 
@@ -32,7 +34,6 @@ De volgende bugs zijn opgelost
 
 * **[ADDRESS BEFORE RELEASE, nl-portal-issues#188] `AuthenticationMachtigingsDienstService`: methodes en property hernoemd.**  
   `getAuthenticationMachtingDienst` heet nu `getAuthenticationMachtingsDienst`, `hasMachtingDienst` heet `hasMachtingsDienst` en `authenticationMachtingDiensten` heet `authenticationMachtingsDiensten` (nu een `MutableList`). `AuthenticationMachtigingsDienst` staat nu in `AuthenticationMachtigingsDienstConfig.kt` (zelfde package). `AuthenticationMachtigingsDienst` en `AuthenticationMachtigingsDienstConfig` zijn geen `data class` meer.
-* **[ADDRESS BEFORE RELEASE, nl-portal-issues#187] `DocumentApisConfig`: `getDocumentApiByDocumentTypeUrl` verwijderd.**
 * **[ADDRESS BEFORE RELEASE, nl-portal-issues#189] Haalcentraal HR: `hoofdvestiging` is nullable.**  
   `Embedded.hoofdvestiging` is nu `Vestiging?`.
 
