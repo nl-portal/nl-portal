@@ -73,15 +73,15 @@ internal class DocumentenApiServiceTest(
     fun `should find single document by URI String`() =
         runTest {
             val documentId = UUID.randomUUID()
-            val documentURI = URI.create("https://example.org/documenten/api/v1/$documentId").toASCIIString()
+            val documentURI = URI.create("https://example-documentapi.org/documenten/api/v1/$documentId").toASCIIString()
 
-            whenever(documentenApiClient.getDocument(documentId, "example")).thenReturn(
+            whenever(documentenApiClient.getDocument(documentId, "example-documentapi")).thenReturn(
                 getTestDocument(null),
             )
 
             val document = documentenApiService.getDocument(documentURI)
 
-            verify(documentenApiClient, times(1)).getDocument(documentId, "example")
+            verify(documentenApiClient, times(1)).getDocument(documentId, "example-documentapi")
 
             assertDocumentReturned(document)
         }
@@ -120,13 +120,46 @@ internal class DocumentenApiServiceTest(
     }
 
     @Test
-    fun `should upload document to other document api`() =
+    fun `should upload document with document api`() =
         runTest {
-            val documentapi = "example"
+            val documentapi = "example-documentapi"
             documentenApiService.uploadDocument(
                 content = "hello".toByteArray(),
                 filename = "hello.txt",
                 documentapi = documentapi,
+            )
+
+            val requestCaptor = argumentCaptor<PostEnkelvoudiginformatieobjectRequest>()
+            verify(documentenApiClient).postDocument(requestCaptor.capture(), any(), eq(documentapi))
+            val request = requestCaptor.firstValue
+
+            assertTrue(jacksonObjectMapper().writeValueAsString(request).contains(documentapi))
+        }
+
+    @Test
+    fun `should upload document with informatieobjecttype`() =
+        runTest {
+            val documentapi = "example-informatieobjecttype"
+            documentenApiService.uploadDocument(
+                content = "hello".toByteArray(),
+                filename = "hello.txt",
+                informatieobjecttype = "http://example-informatieobjecttype.org/catalogi/api/v1/informatieobjecttypen/00000001",
+            )
+
+            val requestCaptor = argumentCaptor<PostEnkelvoudiginformatieobjectRequest>()
+            verify(documentenApiClient).postDocument(requestCaptor.capture(), any(), eq(documentapi))
+            val request = requestCaptor.firstValue
+
+            assertTrue(jacksonObjectMapper().writeValueAsString(request).contains(documentapi))
+        }
+
+    @Test
+    fun `should upload document default document api`() =
+        runTest {
+            val documentapi = "openzaak"
+            documentenApiService.uploadDocument(
+                content = "hello".toByteArray(),
+                filename = "hello.txt",
             )
 
             val requestCaptor = argumentCaptor<PostEnkelvoudiginformatieobjectRequest>()

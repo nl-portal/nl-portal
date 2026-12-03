@@ -26,11 +26,16 @@ nl-portal:
                         secret: e09b8bc5-5831-4618-ab28-41411304309d
                         rsin: "051845623"
                         documentTypeUrl: http://localhost:8001/catalogi/api/v1/informatieobjecttypen/00000000-0000-0000-000000000000
-                    example:
-                        url: https://example.org/documenten/api/v1
+                    example-documentapi:
+                        url: https://example-documentapi.org/documenten/api/v1
                         clientId: valtimo_client
                         secret: e09b8bc5-5831-4618-ab28-111111111111
-                        documentTypeUrl: http://localhost:8002/catalogi/api/v1/informatieobjecttypen/00000000-0000-0000-000000000000
+                        documentTypeUrl: http://example-documentapi.org/catalogi/api/v1/informatieobjecttypen/00000000-0000-0000-000000000000
+                    example-informatieobjecttype:
+                        url: https://example-informatieobjecttype.org/documenten/api/v1
+                        clientId: valtimo_client
+                        secret: e09b8bc5-5831-4618-ab28-111111111111
+                        documentTypeUrl: http://example-informatieobjecttype.org/catalogi/api/v1/informatieobjecttypen/00000000-0000-0000-000000000000
                 allowed-mime-types:
                     - application/txt
                     - text/plain

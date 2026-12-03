@@ -15,6 +15,7 @@
  */
 package nl.nlportal.documentenapi.client
 
+import java.net.URI
 import nl.nlportal.core.ssl.Ssl
 import nl.nlportal.documentenapi.domain.DocumentStatus
 import nl.nlportal.documentenapi.domain.DocumentStatus.DEFINITIEF
@@ -64,7 +65,8 @@ class DocumentApisConfig {
             if (documentTypeUrl != null) {
                 configurations
                     .filterValues { documentenApiConfig ->
-                        documentTypeUrl.contains(documentenApiConfig.documentTypeUrl)
+                        val host = URI(documentTypeUrl).host
+                        documentenApiConfig.documentTypeUrl.contains(host)
                     }.keys
                     .firstOrNull()
                     ?: defaultDocumentApi
