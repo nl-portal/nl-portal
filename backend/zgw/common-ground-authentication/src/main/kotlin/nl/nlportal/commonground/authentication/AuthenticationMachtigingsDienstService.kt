@@ -26,37 +26,45 @@ class AuthenticationMachtigingsDienstService(
     val authenticationMachtingsDienstConfig: AuthenticationMachtigingsDienstConfig,
     resourceLoader: ResourceLoader,
 ) {
-    private var authenticationMachtingDiensten: List<AuthenticationMachtigingsDienst> = emptyList()
+    private var authenticationMachtingsDiensten: MutableList<AuthenticationMachtigingsDienst> = mutableListOf()
+
+    @Deprecated(
+        "Use authenticationMachtingsDiensten",
+        ReplaceWith("authenticationMachtingsDiensten"),
+        DeprecationLevel.WARNING,
+    )
+    var authenticationMachtingDiensten: List<AuthenticationMachtigingsDienst>
+        get() = authenticationMachtingsDiensten
+        set(value) {
+            authenticationMachtingsDiensten = value.toMutableList()
+        }
 
     init {
         try {
-            val authenticationMachtingsDiensten: MutableList<AuthenticationMachtigingsDienst> = mutableListOf()
             // first load the new machtigingsdienst configurations from the configurations properties
-            authenticationMachtingsDiensten.addAll(authenticationMachtingsDienstConfig.getMachtigingsDienstListFromConfiguration())
+            this.authenticationMachtingsDiensten.addAll(authenticationMachtingsDienstConfig.getMachtigingsDienstListFromConfiguration())
 
             // second load the machtigingsdienst from a resource url, to make it backwards compatible
             if (authenticationMachtingsDienstConfig.resourceUrl != null) {
                 val json = resourceLoader.getResource(authenticationMachtingsDienstConfig.resourceUrl!!).getContentAsString(Charsets.UTF_8)
                 logger.debug { "Machtigingsdiensten is loaded: $json" }
-                authenticationMachtingsDiensten.addAll(Mapper.get().readValue(json, object : TypeReference<List<AuthenticationMachtigingsDienst>>() {}))
+                this.authenticationMachtingsDiensten.addAll(Mapper.get().readValue(json, object : TypeReference<List<AuthenticationMachtigingsDienst>>() {}))
             }
-
-            authenticationMachtingDiensten = authenticationMachtingsDiensten
         } catch (ex: Exception) {
             logger.warn { "Could not load json from ${authenticationMachtingsDienstConfig.resourceUrl} with reason ${ex.message}" }
         }
     }
 
-    @Deprecated("Will be removed in a 5.0.0 release", ReplaceWith("getAuthenticationMachtingsDienst(uuid = uuid)"))
+    @Deprecated("Will be removed in the 5.0.0 release", ReplaceWith("getAuthenticationMachtingsDienst(uuid = uuid)"))
     fun getAuthenticationMachtingDienst(uuid: UUID?): AuthenticationMachtigingsDienst? = getAuthenticationMachtingsDienst(uuid = uuid)
 
     fun getAuthenticationMachtingsDienst(uuid: UUID?): AuthenticationMachtigingsDienst? {
         if (uuid == null) return null
-        return authenticationMachtingDiensten.find { it.uuid == uuid }
+        return authenticationMachtingsDiensten.find { it.uuid == uuid }
     }
 
     @Deprecated(
-        "Will be removed in a 5.0.0 release",
+        "Will be removed in the 5.0.0 release",
         ReplaceWith("hasMachtingsDienst(authentication = authentication)"),
     )
     fun hasMachtingDienst(authentication: CommonGroundAuthentication): Boolean = hasMachtingsDienst(authentication = authentication)
