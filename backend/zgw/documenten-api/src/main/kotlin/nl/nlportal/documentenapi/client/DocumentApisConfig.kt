@@ -60,10 +60,6 @@ class DocumentApisConfig {
                 .firstOrNull()
                 ?: throw NullPointerException("No documentapi configuration found for handling: $documentUrl")
 
-        @Deprecated(
-            "Will be removed in a future release.",
-            ReplaceWith("getConfigForDocumentUrl(documentUrl)"),
-        )
         fun getDocumentApiByDocumentTypeUrl(documentTypeUrl: String?): String =
             if (documentTypeUrl != null) {
                 configurations
