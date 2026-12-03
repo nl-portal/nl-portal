@@ -67,7 +67,7 @@ class DocumentenApiService(
         beschrijving: String? = null,
         documentapi: String? = null,
     ): Document {
-        val documentApi = documentapi ?: documentenApisConfigProperties.defaultDocumentApi
+        val documentApi = documentapi ?: documentenApisConfigProperties.getDocumentApiByDocumentTypeUrl(informatieobjecttype)
         val auteur =
             ReactiveSecurityContextHolder
                 .getContext()
