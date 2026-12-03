@@ -44,10 +44,19 @@ class AuthenticationMachtigingsDienstService(
         }
     }
 
+    @Deprecated("Will be removed in a future release", ReplaceWith("getAuthenticationMachtingsDienst(uuid = uuid)"))
+    fun getAuthenticationMachtingDienst(uuid: UUID?): AuthenticationMachtigingsDienst? = getAuthenticationMachtingsDienst(uuid = uuid)
+
     fun getAuthenticationMachtingsDienst(uuid: UUID?): AuthenticationMachtigingsDienst? {
         if (uuid == null) return null
         return authenticationMachtingsDiensten.find { it.uuid == uuid }
     }
+
+    @Deprecated(
+        "Will be removed in a future release",
+        ReplaceWith("hasMachtingsDienst(authentication = authentication)"),
+    )
+    fun hasMachtingDienst(authentication: CommonGroundAuthentication): Boolean = hasMachtingsDienst(authentication = authentication)
 
     fun hasMachtingsDienst(authentication: CommonGroundAuthentication): Boolean = authentication.machtigingsDienstUUIDs(authenticationMachtingsDienstConfig.allMachtigingUuid) != null
 
