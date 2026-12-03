@@ -58,6 +58,7 @@
 
 * [Release notes](release-notes/release-notes.md)
     * [4.0.0](release-notes/4.0.0/release-notes.md)
+    * [4.1.0](release-notes/4.1.0/release-notes.md)
 
 ## Support
 
