@@ -26,10 +26,11 @@ class AuthenticationMachtigingsDienstService(
     val authenticationMachtingsDienstConfig: AuthenticationMachtigingsDienstConfig,
     resourceLoader: ResourceLoader,
 ) {
-    var authenticationMachtingsDiensten: MutableList<AuthenticationMachtigingsDienst> = mutableListOf()
+    private var authenticationMachtingDiensten: List<AuthenticationMachtigingsDienst> = emptyList()
 
     init {
         try {
+            val authenticationMachtingsDiensten: MutableList<AuthenticationMachtigingsDienst> = mutableListOf()
             // first load the new machtigingsdienst configurations from the configurations properties
             authenticationMachtingsDiensten.addAll(authenticationMachtingsDienstConfig.getMachtigingsDienstListFromConfiguration())
 
@@ -37,23 +38,25 @@ class AuthenticationMachtigingsDienstService(
             if (authenticationMachtingsDienstConfig.resourceUrl != null) {
                 val json = resourceLoader.getResource(authenticationMachtingsDienstConfig.resourceUrl!!).getContentAsString(Charsets.UTF_8)
                 logger.debug { "Machtigingsdiensten is loaded: $json" }
-                this.authenticationMachtingsDiensten.addAll(Mapper.get().readValue(json, object : TypeReference<List<AuthenticationMachtigingsDienst>>() {}))
+                authenticationMachtingsDiensten.addAll(Mapper.get().readValue(json, object : TypeReference<List<AuthenticationMachtigingsDienst>>() {}))
             }
+
+            authenticationMachtingDiensten = authenticationMachtingsDiensten
         } catch (ex: Exception) {
             logger.warn { "Could not load json from ${authenticationMachtingsDienstConfig.resourceUrl} with reason ${ex.message}" }
         }
     }
 
-    @Deprecated("Will be removed in a future release", ReplaceWith("getAuthenticationMachtingsDienst(uuid = uuid)"))
+    @Deprecated("Will be removed in a 5.0.0 release", ReplaceWith("getAuthenticationMachtingsDienst(uuid = uuid)"))
     fun getAuthenticationMachtingDienst(uuid: UUID?): AuthenticationMachtigingsDienst? = getAuthenticationMachtingsDienst(uuid = uuid)
 
     fun getAuthenticationMachtingsDienst(uuid: UUID?): AuthenticationMachtigingsDienst? {
         if (uuid == null) return null
-        return authenticationMachtingsDiensten.find { it.uuid == uuid }
+        return authenticationMachtingDiensten.find { it.uuid == uuid }
     }
 
     @Deprecated(
-        "Will be removed in a future release",
+        "Will be removed in a 5.0.0 release",
         ReplaceWith("hasMachtingsDienst(authentication = authentication)"),
     )
     fun hasMachtingDienst(authentication: CommonGroundAuthentication): Boolean = hasMachtingsDienst(authentication = authentication)
