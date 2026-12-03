@@ -146,6 +146,7 @@ type OpenProductActie {
     naam: String!
     productTypeUuid: UUID
     uuid: UUID!
+    type: OpenProductActieType
 }
 
 type OpenProductBestand {
@@ -857,6 +858,12 @@ type OpenProductPrefillResponse {
     objectId: UUID
     hash: String
     formulierUrl: String
+}
+
+enum OpenProductActieType {
+    DMN
+    FORMULIER
+    API
 }
 
 scalar PositiveFloat

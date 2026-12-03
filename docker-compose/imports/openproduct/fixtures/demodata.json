@@ -606,6 +606,7 @@
       "uuid": "082d143f-6a53-4e08-bc3c-0488b3b490e4",
       "naam": "watkanikregelen-parkeren",
       "producttype": 1,
+      "type": "dmn",
       "direct_url": "",
       "dmn_config": 1,
       "dmn_tabel_id": "alg-parkeren",
@@ -644,6 +645,7 @@
       "uuid": "2435b986-7742-4cef-91f2-e1162c2f19c9",
       "naam": "watkanikregelen-belastingen",
       "producttype": 1,
+      "type": "dmn",
       "direct_url": "",
       "dmn_config": 1,
       "dmn_tabel_id": "alg-belastingen",
@@ -682,8 +684,33 @@
       "uuid": "5c2aee07-1703-417a-aad5-e796fc352b32",
       "naam": "prefill-actie",
       "producttype": 1,
+      "type": "formulier",
       "direct_url": "https://openformulieren-zgw.test.denhaag.nl/bericht-of-antwoord-voor-de-directeur-gemeentebelastingen",
-      "mapping": null
+      "mapping": {
+        "variabelen": {
+          "product": {
+            "pid": "$.uuid"
+          }
+        }
+      }
+    }
+  },
+  {
+    "model": "producttypen.actie",
+    "pk": 4,
+    "fields": {
+      "uuid": "05112389-8657-4663-b720-4b494eb995af",
+      "naam": "api-actie",
+      "producttype": 1,
+      "type": "api",
+      "direct_url": "http://dummy/api",
+      "mapping": {
+        "variabelen": {
+          "product": {
+            "pid": "$.uuid"
+          }
+        }
+      }
     }
   },
   {
