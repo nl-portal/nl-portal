@@ -7,8 +7,8 @@ export declare global {
     OIDC_POST_LOGOUT_REDIRECT_URI?: string;
     OIDC_AUTO_IDLE_SESSION_LOGOUT?: string;
     OIDC_IDLE_TIMEOUT_MINUTES?: string;
-    OIDC_SIGNIN_MAX_RETRIES?: string;
-    OIDC_SIGNIN_RETRY_DELAY_SECONDS?: string;
+    OIDC_MAX_RETRIES?: string;
+    OIDC_RETRY_DELAY_SECONDS?: string;
     GRAPHQL_URI: string;
     REST_URI: string;
   }

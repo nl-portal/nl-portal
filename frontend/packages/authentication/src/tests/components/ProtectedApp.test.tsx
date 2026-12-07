@@ -104,7 +104,7 @@ describe("ProtectedApp signin retries", () => {
   });
 
   it("retries a failed redirect with a delay and shows the error page after max retries", () => {
-    render({ signinMaxRetries: 2, signinRetryDelaySeconds: 1 });
+    render({ maxRetries: 2, retryDelaySeconds: 1 });
 
     act(() => vi.advanceTimersByTime(0));
     expect(signinRedirect).toHaveBeenCalledTimes(1);
@@ -125,8 +125,8 @@ describe("ProtectedApp signin retries", () => {
     expect(container.textContent).toBe("error-page");
   });
 
-  it("does not retry when signinMaxRetries is 0", () => {
-    render({ signinMaxRetries: 0 });
+  it("does not retry when maxRetries is 0", () => {
+    render({ maxRetries: 0 });
 
     act(() => vi.advanceTimersByTime(0));
     failRedirect();

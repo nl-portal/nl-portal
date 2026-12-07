@@ -32,17 +32,17 @@ export type ProtectedAppProps = {
   idleTimeoutMinutes?: number;
   showAutomaticLogoutWarning?: boolean;
   /** Number of times a failed sign-in redirect is retried before giving up. */
-  signinMaxRetries?: number;
+  maxRetries?: number;
   /** Delay in seconds between failed sign-in redirect attempts. */
-  signinRetryDelaySeconds?: number;
+  retryDelaySeconds?: number;
 };
 
 export const ProtectedApp = ({
   autoIdleSessionLogout = true,
   idleTimeoutMinutes = 15,
   showAutomaticLogoutWarning = true,
-  signinMaxRetries = 3,
-  signinRetryDelaySeconds = 1,
+  maxRetries = 3,
+  retryDelaySeconds = 1,
   children,
 }: PropsWithChildren<ProtectedAppProps>) => {
   const auth = useAuth();
@@ -62,15 +62,14 @@ export const ProtectedApp = ({
     // Redirect to oidc provider when user isn't authenticated or if there is no oidc token in the state (after hard refresh for example).
     // A failed redirect (e.g. oidc provider unavailable) is retried a limited number of times with a delay in between,
     // after that the nearest error boundary (the app's error page) takes over.
-    if (signinAttempts.current > signinMaxRetries) {
+    if (signinAttempts.current > maxRetries) {
       throw (
         auth.error ??
         new Error("Sign-in failed after maximum number of retries")
       );
     }
 
-    const delay =
-      signinAttempts.current === 0 ? 0 : signinRetryDelaySeconds * 1000;
+    const delay = signinAttempts.current === 0 ? 0 : retryDelaySeconds * 1000;
     const timeout = setTimeout(() => {
       signinAttempts.current += 1;
       auth.signinRedirect();

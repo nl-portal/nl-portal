@@ -45,8 +45,10 @@ export type SessionLengthManagementProps = {
 export type OidcProviderProps = OidcConfig &
   SessionLengthManagementProps & {
     children: React.ReactNode;
-    signinMaxRetries?: number;
-    signinRetryDelaySeconds?: number;
+    /** Number of times a failed sign-in redirect or a timed out silent token renewal is retried before giving up. */
+    maxRetries?: number;
+    /** Delay in seconds between sign-in redirect retries. Silent token renewal retries every 5 seconds (fixed by oidc-client-ts). */
+    retryDelaySeconds?: number;
     authenticationMethods?: AuthenticationMethods;
     extraQueryParams?: Record<string, string>;
   };
@@ -72,8 +74,8 @@ export const OidcProvider = ({
   children,
   autoIdleSessionLogout,
   idleTimeoutMinutes,
-  signinMaxRetries,
-  signinRetryDelaySeconds,
+  maxRetries = 3,
+  retryDelaySeconds = 1,
   extraQueryParams,
 }: OidcProviderProps) => {
   const [oidcToken, setOidcToken] = useState("");
@@ -87,6 +89,7 @@ export const OidcProvider = ({
     client_id: clientId,
     redirect_uri: generateRedirectUri(redirectUri, true),
     accessTokenExpiringNotificationTime: 15,
+    maxSilentRenewTimeoutRetries: maxRetries,
     post_logout_redirect_uri:
       postLogoutRedirectUri || generateRedirectUri(redirectUri, false),
     extraQueryParams: filterEmptyParams(extraQueryParams),
@@ -113,8 +116,8 @@ export const OidcProvider = ({
         <ProtectedApp
           autoIdleSessionLogout={autoIdleSessionLogout}
           idleTimeoutMinutes={idleTimeoutMinutes}
-          signinMaxRetries={signinMaxRetries}
-          signinRetryDelaySeconds={signinRetryDelaySeconds}
+          maxRetries={maxRetries}
+          retryDelaySeconds={retryDelaySeconds}
         >
           {children}
         </ProtectedApp>

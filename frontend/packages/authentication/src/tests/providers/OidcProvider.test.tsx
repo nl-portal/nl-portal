@@ -13,10 +13,57 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
+import { act } from "react";
+import { createRoot } from "react-dom/client";
+import { describe, expect, it, vi } from "vitest";
 import { OidcProvider } from "../../context/OidcContext";
+
+const authProviderProps = vi.fn();
+
+vi.mock("react-oidc-context", () => ({
+  AuthProvider: (props: Record<string, unknown>) => {
+    authProviderProps(props);
+    return null;
+  },
+}));
+
+(
+  globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }
+).IS_REACT_ACT_ENVIRONMENT = true;
+
+const renderProvider = (maxRetries?: number) => {
+  const root = createRoot(document.createElement("div"));
+  act(() =>
+    root.render(
+      <OidcProvider
+        url="http://localhost:8082/auth"
+        clientId="nl-portal"
+        realm="nlportal"
+        redirectUri="http://localhost:3000"
+        maxRetries={maxRetries}
+      >
+        <div />
+      </OidcProvider>,
+    ),
+  );
+  act(() => root.unmount());
+  return authProviderProps.mock.lastCall?.[0];
+};
 
 describe("OidcProvider", () => {
   it("is truthy", () => {
     expect(OidcProvider).toBeTruthy();
+  });
+
+  it("limits silent renew timeout retries to 3 by default", () => {
+    expect(renderProvider()).toMatchObject({
+      maxSilentRenewTimeoutRetries: 3,
+    });
+  });
+
+  it("passes maxRetries to the oidc client", () => {
+    expect(renderProvider(5)).toMatchObject({
+      maxSilentRenewTimeoutRetries: 5,
+    });
   });
 });

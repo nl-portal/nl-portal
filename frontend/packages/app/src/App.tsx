@@ -48,8 +48,8 @@ const App = () => {
           authenticationMethods={authenticationMethods}
           autoIdleSessionLogout={config.OIDC_AUTO_IDLE_SESSION_LOGOUT}
           idleTimeoutMinutes={config.OIDC_IDLE_TIMEOUT_MINUTES}
-          signinMaxRetries={config.OIDC_SIGNIN_MAX_RETRIES}
-          signinRetryDelaySeconds={config.OIDC_SIGNIN_RETRY_DELAY_SECONDS}
+          maxRetries={config.OIDC_MAX_RETRIES}
+          retryDelaySeconds={config.OIDC_RETRY_DELAY_SECONDS}
         >
           <ApiProvider
             graphqlUri={config.GRAPHQL_URI}
