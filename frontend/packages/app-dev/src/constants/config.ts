@@ -13,14 +13,22 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
+import { toBoolean, toNumber } from "@nl-portal/nl-portal-user-interface";
+
 export const config = {
   OIDC_URL: window.OIDC_URL,
   OIDC_REALM: window.OIDC_REALM,
   OIDC_CLIENT_ID: window.OIDC_CLIENT_ID,
   OIDC_REDIRECT_URI: window.OIDC_REDIRECT_URI,
   OIDC_POST_LOGOUT_REDIRECT_URI: window.OIDC_POST_LOGOUT_REDIRECT_URI,
-  OIDC_AUTO_IDLE_SESSION_LOGOUT: window.OIDC_AUTO_IDLE_SESSION_LOGOUT,
-  OIDC_IDLE_TIMEOUT_MINUTES: window.OIDC_IDLE_TIMEOUT_MINUTES,
+  OIDC_AUTO_IDLE_SESSION_LOGOUT: toBoolean(
+    window.OIDC_AUTO_IDLE_SESSION_LOGOUT,
+  ),
+  OIDC_IDLE_TIMEOUT_MINUTES: toNumber(window.OIDC_IDLE_TIMEOUT_MINUTES),
+  OIDC_SIGNIN_MAX_RETRIES: toNumber(window.OIDC_SIGNIN_MAX_RETRIES),
+  OIDC_SIGNIN_RETRY_DELAY_SECONDS: toNumber(
+    window.OIDC_SIGNIN_RETRY_DELAY_SECONDS,
+  ),
   GRAPHQL_URI: window.GRAPHQL_URI,
   REST_URI: window.REST_URI,
 };

@@ -45,6 +45,8 @@ export type SessionLengthManagementProps = {
 export type OidcProviderProps = OidcConfig &
   SessionLengthManagementProps & {
     children: React.ReactNode;
+    signinMaxRetries?: number;
+    signinRetryDelaySeconds?: number;
     authenticationMethods?: AuthenticationMethods;
     extraQueryParams?: Record<string, string>;
   };
@@ -70,6 +72,8 @@ export const OidcProvider = ({
   children,
   autoIdleSessionLogout,
   idleTimeoutMinutes,
+  signinMaxRetries,
+  signinRetryDelaySeconds,
   extraQueryParams,
 }: OidcProviderProps) => {
   const [oidcToken, setOidcToken] = useState("");
@@ -109,6 +113,8 @@ export const OidcProvider = ({
         <ProtectedApp
           autoIdleSessionLogout={autoIdleSessionLogout}
           idleTimeoutMinutes={idleTimeoutMinutes}
+          signinMaxRetries={signinMaxRetries}
+          signinRetryDelaySeconds={signinRetryDelaySeconds}
         >
           {children}
         </ProtectedApp>

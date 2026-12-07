@@ -13,7 +13,13 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-import { PropsWithChildren, useContext, useEffect, useState } from "react";
+import {
+  PropsWithChildren,
+  useContext,
+  useEffect,
+  useRef,
+  useState,
+} from "react";
 import { useAuth } from "react-oidc-context";
 import IdleTimer from "./IdleTimer";
 import { Paragraph } from "@gemeente-denhaag/typography";
@@ -25,24 +31,52 @@ export type ProtectedAppProps = {
   autoIdleSessionLogout?: boolean;
   idleTimeoutMinutes?: number;
   showAutomaticLogoutWarning?: boolean;
+  /** Number of times a failed sign-in redirect is retried before giving up. */
+  signinMaxRetries?: number;
+  /** Delay in seconds between failed sign-in redirect attempts. */
+  signinRetryDelaySeconds?: number;
 };
 
 export const ProtectedApp = ({
   autoIdleSessionLogout = true,
   idleTimeoutMinutes = 15,
   showAutomaticLogoutWarning = true,
+  signinMaxRetries = 3,
+  signinRetryDelaySeconds = 1,
   children,
 }: PropsWithChildren<ProtectedAppProps>) => {
   const auth = useAuth();
   const { oidcToken, setOidcToken } = useContext(OidcContext);
   const [showLogoutWarning, setShowLogoutWarning] = useState(false);
+  const signinAttempts = useRef(0);
   const intl = useIntl();
 
   useEffect(() => {
-    // Redirect to oidc provider when not loading and user isn't authenticated or if there is no oidc token in the state (after hard refresh for example)
-    if (!auth.isLoading && (!auth.isAuthenticated || !oidcToken)) {
-      auth.signinRedirect();
+    if (auth.isLoading) return;
+
+    if (auth.isAuthenticated && oidcToken) {
+      signinAttempts.current = 0;
+      return;
     }
+
+    // Redirect to oidc provider when user isn't authenticated or if there is no oidc token in the state (after hard refresh for example).
+    // A failed redirect (e.g. oidc provider unavailable) is retried a limited number of times with a delay in between,
+    // after that the nearest error boundary (the app's error page) takes over.
+    if (signinAttempts.current > signinMaxRetries) {
+      throw (
+        auth.error ??
+        new Error("Sign-in failed after maximum number of retries")
+      );
+    }
+
+    const delay =
+      signinAttempts.current === 0 ? 0 : signinRetryDelaySeconds * 1000;
+    const timeout = setTimeout(() => {
+      signinAttempts.current += 1;
+      auth.signinRedirect();
+    }, delay);
+
+    return () => clearTimeout(timeout);
   }, [oidcToken, auth.isLoading, auth.isAuthenticated]);
 
   useEffect(() => {
