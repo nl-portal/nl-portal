@@ -88,7 +88,6 @@ export const OidcProvider = ({
     authority: `${url}/realms/${realm}`,
     client_id: clientId,
     redirect_uri: generateRedirectUri(redirectUri, true),
-    accessTokenExpiringNotificationTime: 15,
     maxSilentRenewTimeoutRetries: maxRetries,
     post_logout_redirect_uri:
       postLogoutRedirectUri || generateRedirectUri(redirectUri, false),
