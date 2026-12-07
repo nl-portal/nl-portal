@@ -19,7 +19,7 @@ import org.springframework.boot.context.properties.ConfigurationProperties
 import java.util.UUID
 
 @ConfigurationProperties(prefix = "nl-portal.authentication.machtingsdienst")
-class AuthenticationMachtigingsDienstConfig(
+data class AuthenticationMachtigingsDienstConfig(
     var resourceUrl: String? = null,
     var allMachtigingUuid: UUID? = null,
     var configurations: List<AuthenticationMachtigingsDienst> = emptyList(),
@@ -27,10 +27,10 @@ class AuthenticationMachtigingsDienstConfig(
     fun getMachtigingsDienstListFromConfiguration(): List<AuthenticationMachtigingsDienst> = configurations
 }
 
-class AuthenticationMachtigingsDienst(
+data class AuthenticationMachtigingsDienst(
     var uuid: UUID,
     var naam: String,
     var zaakTypes: List<UUID> = listOf(),
-    var productTypes: List<UUID> = listOf(),
     var taakTypes: List<String> = listOf(),
+    var productTypes: List<UUID> = listOf(),
 )
