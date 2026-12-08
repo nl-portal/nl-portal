@@ -13,6 +13,10 @@ De volgende functionaliteiten zijn nieuw toegevoegd:
 * **Aantal taken in het voorbeeld instelbaar.**  
   `nl-portal.frontend.properties.overview-current-tasks-preview-length` (standaard `5`) bepaalt het aantal taken op de overzichtspagina en de themapagina's. De themapagina's gebruiken ook `overview-current-cases-preview-length` voor het aantal zaken. Zie [Frontend-features](../../configuratie/frontend-features.md#eigenschappen).
 * **Form.io wordt pas geladen als een taakformulier opent.**
+* **Inloggen stopt als de OIDC-provider niet bereikbaar is.**  
+  Is de OIDC-provider (bijvoorbeeld Keycloak) niet bereikbaar, dan probeert de frontend het inloggen `OIDC_MAX_RETRIES` keer opnieuw (standaard `3`), met `OIDC_RETRY_DELAY_SECONDS` ertussen (standaard `1`). Daarna toont de frontend de foutpagina, in plaats van de provider onbeperkt te blijven aanroepen. Een vernieuwing van het token die vastloopt op een timeout wordt ook maximaal `OIDC_MAX_RETRIES` keer opnieuw geprobeerd.
+* **Elke OIDC-provider, niet alleen Keycloak.**  
+  De frontend krijgt de volledige issuer-URL via `OIDC_AUTHORITY_URL` en bouwt geen Keycloak-URL meer op. De Content-Security-Policy van het frontend-image leidt de toegestane origin af van deze URL.
 
 ## Bugfixes
 
@@ -28,7 +32,13 @@ De volgende bugs zijn opgelost
 * **[ADDRESS BEFORE RELEASE, nl-portal-issues#187] Uploads gaan niet meer op informatieobjecttype naar een Documenten API.**  
   In 4.0.0 ging een upload naar de configuratie waarvan de `document-type-url` overeenkwam met het informatieobjecttype van de upload. Vanaf 4.1.0 gaat een upload naar de configuratie in `documentapi`, en anders naar `default-document-api`. Zie migratie-instructies.
 
+* **Frontend: `OIDC_URL` en `OIDC_REALM` vervangen door `OIDC_AUTHORITY_URL`.**  
+  De frontend en het frontend-image gebruiken `OIDC_URL` en `OIDC_REALM` niet meer. Zie migratie-instructies.
+
 **Alleen voor broncode-ontwikkelaars en maatwerkimplementaties:**
+
+* **`OidcProvider`: `url` en `realm` vervangen door `authorityUrl`.**  
+  Geef de volledige issuer-URL mee, voor Keycloak bijvoorbeeld ``authorityUrl={`${url}/realms/${realm}`}``.
 
 * **[ADDRESS BEFORE RELEASE, nl-portal-issues#188] `AuthenticationMachtigingsDienstService`: methodes en property hernoemd.**  
   `getAuthenticationMachtingDienst` heet nu `getAuthenticationMachtingsDienst`, `hasMachtingDienst` heet `hasMachtingsDienst` en `authenticationMachtingDiensten` heet `authenticationMachtingsDiensten` (nu een `MutableList`). `AuthenticationMachtigingsDienst` staat nu in `AuthenticationMachtigingsDienstConfig.kt` (zelfde package). `AuthenticationMachtigingsDienst` en `AuthenticationMachtigingsDienstConfig` zijn geen `data class` meer.
@@ -47,6 +57,9 @@ Heb je meer dan één configuratie onder `nl-portal.config.documentenapis.proper
 
 **[ADDRESS BEFORE RELEASE, nl-portal-issues#188] Maatwerk op de Machtigingsdienst.**  
 Pas aanroepen aan naar `getAuthenticationMachtingsDienst`, `hasMachtingsDienst` en `authenticationMachtingsDiensten`.
+
+**Frontend: `OIDC_AUTHORITY_URL` instellen.**  
+Vervang in de configuratie van de frontend `OIDC_URL` en `OIDC_REALM` door `OIDC_AUTHORITY_URL` met de volledige issuer-URL. Voor Keycloak is dat `<OIDC_URL>/realms/<OIDC_REALM>`, bijvoorbeeld `https://keycloak.example.com/realms/nl-portal`. Gebruik je een eigen `config.js`, pas dan `window.OIDC_URL` en `window.OIDC_REALM` op dezelfde manier aan.
 
 ## Bekende problemen
 

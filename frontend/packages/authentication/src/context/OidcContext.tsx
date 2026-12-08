@@ -30,9 +30,8 @@ export type AuthenticationMethods = {
 };
 
 export type OidcConfig = {
-  url: string;
+  authorityUrl: string;
   clientId: string;
-  realm: string;
   redirectUri: string;
   postLogoutRedirectUri?: string;
 };
@@ -66,9 +65,8 @@ const OidcContext = React.createContext<OidcContextInterface>(
 
 export const OidcProvider = ({
   authenticationMethods,
-  url,
+  authorityUrl,
   clientId,
-  realm,
   redirectUri,
   postLogoutRedirectUri,
   children,
@@ -85,7 +83,7 @@ export const OidcProvider = ({
   );
 
   const oidcConfig = {
-    authority: `${url}/realms/${realm}`,
+    authority: authorityUrl,
     client_id: clientId,
     redirect_uri: generateRedirectUri(redirectUri, true),
     maxSilentRenewTimeoutRetries: maxRetries,

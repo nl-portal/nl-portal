@@ -36,9 +36,8 @@ const renderProvider = (maxRetries?: number) => {
   act(() =>
     root.render(
       <OidcProvider
-        url="http://localhost:8082/auth"
+        authorityUrl="http://localhost:8082/auth/realms/nlportal"
         clientId="nl-portal"
-        realm="nlportal"
         redirectUri="http://localhost:3000"
         maxRetries={maxRetries}
       >

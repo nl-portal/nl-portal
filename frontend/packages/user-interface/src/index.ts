@@ -84,3 +84,4 @@ export * from "./contexts/NotificationContext";
 
 export * from "./utils/person-data";
 export * from "./utils/parse-config";
+export * from "./utils/verify-config";
