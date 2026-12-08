@@ -45,4 +45,27 @@ describe("verifyConfig", () => {
     expect(log).toHaveBeenCalledWith("REST_URI is not set");
     expect(log).toHaveBeenCalledTimes(2);
   });
+
+  it("accepts the deprecated OIDC_URL and OIDC_REALM instead of OIDC_AUTHORITY_URL", () => {
+    expect(
+      verifyConfig({
+        ...validConfig,
+        OIDC_AUTHORITY_URL: undefined,
+        OIDC_URL: "http://localhost:8082/auth",
+        OIDC_REALM: "nlportal",
+      }),
+    ).toBe(true);
+  });
+
+  it("requires OIDC_REALM when OIDC_URL is used", () => {
+    vi.spyOn(console, "log").mockImplementation(() => {});
+
+    expect(
+      verifyConfig({
+        ...validConfig,
+        OIDC_AUTHORITY_URL: undefined,
+        OIDC_URL: "http://localhost:8082/auth",
+      }),
+    ).toBe(false);
+  });
 });

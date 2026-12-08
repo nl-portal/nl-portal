@@ -44,6 +44,8 @@ const App = () => {
       <LocalizationProvider customMessages={CUSTOM_MESSAGES}>
         <OidcProvider
           authorityUrl={config.OIDC_AUTHORITY_URL}
+          url={config.OIDC_URL}
+          realm={config.OIDC_REALM}
           clientId={config.OIDC_CLIENT_ID}
           redirectUri={config.OIDC_REDIRECT_URI}
           postLogoutRedirectUri={config.OIDC_POST_LOGOUT_REDIRECT_URI}

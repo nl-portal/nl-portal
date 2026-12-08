@@ -2,6 +2,7 @@
 # Sourced by the nginx entrypoint (*.envsh) before the nginx templates are rendered.
 # Derives the origin (scheme://host[:port]) of the OIDC provider for the Content-Security-Policy,
 # e.g. https://keycloak.example.com/realms/nl-portal -> https://keycloak.example.com
-OIDC_ORIGIN="$(printf '%s' "${OIDC_AUTHORITY_URL}" | sed -E 's#^([a-zA-Z][a-zA-Z0-9+.-]*://[^/?#]+).*#\1#')"
+# Falls back to the deprecated OIDC_URL when OIDC_AUTHORITY_URL is not set.
+OIDC_ORIGIN="$(printf '%s' "${OIDC_AUTHORITY_URL:-${OIDC_URL}}" | sed -E 's#^([a-zA-Z][a-zA-Z0-9+.-]*://[^/?#]+).*#\1#')"
 export OIDC_ORIGIN
 echo "[NL Portal] OIDC origin for CSP: ${OIDC_ORIGIN}"

@@ -15,18 +15,30 @@
  */
 const REQUIRED_CONFIG_KEYS = [
   "OIDC_CLIENT_ID",
-  "OIDC_AUTHORITY_URL",
   "OIDC_REDIRECT_URI",
   "GRAPHQL_URI",
   "REST_URI",
 ] as const;
 
 type RequiredConfig = Partial<
-  Record<(typeof REQUIRED_CONFIG_KEYS)[number], string>
+  Record<
+    | (typeof REQUIRED_CONFIG_KEYS)[number]
+    | "OIDC_AUTHORITY_URL"
+    | "OIDC_URL"
+    | "OIDC_REALM",
+    string
+  >
 >;
 
 export const verifyConfig = (config: RequiredConfig) => {
-  const missingKeys = REQUIRED_CONFIG_KEYS.filter((key) => !config[key]);
+  const missingKeys: string[] = REQUIRED_CONFIG_KEYS.filter(
+    (key) => !config[key],
+  );
+
+  // OIDC_URL and OIDC_REALM are the deprecated fallback for OIDC_AUTHORITY_URL
+  if (!config.OIDC_AUTHORITY_URL && !(config.OIDC_URL && config.OIDC_REALM)) {
+    missingKeys.push("OIDC_AUTHORITY_URL");
+  }
 
   missingKeys.forEach((key) => console.log(`${key} is not set`));
 

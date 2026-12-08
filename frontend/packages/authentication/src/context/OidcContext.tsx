@@ -30,7 +30,12 @@ export type AuthenticationMethods = {
 };
 
 export type OidcConfig = {
-  authorityUrl: string;
+  /** Full issuer URL of the OIDC provider. Takes precedence over url and realm. */
+  authorityUrl?: string;
+  /** @deprecated Use authorityUrl. Keycloak base URL, combined with realm when authorityUrl is not set. */
+  url?: string;
+  /** @deprecated Use authorityUrl. Keycloak realm, combined with url when authorityUrl is not set. */
+  realm?: string;
   clientId: string;
   redirectUri: string;
   postLogoutRedirectUri?: string;
@@ -66,6 +71,8 @@ const OidcContext = React.createContext<OidcContextInterface>(
 export const OidcProvider = ({
   authenticationMethods,
   authorityUrl,
+  url,
+  realm,
   clientId,
   redirectUri,
   postLogoutRedirectUri,
@@ -83,7 +90,7 @@ export const OidcProvider = ({
   );
 
   const oidcConfig = {
-    authority: authorityUrl,
+    authority: authorityUrl || `${url}/realms/${realm}`,
     client_id: clientId,
     redirect_uri: generateRedirectUri(redirectUri, true),
     maxSilentRenewTimeoutRetries: maxRetries,

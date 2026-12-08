@@ -31,12 +31,17 @@ vi.mock("react-oidc-context", () => ({
   globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }
 ).IS_REACT_ACT_ENVIRONMENT = true;
 
-const renderProvider = (maxRetries?: number) => {
+const renderProvider = (
+  maxRetries?: number,
+  oidcProps: Record<string, string> = {
+    authorityUrl: "http://localhost:8082/auth/realms/nlportal",
+  },
+) => {
   const root = createRoot(document.createElement("div"));
   act(() =>
     root.render(
       <OidcProvider
-        authorityUrl="http://localhost:8082/auth/realms/nlportal"
+        {...oidcProps}
         clientId="nl-portal"
         redirectUri="http://localhost:3000"
         maxRetries={maxRetries}
@@ -64,5 +69,32 @@ describe("OidcProvider", () => {
     expect(renderProvider(5)).toMatchObject({
       maxSilentRenewTimeoutRetries: 5,
     });
+  });
+
+  it("uses authorityUrl as authority", () => {
+    expect(renderProvider()).toMatchObject({
+      authority: "http://localhost:8082/auth/realms/nlportal",
+    });
+  });
+
+  it("falls back to url and realm when authorityUrl is not set", () => {
+    expect(
+      renderProvider(undefined, {
+        url: "http://localhost:8082/auth",
+        realm: "nlportal",
+      }),
+    ).toMatchObject({
+      authority: "http://localhost:8082/auth/realms/nlportal",
+    });
+  });
+
+  it("prefers authorityUrl over url and realm", () => {
+    expect(
+      renderProvider(undefined, {
+        authorityUrl: "https://idp.example.com/tenant",
+        url: "http://localhost:8082/auth",
+        realm: "nlportal",
+      }),
+    ).toMatchObject({ authority: "https://idp.example.com/tenant" });
   });
 });

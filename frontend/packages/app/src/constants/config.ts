@@ -17,6 +17,8 @@ import { toBoolean, toNumber } from "@nl-portal/nl-portal-user-interface";
 
 export const config = {
   OIDC_AUTHORITY_URL: window.OIDC_AUTHORITY_URL,
+  OIDC_URL: window.OIDC_URL,
+  OIDC_REALM: window.OIDC_REALM,
   OIDC_CLIENT_ID: window.OIDC_CLIENT_ID,
   OIDC_REDIRECT_URI: window.OIDC_REDIRECT_URI,
   OIDC_POST_LOGOUT_REDIRECT_URI: window.OIDC_POST_LOGOUT_REDIRECT_URI,
