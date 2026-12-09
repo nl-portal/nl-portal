@@ -9,7 +9,6 @@
       * [Local (build from source)](#local-build-from-source)
       * [Remote (published images)](#remote-published-images)
       * [From sources (active development, fast inner loop)](#from-sources-active-development-fast-inner-loop)
-    * [Side by side with the Configuration Panel](#side-by-side-with-the-configuration-panel)
     * [Starting up supporting services only](#starting-up-supporting-services-only)
       * [Including all ZGW related services](#including-all-zgw-related-services)
       * [Keycloak and database only](#keycloak-and-database-only)
@@ -68,7 +67,8 @@ helper container has the alias `nl-portal`.
 | OpenKlant 2 Database (postgres)         | -    | `--profile zgw`, `--profile openklant`                                                                      |
 | Open Object                             | 8010 | `--profile zgw`, `--profile objecten`                                                                       |
 | Open Notificaties                       | 8012 | `--profile zgw`, `--profile objecten`                                                                       |
-| OpenProduct                             | 8015 | `--profile zgw`, `--profile openproduct`                                                                    |
+| OpenProduct                             | 8015 | `--profile zgw`, `--profile openproduct                                                                    |
+| OpenVTB                             | 8016 | `--profile zgw`, `--profile openvtb                                                                    |
 | Redis                                   | -    | `--profile zgw`, `--profile openzaak`, `--profile objecten`, `--profile openklant`, `--profile openproduct` |
 | Haalcentraal BRP                        | 5010 | `--profile haalcentraal`                                                                                    |
 | Haalcentraal Bewoning                   | 5011 | `--profile haalcentraal`                                                                                    |
@@ -192,22 +192,23 @@ docker compose --profile zgw up -d
 
 The following services will be started:
 
-| Service                           |      Mapped port      |
-|-----------------------------------|:-------------:|
-| NL Portal database (postgres)     |  5432         |
-| Keycloak                          |  8082         |
-| Keycloak database (postgres)      |    -   |
-| Open Zaak                         | 8001 |
-| Open Zaak database (postgis)      | - |
-| Open Objecten                     | 8010 |
-| Open Objecten database (postgis)  | - |
-| Open Notificaties                 | 8012 |
-| Open Notificaties database (postgres) | - |
-| OpenKlant 2                       | 8014 |
-| OpenKlant 2 database (postgres)   | - |
-| OpenProduct                       | 8015 |
-| OpenProduct database (postgres)   | - |
-| Redis                             | - |
+| Service                               | Mapped port |
+|---------------------------------------|:-----------:|
+| NL Portal database (postgres)         |    5432     |
+| Keycloak                              |    8082     |
+| Keycloak database (postgres)          |      -      |
+| Open Zaak                             |    8001     |
+| Open Zaak database (postgis)          |      -      |
+| Open Objecten                         |    8010     |
+| Open Objecten database (postgis)      |      -      |
+| Open Notificaties                     |    8012     |
+| Open Notificaties database (postgres) |      -      |
+| OpenKlant 2                           |    8014     |
+| OpenKlant 2 database (postgres)       |      -      |
+| OpenProduct                           |    8015     |
+| OpenProduct database (postgres)       |      -      |
+| OpenVTB                               |    8016     |
+| Redis                                 |      -      |
 
 #### Haalcentraal only
 Execute the following command:
