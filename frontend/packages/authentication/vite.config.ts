@@ -15,7 +15,7 @@
  */
 
 import { resolve } from "path";
-import { defineConfig } from "vite";
+import { defineConfig } from "vitest/config";
 import react from "@vitejs/plugin-react";
 import dts from "vite-plugin-dts";
 import peerDepsExternal from "rollup-plugin-peer-deps-external";
@@ -30,6 +30,9 @@ export default defineConfig({
       formats: ["es"],
     },
     rolldownOptions: {
+      watch: {
+        include: ["src/**"],
+      },
       output: {
         entryFileNames: "[name].js",
         globals: {
