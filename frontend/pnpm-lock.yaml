@@ -5,7 +5,6 @@ settings:
   excludeLinksFromLockfile: false
 
 overrides:
-  rolldown: 1.3.4
   uuid@9: 11.1.1
   lodash-es: 4.18.1
 
@@ -75,7 +74,7 @@ importers:
         version: 6.0.3
       vitest:
         specifier: ^4.1.11
-        version: 4.1.12(@types/node@26.1.0)(@vitest/coverage-v8@4.1.12)(@vitest/ui@4.1.12)(jiti@2.7.0)(jsdom@30.1.3)(sass@1.108.2)(yaml@2.9.1)
+        version: 4.1.12(@types/node@26.1.0)(@vitest/coverage-v8@4.1.12)(@vitest/ui@4.1.12)(jsdom@30.1.3)(vite@8.4.0(@types/node@26.1.0)(jiti@2.7.0)(sass@1.108.2)(yaml@2.9.1))
 
   packages/api:
     dependencies:
@@ -110,6 +109,9 @@ importers:
       '@types/react-dom':
         specifier: ^19.2.5
         version: 19.3.0(@types/react@19.3.3)
+      '@types/rollup-plugin-peer-deps-external':
+        specifier: 2.2.6
+        version: 2.2.6
       '@vitejs/plugin-react':
         specifier: ^6.1.0
         version: 6.3.0(vite@8.4.0(@types/node@26.1.0)(jiti@2.7.0)(sass@1.108.2)(yaml@2.9.1))
@@ -136,7 +138,7 @@ importers:
         version: 5.1.2(rolldown@1.3.4)(supports-color@10.2.2)(typescript@6.0.3)(vite@8.4.0(@types/node@26.1.0)(jiti@2.7.0)(sass@1.108.2)(yaml@2.9.1))
       vitest:
         specifier: ^4.1.11
-        version: 4.1.12(@types/node@26.1.0)(@vitest/coverage-v8@4.1.12)(@vitest/ui@4.1.12)(jiti@2.7.0)(jsdom@30.1.3)(sass@1.108.2)(yaml@2.9.1)
+        version: 4.1.12(@types/node@26.1.0)(@vitest/coverage-v8@4.1.12)(@vitest/ui@4.1.12)(jsdom@30.1.3)(vite@8.4.0(@types/node@26.1.0)(jiti@2.7.0)(sass@1.108.2)(yaml@2.9.1))
       wait-on:
         specifier: ^9.1.0
         version: 9.5.1(debug@4.4.3(supports-color@10.2.2))(supports-color@10.2.2)
@@ -230,7 +232,7 @@ importers:
         version: 8.4.0(@types/node@26.1.0)(jiti@2.7.0)(sass@1.108.2)(yaml@2.9.1)
       vitest:
         specifier: 4.1.12
-        version: 4.1.12(@types/node@26.1.0)(@vitest/coverage-v8@4.1.12)(@vitest/ui@4.1.12)(jiti@2.7.0)(jsdom@30.1.3)(sass@1.108.2)(yaml@2.9.1)
+        version: 4.1.12(@types/node@26.1.0)(@vitest/coverage-v8@4.1.12)(@vitest/ui@4.1.12)(jsdom@30.1.3)(vite@8.4.0(@types/node@26.1.0)(jiti@2.7.0)(sass@1.108.2)(yaml@2.9.1))
       wait-on:
         specifier: 9.5.1
         version: 9.5.1(debug@4.4.3(supports-color@10.2.2))(supports-color@10.2.2)
@@ -330,7 +332,7 @@ importers:
         version: 8.4.0(@types/node@26.1.0)(jiti@2.7.0)(sass@1.108.2)(yaml@2.9.1)
       vitest:
         specifier: ^4.1.11
-        version: 4.1.12(@types/node@26.1.0)(@vitest/coverage-v8@4.1.12)(@vitest/ui@4.1.12)(jiti@2.7.0)(jsdom@30.1.3)(sass@1.108.2)(yaml@2.9.1)
+        version: 4.1.12(@types/node@26.1.0)(@vitest/coverage-v8@4.1.12)(@vitest/ui@4.1.12)(jsdom@30.1.3)(vite@8.4.0(@types/node@26.1.0)(jiti@2.7.0)(sass@1.108.2)(yaml@2.9.1))
       wait-on:
         specifier: 9.5.1
         version: 9.5.1(debug@4.4.3(supports-color@10.2.2))(supports-color@10.2.2)
@@ -359,6 +361,9 @@ importers:
       '@types/react-dom':
         specifier: ^19.2.5
         version: 19.3.0(@types/react@19.3.3)
+      '@types/rollup-plugin-peer-deps-external':
+        specifier: 2.2.6
+        version: 2.2.6
       '@vitejs/plugin-react':
         specifier: ^6.1.0
         version: 6.3.0(vite@8.4.0(@types/node@26.1.0)(jiti@2.7.0)(sass@1.108.2)(yaml@2.9.1))
@@ -391,7 +396,7 @@ importers:
         version: 5.1.2(rolldown@1.3.4)(supports-color@10.2.2)(typescript@6.0.3)(vite@8.4.0(@types/node@26.1.0)(jiti@2.7.0)(sass@1.108.2)(yaml@2.9.1))
       vitest:
         specifier: ^4.1.11
-        version: 4.1.12(@types/node@26.1.0)(@vitest/coverage-v8@4.1.12)(@vitest/ui@4.1.12)(jiti@2.7.0)(jsdom@30.1.3)(sass@1.108.2)(yaml@2.9.1)
+        version: 4.1.12(@types/node@26.1.0)(@vitest/coverage-v8@4.1.12)(@vitest/ui@4.1.12)(jsdom@30.1.3)(vite@8.4.0(@types/node@26.1.0)(jiti@2.7.0)(sass@1.108.2)(yaml@2.9.1))
 
   packages/localization:
     dependencies:
@@ -411,6 +416,9 @@ importers:
       '@types/react-dom':
         specifier: ^19.2.5
         version: 19.3.0(@types/react@19.3.3)
+      '@types/rollup-plugin-peer-deps-external':
+        specifier: 2.2.6
+        version: 2.2.6
       '@vitejs/plugin-react':
         specifier: ^6.1.0
         version: 6.3.0(vite@8.4.0(@types/node@26.1.0)(jiti@2.7.0)(sass@1.108.2)(yaml@2.9.1))
@@ -437,7 +445,7 @@ importers:
         version: 5.1.2(rolldown@1.3.4)(supports-color@10.2.2)(typescript@6.0.3)(vite@8.4.0(@types/node@26.1.0)(jiti@2.7.0)(sass@1.108.2)(yaml@2.9.1))
       vitest:
         specifier: ^4.1.11
-        version: 4.1.12(@types/node@26.1.0)(@vitest/coverage-v8@4.1.12)(@vitest/ui@4.1.12)(jiti@2.7.0)(jsdom@30.1.3)(sass@1.108.2)(yaml@2.9.1)
+        version: 4.1.12(@types/node@26.1.0)(@vitest/coverage-v8@4.1.12)(@vitest/ui@4.1.12)(jsdom@30.1.3)(vite@8.4.0(@types/node@26.1.0)(jiti@2.7.0)(sass@1.108.2)(yaml@2.9.1))
 
   packages/user-interface:
     dependencies:
@@ -628,6 +636,9 @@ importers:
       '@types/react-dom':
         specifier: ^19.2.5
         version: 19.3.0(@types/react@19.3.3)
+      '@types/rollup-plugin-peer-deps-external':
+        specifier: 2.2.6
+        version: 2.2.6
       '@vitejs/plugin-react':
         specifier: ^6.1.0
         version: 6.3.0(vite@8.4.0(@types/node@26.1.0)(jiti@2.7.0)(sass@1.108.2)(yaml@2.9.1))
@@ -669,7 +680,7 @@ importers:
         version: 5.1.2(rolldown@1.3.4)(supports-color@10.2.2)(typescript@6.0.3)(vite@8.4.0(@types/node@26.1.0)(jiti@2.7.0)(sass@1.108.2)(yaml@2.9.1))
       vitest:
         specifier: ^4.1.11
-        version: 4.1.12(@types/node@26.1.0)(@vitest/coverage-v8@4.1.12)(@vitest/ui@4.1.12)(jiti@2.7.0)(jsdom@30.1.3)(sass@1.108.2)(yaml@2.9.1)
+        version: 4.1.12(@types/node@26.1.0)(@vitest/coverage-v8@4.1.12)(@vitest/ui@4.1.12)(jsdom@30.1.3)(vite@8.4.0(@types/node@26.1.0)(jiti@2.7.0)(sass@1.108.2)(yaml@2.9.1))
       wait-on:
         specifier: ^9.1.0
         version: 9.5.1(debug@4.4.3(supports-color@10.2.2))(supports-color@10.2.2)
@@ -2119,6 +2130,11 @@ packages:
 
   '@types/react@19.3.3':
     resolution: {integrity: sha512-K8uWpJc4teiuOPdiP1umjeA9rGMgVPiXuoL66fcS1QlwBT1WMqY8PORmub9FadopIs+RCW6siYEs7Lpq+vDlog==}
+
+  '@types/rollup-plugin-peer-deps-external@2.2.6':
+    resolution: {integrity: sha512-rR0p2+VZ5+RTyTA+MemzE7RQs3vkGNsYsEZIl+RahwrJOtEDEg+a5RCnigSwPkBtu4H7dyVHXyUZfiZU2dwjdw==}
+    peerDependencies:
+      rollup: '*'
 
   '@types/trusted-types@2.0.7':
     resolution: {integrity: sha512-ScaPdn1dQczgbl0QFTeTOmVHFULt394XJgOQNoyVhZ6r2vLnMLJfBPd53SB52T/3G36VI1/g2MZaX0cwDuXsfw==}
@@ -6114,7 +6130,7 @@ packages:
       '@rspack/core': ^1
       '@vue/language-core': ^3.1.5
       esbuild: '*'
-      rolldown: 1.3.4
+      rolldown: '*'
       rollup: '>=3'
       typescript: '>=4'
       vite: '>=3'
@@ -8107,7 +8123,7 @@ snapshots:
       picocolors: 1.1.1
       redent: 3.0.0
     optionalDependencies:
-      vitest: 4.1.12(@types/node@26.1.0)(@vitest/coverage-v8@4.1.12)(@vitest/ui@4.1.12)(jiti@2.7.0)(jsdom@30.1.3)(sass@1.108.2)(yaml@2.9.1)
+      vitest: 4.1.12(@types/node@26.1.0)(@vitest/coverage-v8@4.1.12)(@vitest/ui@4.1.12)(jsdom@30.1.3)(vite@8.4.0(@types/node@26.1.0)(jiti@2.7.0)(sass@1.108.2)(yaml@2.9.1))
 
   '@testing-library/react@16.3.3(@testing-library/dom@10.4.2)(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
@@ -8151,6 +8167,8 @@ snapshots:
   '@types/react@19.3.3':
     dependencies:
       csstype: 3.2.3
+
+  '@types/rollup-plugin-peer-deps-external@2.2.6': {}
 
   '@types/trusted-types@2.0.7':
     optional: true
@@ -9784,7 +9802,7 @@ snapshots:
       obug: 2.1.4
       std-env: 4.2.0
       tinyrainbow: 3.1.1
-      vitest: 4.1.12(@types/node@26.1.0)(@vitest/coverage-v8@4.1.12)(@vitest/ui@4.1.12)(jiti@2.7.0)(jsdom@30.1.3)(sass@1.108.2)(yaml@2.9.1)
+      vitest: 4.1.12(@types/node@26.1.0)(@vitest/coverage-v8@4.1.12)(@vitest/ui@4.1.12)(jsdom@30.1.3)(vite@8.4.0(@types/node@26.1.0)(jiti@2.7.0)(sass@1.108.2)(yaml@2.9.1))
 
   '@vitest/expect@4.1.12':
     dependencies:
@@ -9830,7 +9848,7 @@ snapshots:
       sirv: 3.0.2
       tinyglobby: 0.2.17
       tinyrainbow: 3.1.1
-      vitest: 4.1.12(@types/node@26.1.0)(@vitest/coverage-v8@4.1.12)(@vitest/ui@4.1.12)(jiti@2.7.0)(jsdom@30.1.3)(sass@1.108.2)(yaml@2.9.1)
+      vitest: 4.1.12(@types/node@26.1.0)(@vitest/coverage-v8@4.1.12)(@vitest/ui@4.1.12)(jsdom@30.1.3)(vite@8.4.0(@types/node@26.1.0)(jiti@2.7.0)(sass@1.108.2)(yaml@2.9.1))
 
   '@vitest/utils@4.1.12':
     dependencies:
@@ -12582,7 +12600,7 @@ snapshots:
       sass: 1.108.2
       yaml: 2.9.1
 
-  vitest@4.1.12(@types/node@26.1.0)(@vitest/coverage-v8@4.1.12)(@vitest/ui@4.1.12)(jiti@2.7.0)(jsdom@30.1.3)(sass@1.108.2)(yaml@2.9.1):
+  vitest@4.1.12(@types/node@26.1.0)(@vitest/coverage-v8@4.1.12)(@vitest/ui@4.1.12)(jsdom@30.1.3)(vite@8.4.0(@types/node@26.1.0)(jiti@2.7.0)(sass@1.108.2)(yaml@2.9.1)):
     dependencies:
       '@vitest/expect': 4.1.12
       '@vitest/mocker': 4.1.12(vite@8.4.0(@types/node@26.1.0)(jiti@2.7.0)(sass@1.108.2)(yaml@2.9.1))
@@ -12610,18 +12628,7 @@ snapshots:
       '@vitest/ui': 4.1.12(vitest@4.1.12)
       jsdom: 30.1.3
     transitivePeerDependencies:
-      - '@vitejs/devtools'
-      - esbuild
-      - jiti
-      - less
       - msw
-      - sass
-      - sass-embedded
-      - stylus
-      - sugarss
-      - terser
-      - tsx
-      - yaml
 
   vm-browserify@1.1.2: {}
 
