@@ -9,7 +9,8 @@ query {
          numberOfElements
          content {
             uuid,
-            naam
+            naam,
+            type
         }
     }
 }
