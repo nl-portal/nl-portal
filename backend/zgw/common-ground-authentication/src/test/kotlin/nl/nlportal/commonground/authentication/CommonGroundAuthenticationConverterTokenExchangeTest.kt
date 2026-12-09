@@ -188,7 +188,7 @@ internal class CommonGroundAuthenticationConverterTokenExchangeTest {
             converter(
                 version = TokenExchangeVersion.V1,
                 audience = "nl-portal-token-exchange",
-                tokenExchangeAuthorityUrl = "http://${mockServer.hostName}:${mockServer.port}/auth/realms/nlportal1/protocol/openid-connect/token",
+                tokenExchangeEndpointUrl = "http://${mockServer.hostName}:${mockServer.port}/auth/realms/nlportal1/protocol/openid-connect/token",
             )
         mockServer.enqueue(tokenResponse())
 
@@ -204,7 +204,7 @@ internal class CommonGroundAuthenticationConverterTokenExchangeTest {
     private fun converter(
         version: TokenExchangeVersion,
         audience: String,
-        tokenExchangeAuthorityUrl: String? = null,
+        tokenExchangeEndpointUrl: String? = null,
     ): CommonGroundAuthenticationConverter =
         CommonGroundAuthenticationConverter(
             decoder,
@@ -213,7 +213,7 @@ internal class CommonGroundAuthenticationConverterTokenExchangeTest {
                 audience = audience,
                 credentials = KeycloakCredentials("secret"),
                 tokenExchangeVersion = version,
-                tokenExchangeAuthorityUrl = tokenExchangeAuthorityUrl,
+                tokenExchangeEndpointUrl = tokenExchangeEndpointUrl,
             ),
         )
 
