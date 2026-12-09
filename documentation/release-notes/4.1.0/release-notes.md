@@ -16,6 +16,11 @@ De volgende functionaliteiten zijn nieuw toegevoegd:
 * **Document voor informatieobjecttype**
   Als documentapi property mee gegeven bij de upload zal deze als eerste gebruikt worden om de document configuratie te vinden, voor dat eventueel de informatieobjecttypeurl gebruikt wordt
 
+* **Inloggen stopt als de OIDC-provider niet bereikbaar is.**  
+  Is de OIDC-provider (bijvoorbeeld Keycloak) niet bereikbaar, dan probeert de frontend het inloggen `OIDC_MAX_RETRIES` keer opnieuw (standaard `3`), met `OIDC_RETRY_DELAY_SECONDS` ertussen (standaard `1`). Daarna toont de frontend de foutpagina, in plaats van de provider onbeperkt te blijven aanroepen. Een vernieuwing van het token die vastloopt op een timeout wordt ook maximaal `OIDC_MAX_RETRIES` keer opnieuw geprobeerd.
+* **Elke OIDC-provider, niet alleen Keycloak.**  
+  De frontend krijgt de volledige issuer-URL via `OIDC_AUTHORITY_URL` en bouwt geen Keycloak-URL meer op. De Content-Security-Policy van het frontend-image leidt de toegestane origin af van deze URL.
+  De backend krijgt een volledige issuer-url via `KEYCLOAK_TOKEN_EXCHANGE_ENDPOINT_URL` to be keycloak independent, falling back to the token's iss claim when not set.
 ## Bugfixes
 
 De volgende bugs zijn opgelost
@@ -32,6 +37,7 @@ De volgende bugs zijn opgelost
 
 **Alleen voor broncode-ontwikkelaars en maatwerkimplementaties:**
 
+
 * **[ADDRESS BEFORE RELEASE, nl-portal-issues#188] `AuthenticationMachtigingsDienstService`: methodes en property hernoemd.**  
   `getAuthenticationMachtingDienst` heet nu `getAuthenticationMachtingsDienst`, `hasMachtingDienst` heet `hasMachtingsDienst` en `authenticationMachtingDiensten` heet `authenticationMachtingsDiensten` (nu een `MutableList`). `AuthenticationMachtigingsDienst` staat nu in `AuthenticationMachtigingsDienstConfig.kt` (zelfde package). `AuthenticationMachtigingsDienst` en `AuthenticationMachtigingsDienstConfig` zijn geen `data class` meer.
 * **[ADDRESS BEFORE RELEASE, nl-portal-issues#189] Haalcentraal HR: `hoofdvestiging` is nullable.**  
@@ -39,7 +45,10 @@ De volgende bugs zijn opgelost
 
 ## Deprecations
 
-Er zijn geen deprecations
+* **Frontend: `OIDC_URL` en `OIDC_REALM`.**  
+  Gebruik `OIDC_AUTHORITY_URL`. Is `OIDC_AUTHORITY_URL` niet gezet, dan gebruikt de frontend nog `<OIDC_URL>/realms/<OIDC_REALM>`, en leidt het frontend-image de CSP-origin af van `OIDC_URL`. Zie migratie-instructies.
+* **`OidcProvider`: props `url` en `realm`.**  
+  Gebruik `authorityUrl` met de volledige issuer-URL. Zonder `authorityUrl` gebruikt `OidcProvider` nog `${url}/realms/${realm}`.
 
 ## Migratie-instructies
 
@@ -48,6 +57,9 @@ Heb je meer dan één configuratie onder `nl-portal.config.documentenapis.proper
 
 **[ADDRESS BEFORE RELEASE, nl-portal-issues#188] Maatwerk op de Machtigingsdienst.**  
 Pas aanroepen aan naar `getAuthenticationMachtingsDienst`, `hasMachtingsDienst` en `authenticationMachtingsDiensten`.
+
+**Frontend: `OIDC_AUTHORITY_URL` instellen (aanbevolen).**  
+`OIDC_URL` en `OIDC_REALM` werken nog, maar zijn deprecated. Vervang ze in de configuratie van de frontend door `OIDC_AUTHORITY_URL` met de volledige issuer-URL. Voor Keycloak is dat `<OIDC_URL>/realms/<OIDC_REALM>`, bijvoorbeeld `https://keycloak.example.com/realms/nl-portal`. Gebruik je een eigen `config.js`, pas dan `window.OIDC_URL` en `window.OIDC_REALM` op dezelfde manier aan.
 
 ## Bekende problemen
 
