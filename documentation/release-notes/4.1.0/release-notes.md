@@ -17,7 +17,7 @@ De volgende functionaliteiten zijn nieuw toegevoegd:
   Is de OIDC-provider (bijvoorbeeld Keycloak) niet bereikbaar, dan probeert de frontend het inloggen `OIDC_MAX_RETRIES` keer opnieuw (standaard `3`), met `OIDC_RETRY_DELAY_SECONDS` ertussen (standaard `1`). Daarna toont de frontend de foutpagina, in plaats van de provider onbeperkt te blijven aanroepen. Een vernieuwing van het token die vastloopt op een timeout wordt ook maximaal `OIDC_MAX_RETRIES` keer opnieuw geprobeerd.
 * **Elke OIDC-provider, niet alleen Keycloak.**  
   De frontend krijgt de volledige issuer-URL via `OIDC_AUTHORITY_URL` en bouwt geen Keycloak-URL meer op. De Content-Security-Policy van het frontend-image leidt de toegestane origin af van deze URL.
-
+  De backend krijgt een volledige issuer-url via `KEYCLOAK_TOKEN_EXCHANGE_AUTHORITY_URL` to be keycloak independent, falling back to the token's iss claim when not set.
 ## Bugfixes
 
 De volgende bugs zijn opgelost

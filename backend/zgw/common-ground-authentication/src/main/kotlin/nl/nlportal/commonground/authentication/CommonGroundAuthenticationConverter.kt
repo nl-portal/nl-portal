@@ -80,7 +80,7 @@ class CommonGroundAuthenticationConverter(
     fun tokenExchange(jwt: Jwt): Mono<TokenResponse> =
         webClient
             .post()
-            .uri(URI.create("${jwt.issuer.toString().trimEnd('/')}/protocol/openid-connect/token"))
+            .uri(URI.create(keycloakConfig.tokenExchangeAuthorityUrl ?: "${jwt.issuer.toString().trimEnd('/')}/protocol/openid-connect/token"))
             .body(BodyInserters.fromFormData(tokenExchangeFormData(jwt)))
             .retrieve()
             .onStatus({ it.isError }) { response ->
