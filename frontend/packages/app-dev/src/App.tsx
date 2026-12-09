@@ -43,20 +43,17 @@ const App = () => {
     <div>
       <LocalizationProvider customMessages={CUSTOM_MESSAGES}>
         <OidcProvider
+          authorityUrl={config.OIDC_AUTHORITY_URL}
           url={config.OIDC_URL}
-          clientId={config.OIDC_CLIENT_ID}
           realm={config.OIDC_REALM}
+          clientId={config.OIDC_CLIENT_ID}
           redirectUri={config.OIDC_REDIRECT_URI}
           postLogoutRedirectUri={config.OIDC_POST_LOGOUT_REDIRECT_URI}
           authenticationMethods={authenticationMethods}
-          autoIdleSessionLogout={
-            config.OIDC_AUTO_IDLE_SESSION_LOGOUT !== "false"
-          }
-          idleTimeoutMinutes={
-            config.OIDC_IDLE_TIMEOUT_MINUTES
-              ? Number(config.OIDC_IDLE_TIMEOUT_MINUTES)
-              : 15
-          }
+          autoIdleSessionLogout={config.OIDC_AUTO_IDLE_SESSION_LOGOUT}
+          idleTimeoutMinutes={config.OIDC_IDLE_TIMEOUT_MINUTES}
+          maxRetries={config.OIDC_MAX_RETRIES}
+          retryDelaySeconds={config.OIDC_RETRY_DELAY_SECONDS}
         >
           <ApiProvider
             graphqlUri={config.GRAPHQL_URI}
