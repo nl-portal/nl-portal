@@ -16,15 +16,18 @@
 import ReactDOM from "react-dom/client";
 import App from "./App";
 import "./index.css";
-import { RouterProvider } from "@nl-portal/nl-portal-user-interface";
+import {
+  RouterProvider,
+  verifyConfig,
+} from "@nl-portal/nl-portal-user-interface";
+import { config } from "./constants/config";
 import { routes } from "./constants/routes";
-import verifyConfig from "./util/verify-config";
 import { menuItems } from "./constants/menu-items.tsx";
 import { CUSTOM_MESSAGES } from "./i18n/custom-messages/custom-messages";
 import { HeaderLogo } from "./components/HeaderLogo";
 
 ReactDOM.createRoot(document.getElementById("root")!).render(
-  verifyConfig() ? (
+  verifyConfig(config) ? (
     <RouterProvider
       element={<App />}
       routes={routes}
