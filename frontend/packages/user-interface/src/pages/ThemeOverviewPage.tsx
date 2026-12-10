@@ -22,7 +22,7 @@ import {
   GetOpenProductThemaTakenDocument,
   GetOpenProductThemaZakenDocument,
 } from "@nl-portal/nl-portal-api";
-import { useQuery } from "@apollo/client/react";
+import { skipToken, useQuery } from "@apollo/client/react";
 import TasksList from "../components/TasksList";
 import { TaakV2, Zaak } from "@nl-portal/nl-portal-api";
 import AppContext from "../contexts/AppContext";
@@ -56,25 +56,20 @@ const ThemeOverviewPage = ({
     fetchTasksLengthDefault;
   const theme = themes.find(
     (theme) => stringToSlug(theme.naam) === stringToSlug(slug),
-  ) as OpenProductThema;
+  ) as OpenProductThema | undefined;
+  const id = theme?.uuid;
 
   const { data: takenData, loading: takenLoading } = useQuery(
     GetOpenProductThemaTakenDocument,
-    {
-      variables: {
-        id: theme?.uuid,
-        pageSize: fetchTasksLength,
-      },
-    },
+    id && fetchTasksLength > 0
+      ? { variables: { id, pageSize: fetchTasksLength } }
+      : skipToken,
   );
   const { data: zakenData, loading: zakenLoading } = useQuery(
     GetOpenProductThemaZakenDocument,
-    {
-      variables: {
-        id: theme?.uuid,
-        pageSize: fetchCasesLength,
-      },
-    },
+    id && fetchCasesLength > 0
+      ? { variables: { id, pageSize: fetchCasesLength } }
+      : skipToken,
   );
 
   const loading = takenLoading || zakenLoading;
@@ -84,7 +79,7 @@ const ThemeOverviewPage = ({
   return (
     <PageGrid>
       <PageHeader title={intl.formatMessage({ id: `pageTitles.${slug}` })} />
-      {Boolean(fetchTasksLength) && (
+      {id && fetchTasksLength > 0 && (
         <TasksList
           loading={loading}
           showEmpty={false}
@@ -92,7 +87,7 @@ const ThemeOverviewPage = ({
           openInContext={true}
         />
       )}
-      {Boolean(fetchCasesLength) && (
+      {id && fetchCasesLength > 0 && (
         <CasesList
           loading={loading}
           showEmpty={false}
@@ -110,7 +105,7 @@ const ThemeOverviewPage = ({
           {...productSettings}
         />
       ))}
-      {children instanceof Function ? children(theme) : children}
+      {typeof children === "function" ? theme && children(theme) : children}
     </PageGrid>
   );
 };

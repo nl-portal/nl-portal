@@ -17,6 +17,7 @@ import {
   ApiContext,
   GetOpenProductHoofdThemasByProductenDocument,
   GetOpenProductHoofdThemasByProductenQuery,
+  GetOpenProductHoofdThemasDocument,
   GetUnopenedBerichtenCountDocument,
 } from "@nl-portal/nl-portal-api";
 import { useQuery } from "@apollo/client/react";
@@ -32,6 +33,7 @@ import {
 import { useLocation, useNavigationType } from "react-router";
 import { stringToSlug } from "../utils/string-to-slug";
 import RouterContext from "./RouterContext";
+import type { Themes as ThemeConfig } from "../interfaces/themes";
 import UserContext from "./UserContext";
 import FullscreenSkeleton from "../components/FullscreenSkeleton";
 import {
@@ -54,11 +56,12 @@ interface AppContextType {
 
 const AppContext = createContext<AppContextType>({} as AppContextType);
 
-interface MessagesProviderProps {
+interface AppProviderProps {
   children: ReactNode;
+  themeConfig?: ThemeConfig;
 }
 
-export const AppProvider = ({ children }: MessagesProviderProps) => {
+export const AppProvider = ({ children, themeConfig }: AppProviderProps) => {
   const location = useLocation();
   const navType = useNavigationType();
   const [firstLoad, setFirstLoad] = useState(true);
@@ -100,30 +103,80 @@ export const AppProvider = ({ children }: MessagesProviderProps) => {
 
   const {
     loading: loadingThemes,
-    refetch: refetchThemes,
+    refetch: refetchPersonalThemes,
     data: themesData,
   } = useQuery(GetOpenProductHoofdThemasByProductenDocument, {
     skip: !features?.toggles.openProductEnabled,
   });
 
-  const themes: Themes = useMemo(
+  const personalThemes: Themes = useMemo(
     () => themesData?.getOpenProductHoofdThemasByProducten ?? [],
     [themesData],
   );
 
+  const activeThemes = useMemo(
+    () => personalThemes.map((theme) => stringToSlug(theme.naam)),
+    [personalThemes],
+  );
+  const missingAlwaysShowSlugs = useMemo(
+    () =>
+      Object.values(themeConfig ?? {})
+        .filter(
+          (theme) => theme.alwaysShow && !activeThemes.includes(theme.slug),
+        )
+        .map((theme) => theme.slug),
+    [themeConfig, activeThemes],
+  );
+  const waitingForThemes = loadingThemes && !themesData;
+  const shouldFetchAlwaysShowThemes =
+    features?.toggles.openProductEnabled &&
+    !waitingForThemes &&
+    missingAlwaysShowSlugs.length > 0;
+  const { data: allThemesData, refetch: refetchAlwaysShowThemes } = useQuery(
+    GetOpenProductHoofdThemasDocument,
+    { skip: !shouldFetchAlwaysShowThemes },
+  );
+
+  const themes = useMemo(() => {
+    if (!shouldFetchAlwaysShowThemes || !allThemesData) return personalThemes;
+
+    const missingAlwaysShowThemes =
+      allThemesData.getOpenProductHoofdThemas.filter((theme) =>
+        missingAlwaysShowSlugs.includes(stringToSlug(theme.naam)),
+      );
+    return personalThemes.concat(missingAlwaysShowThemes);
+  }, [
+    personalThemes,
+    shouldFetchAlwaysShowThemes,
+    allThemesData,
+    missingAlwaysShowSlugs,
+  ]);
+
+  const refetchAllThemes = () => {
+    const requests: Promise<unknown>[] = [refetchPersonalThemes()];
+    if (shouldFetchAlwaysShowThemes) requests.push(refetchAlwaysShowThemes());
+    return Promise.all(requests);
+  };
+
   useEffect(() => {
-    if (!themesData) return;
-
-    const activeThemes = themes.map((theme) => stringToSlug(theme.naam)) || [];
-
+    if (!themesData && !missingAlwaysShowSlugs.length) return;
     const newNavigationItems = initNavigationItems.map((group) =>
       group.filter(
-        (item) => !item.themeSlug || activeThemes.includes(item.themeSlug),
+        (item) =>
+          !item.themeSlug ||
+          missingAlwaysShowSlugs.includes(item.themeSlug) ||
+          activeThemes.includes(item.themeSlug),
       ),
     );
 
     updateNavigationItems(newNavigationItems);
-  }, [themesData, initNavigationItems, themes]);
+  }, [
+    themesData,
+    initNavigationItems,
+    missingAlwaysShowSlugs,
+    activeThemes,
+    updateNavigationItems,
+  ]);
 
   const { refetch: refetchMessages, data: messagesData } = useQuery(
     GetUnopenedBerichtenCountDocument,
@@ -163,7 +216,7 @@ export const AppProvider = ({ children }: MessagesProviderProps) => {
         features,
         themes,
         messagesCount,
-        refetchThemes,
+        refetchThemes: refetchAllThemes,
         refetchMessages,
       }}
     >
