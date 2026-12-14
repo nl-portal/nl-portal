@@ -62,7 +62,7 @@ class HaalCentraal2Service(
         adresseerbaarObjectIdentificatie: String,
     ): BewoningenApiResponse? =
         try {
-            if (authentication is BurgerAuthentication) {
+            if (authentication is BurgerAuthentication && haalCentraal2ConfigurationProperties.bewoningApiUrl.isNotEmpty()) {
                 val bewoningenApiRequest =
                     BewoningenApiRequest(
                         type = "BewoningMetPeildatum",
@@ -71,7 +71,7 @@ class HaalCentraal2Service(
                     )
                 haalCentraal2BewoningClient.path<Bewoningen>().post(bewoningenApiRequest, authentication)
             } else {
-                logger.warn { "Authentication is not supported" }
+                logger.warn { "Authentication is not supported or bewoning is not set" }
                 null
             }
         } catch (ex: Exception) {
