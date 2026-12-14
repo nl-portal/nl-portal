@@ -34,7 +34,7 @@ data class OpenProductThema(
     val aanmaakDatum: ZonedDateTime,
     @JsonProperty("update_datum")
     val updateDatum: ZonedDateTime,
-    var hasProducts: Boolean? = null,
+    var hasProducts: Boolean = false,
 )
 
 data class OpenProductThemaProductType(

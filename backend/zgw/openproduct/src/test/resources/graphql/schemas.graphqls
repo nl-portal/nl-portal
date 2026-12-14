@@ -358,7 +358,7 @@ type OpenProductThema {
     taken: [TaakV2!]
     zaken: [Zaak!]
     links: [OpenProductLink!]
-    hasProducts: Boolean
+    hasProducts: Boolean!
 }
 
 type OpenProductThemaHierarchy {
