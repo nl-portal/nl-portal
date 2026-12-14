@@ -469,7 +469,8 @@ const AccountPage = () => {
                   </DescriptionListDetail>
                 ),
               },
-              ...(features?.toggles.myInhabitantCountEnabled
+              ...(features?.toggles.myInhabitantCountEnabled &&
+              persoon?.bewonersAantal != null
                 ? [
                     {
                       title: (
