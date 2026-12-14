@@ -15,11 +15,13 @@
  */
 package nl.nlportal.openproduct.client.domain
 
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties
 import com.fasterxml.jackson.annotation.JsonProperty
 import com.fasterxml.jackson.annotation.JsonValue
 import java.time.ZonedDateTime
 import java.util.UUID
 
+@JsonIgnoreProperties(ignoreUnknown = true)
 data class OpenProductThema(
     val uuid: UUID,
     val naam: String,
@@ -32,6 +34,7 @@ data class OpenProductThema(
     val aanmaakDatum: ZonedDateTime,
     @JsonProperty("update_datum")
     val updateDatum: ZonedDateTime,
+    var hasProducts: Boolean? = null,
 )
 
 data class OpenProductThemaProductType(

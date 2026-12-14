@@ -1,6 +1,6 @@
 extend type Query {
     # Get all hoofd themas
-    getOpenProductHoofdThemas: [OpenProductThema!]!
+    getOpenProductHoofdThemas : [OpenProductThema!]!
 
     # Get all hoofd themas by producten
     getOpenProductHoofdThemasByProducten: [OpenProductThema!]!
@@ -356,6 +356,7 @@ type OpenProductThema {
     taken: [TaakV2!]
     zaken: [Zaak!]
     links: [OpenProductLink!]
+    hasProducts: Boolean
 }
 
 type OpenProductThemaHierarchy {
