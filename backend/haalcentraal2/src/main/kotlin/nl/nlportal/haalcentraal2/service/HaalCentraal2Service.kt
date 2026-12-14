@@ -16,6 +16,8 @@
 package nl.nlportal.haalcentraal2.service
 
 import io.github.oshai.kotlinlogging.KotlinLogging
+import java.time.LocalDate
+import java.time.format.DateTimeFormatter
 import nl.nlportal.commonground.authentication.BurgerAuthentication
 import nl.nlportal.commonground.authentication.CommonGroundAuthentication
 import nl.nlportal.haalcentraal2.autoconfiguration.HaalCentraal2ModuleConfiguration.HaalCentraal2ConfigurationProperties
@@ -28,9 +30,6 @@ import nl.nlportal.haalcentraal2.domain.bewoning.BewoningenApiResponse
 import nl.nlportal.haalcentraal2.domain.brp.AanduidingNaamGebruikBrpNaam
 import nl.nlportal.haalcentraal2.domain.brp.BrpApiRequest
 import nl.nlportal.haalcentraal2.domain.brp.BrpPersoon
-import java.time.LocalDate
-import java.time.format.DateTimeFormatter
-import org.springframework.http.HttpStatus
 import org.springframework.web.server.ResponseStatusException
 
 class HaalCentraal2Service(
@@ -78,7 +77,7 @@ class HaalCentraal2Service(
             }
         } catch (ex: ResponseStatusException) {
             logger.error(ex) { "Something went wrong with 'getBewoningen' - error: ${ex.message}" }
-            throw ex
+            null
         }
 
     suspend fun getBewonersAantal(
