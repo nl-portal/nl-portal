@@ -30,6 +30,8 @@ import nl.nlportal.haalcentraal2.domain.brp.BrpApiRequest
 import nl.nlportal.haalcentraal2.domain.brp.BrpPersoon
 import java.time.LocalDate
 import java.time.format.DateTimeFormatter
+import org.springframework.http.HttpStatus
+import org.springframework.web.server.ResponseStatusException
 
 class HaalCentraal2Service(
     val haalCentraal2ConfigurationProperties: HaalCentraal2ConfigurationProperties,
@@ -71,12 +73,12 @@ class HaalCentraal2Service(
                     )
                 haalCentraal2BewoningClient.path<Bewoningen>().post(bewoningenApiRequest, authentication)
             } else {
-                logger.warn { "Authentication is not supported or bewoning is not set" }
+                logger.warn { "Authentication is not supported or bewoning url is not set" }
                 null
             }
-        } catch (ex: Exception) {
+        } catch (ex: ResponseStatusException) {
             logger.error(ex) { "Something went wrong with 'getBewoningen' - error: ${ex.message}" }
-            null
+            throw ex
         }
 
     suspend fun getBewonersAantal(
