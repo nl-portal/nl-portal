@@ -18,18 +18,6 @@ package nl.nlportal.berichten.domain
 import com.fasterxml.jackson.annotation.JsonInclude
 import com.fasterxml.jackson.annotation.JsonInclude.Include
 import java.time.LocalDateTime
-import java.util.UUID
-import nl.nlportal.berichten.graphql.BerichtenPage
-import nl.nlportal.commonground.authentication.BSN_KEY
-import nl.nlportal.commonground.authentication.BedrijfAuthentication
-import nl.nlportal.commonground.authentication.BurgerAuthentication
-import nl.nlportal.commonground.authentication.CommonGroundAuthentication
-import nl.nlportal.commonground.authentication.VESTIGINGNUMMER_KEY
-import nl.nlportal.vtbapi.client.domain.VTBBericht
-import nl.nlportal.zgw.objectenapi.domain.Comparator
-import nl.nlportal.zgw.objectenapi.domain.ObjectSearchParameter
-import nl.nlportal.zgw.objectenapi.domain.ObjectsApiObject
-import nl.nlportal.zgw.objectenapi.domain.ResultPage
 
 @JsonInclude(Include.NON_NULL)
 data class BerichtObject(

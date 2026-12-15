@@ -13,24 +13,25 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-package nl.nlportal.vtbapi.client.path
+package nl.nlportal.vtbapi.client.path.berichten
 
 import java.util.UUID
 import nl.nlportal.vtbapi.client.VTBClient
 import nl.nlportal.vtbapi.client.domain.ResultPage
-import nl.nlportal.vtbapi.client.domain.VTBBericht
-import nl.nlportal.vtbapi.client.domain.VTBBerichtFilters
-import nl.nlportal.vtbapi.client.domain.VTBBerichtUpdate
+import nl.nlportal.vtbapi.client.domain.berichten.VTBApiBericht
+import nl.nlportal.vtbapi.client.domain.berichten.VTBApiBerichtFilters
+import nl.nlportal.vtbapi.client.domain.berichten.VTBApiBerichtUpdate
+import nl.nlportal.vtbapi.client.path.VTBApiPath
 import org.springframework.http.MediaType
 import org.springframework.web.reactive.function.BodyInserters
 import org.springframework.web.reactive.function.client.awaitBody
 
-class VTBBerichten(
+class VTBApiBerichten(
     val client: VTBClient,
-) : VTBPath() {
+) : VTBApiPath() {
     override val path: String = "/berichten/api/v1/berichten"
 
-    suspend fun get(searchFilters: List<Pair<VTBBerichtFilters, Any>>? = null): ResultPage<VTBBericht> =
+    suspend fun get(searchFilters: List<Pair<VTBApiBerichtFilters, Any>>? = null): ResultPage<VTBApiBericht> =
         client
             .webClient
             .get()
@@ -43,7 +44,7 @@ class VTBBerichten(
             .retrieve()
             .awaitBody()
 
-    suspend fun get(id: UUID): VTBBericht =
+    suspend fun get(id: UUID): VTBApiBericht =
         client
             .webClient
             .get()
@@ -57,8 +58,8 @@ class VTBBerichten(
 
     suspend fun patch(
         id: UUID,
-        berichtUpdate: VTBBerichtUpdate,
-    ): VTBBericht =
+        berichtUpdate: VTBApiBerichtUpdate,
+    ): VTBApiBericht =
         client
             .webClient
             .patch()

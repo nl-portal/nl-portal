@@ -42,7 +42,7 @@ class VTBBerichtDocumentResource(
         @PathVariable documentId: UUID,
         authentication: CommonGroundAuthentication,
     ): ResponseEntity<Flow<DataBuffer>> {
-        val (document, content) =
+        val [document, content] =
             vtbBerichtenService.getBerichtDocumentContent(authentication, berichtId, documentId)
                 ?: throw ResponseStatusException(HttpStatus.NOT_FOUND, "Bericht not found")
 

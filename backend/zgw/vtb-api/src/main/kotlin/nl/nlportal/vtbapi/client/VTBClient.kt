@@ -19,7 +19,7 @@ import io.netty.handler.logging.LogLevel
 import kotlin.reflect.full.primaryConstructor
 import nl.nlportal.core.util.Mapper
 import nl.nlportal.vtbapi.autoconfigure.VTBModuleConfiguration.VTBModuleConfigurationProperties
-import nl.nlportal.vtbapi.client.path.VTBPath
+import nl.nlportal.vtbapi.client.path.VTBApiPath
 import org.springframework.http.client.reactive.ReactorClientHttpConnector
 import org.springframework.http.codec.json.JacksonJsonDecoder
 import org.springframework.http.codec.json.JacksonJsonEncoder
@@ -31,7 +31,7 @@ import reactor.netty.transport.logging.AdvancedByteBufFormat
 class VTBClient(
     val vtbModuleConfigurationProperties: VTBModuleConfigurationProperties,
 ) {
-    inline fun <reified P : VTBPath> path(): P = P::class.primaryConstructor!!.call(this)
+    inline fun <reified P : VTBApiPath> path(): P = P::class.primaryConstructor!!.call(this)
 
     val webClient: WebClient
 

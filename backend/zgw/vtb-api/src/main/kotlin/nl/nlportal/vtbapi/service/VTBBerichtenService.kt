@@ -18,26 +18,19 @@ package nl.nlportal.vtbapi.service
 import io.github.oshai.kotlinlogging.KotlinLogging
 import java.time.LocalDateTime
 import java.util.UUID
-import kotlin.Any
-import kotlin.Pair
 import kotlinx.coroutines.flow.Flow
-import nl.nlportal.commonground.authentication.BedrijfAuthentication
-import nl.nlportal.commonground.authentication.BurgerAuthentication
 import nl.nlportal.commonground.authentication.CommonGroundAuthentication
-import nl.nlportal.core.util.CoreUtils
 import nl.nlportal.core.util.CoreUtils.extractId
 import nl.nlportal.documentenapi.domain.Document
 import nl.nlportal.documentenapi.service.DocumentenApiService
 import nl.nlportal.vtbapi.client.VTBClient
-import nl.nlportal.vtbapi.client.domain.ResultPage
-import nl.nlportal.vtbapi.client.domain.VTBBericht
-import nl.nlportal.vtbapi.client.domain.VTBBerichtFilters
-import nl.nlportal.vtbapi.client.domain.VTBBerichtType
-import nl.nlportal.vtbapi.client.domain.VTBBerichtUpdate
-import nl.nlportal.vtbapi.client.domain.VTBBijlage
-import nl.nlportal.vtbapi.client.path.VTBBerichtTypes
-import nl.nlportal.vtbapi.client.path.VTBBerichten
-import nl.nlportal.vtbapi.domain.VTBBerichtenPage
+import nl.nlportal.vtbapi.client.domain.berichten.VTBApiBericht
+import nl.nlportal.vtbapi.client.domain.berichten.VTBApiBerichtFilters
+import nl.nlportal.vtbapi.client.domain.berichten.VTBApiBerichtType
+import nl.nlportal.vtbapi.client.domain.berichten.VTBApiBerichtUpdate
+import nl.nlportal.vtbapi.client.domain.berichten.VTBApiBijlage
+import nl.nlportal.vtbapi.client.path.berichten.VTBApiBerichtTypes
+import nl.nlportal.vtbapi.client.path.berichten.VTBApiBerichten
 import org.springframework.core.io.buffer.DataBuffer
 import org.springframework.http.HttpStatus
 import org.springframework.web.server.ResponseStatusException
@@ -51,24 +44,20 @@ class VTBBerichtenService(
         pageNumber: Int,
         pageSize: Int,
         isOnGeopend: Boolean? = null,
-    ): VTBBerichtenPage {
+    ): List<VTBApiBericht> {
         // try {
         val searchVariables =
-            mutableListOf<Pair<VTBBerichtFilters, Any>>(
-                VTBBerichtFilters.PAGE to pageNumber.toString(),
-                VTBBerichtFilters.PAGE_SIZE to pageSize.toString(),
-                VTBBerichtFilters.ONTVANGER to authentication.getUrn(),
-                VTBBerichtFilters.PUBLICATIEDATUM_LTE to LocalDateTime.now().toString(),
+            mutableListOf<Pair<VTBApiBerichtFilters, Any>>(
+                VTBApiBerichtFilters.PAGE to pageNumber.toString(),
+                VTBApiBerichtFilters.PAGE_SIZE to pageSize.toString(),
+                VTBApiBerichtFilters.ONTVANGER to authentication.getUrn(),
+                VTBApiBerichtFilters.PUBLICATIEDATUM_LTE to LocalDateTime.now().toString(),
             )
 
         isOnGeopend?.let {
-            searchVariables.add(VTBBerichtFilters.GEOPENDOP_NULL to isOnGeopend)
+            searchVariables.add(VTBApiBerichtFilters.GEOPENDOP_NULL to isOnGeopend)
         }
-        return VTBBerichtenPage.fromResultPage(
-            pageNumber = pageNumber,
-            pageSize = pageSize,
-            resultPage = vtbClient.path<VTBBerichten>().get(searchVariables),
-        )
+        return vtbClient.path<VTBApiBerichten>().get(searchVariables).results
     }
 
     suspend fun getUnopenedBerichtenCount(
@@ -79,15 +68,15 @@ class VTBBerichtenService(
             pageNumber = 1,
             pageSize = 1,
             isOnGeopend = true,
-        ).totalElements
+        ).size
 
     suspend fun getBericht(
         authentication: CommonGroundAuthentication,
         id: UUID,
-    ): VTBBericht? {
+    ): VTBApiBericht? {
         val bericht =
             try {
-                vtbClient.path<VTBBerichten>().get(id)
+                vtbClient.path<VTBApiBerichten>().get(id)
             } catch (e: Exception) {
                 logger.error { "Error getting berichten with cause: " + e.message }
                 null
@@ -107,23 +96,23 @@ class VTBBerichtenService(
         ).apply { geopend = geopendOp != null }
     }
 
-    suspend fun updateBericht(id: UUID): VTBBericht =
-        vtbClient.path<VTBBerichten>().patch(
+    suspend fun updateBericht(id: UUID): VTBApiBericht =
+        vtbClient.path<VTBApiBerichten>().patch(
             id = id,
             berichtUpdate =
-                VTBBerichtUpdate(
+                VTBApiBerichtUpdate(
                     geopendOp = LocalDateTime.now(),
                 ),
         )
 
-    suspend fun getBerichtType(url: String): VTBBerichtType =
-        vtbClient.path<VTBBerichtTypes>().get(
+    suspend fun getBerichtType(url: String): VTBApiBerichtType =
+        vtbClient.path<VTBApiBerichtTypes>().get(
             id = extractId(url),
         )
 
     suspend fun getDocumenten(
         identificatie: String,
-        bijlages: List<VTBBijlage>,
+        bijlages: List<VTBApiBijlage>,
     ): List<Document> =
         documentenApiService.filterDocuments(
             bijlages.map {
@@ -160,7 +149,7 @@ class VTBBerichtenService(
                     throw ResponseStatusException(HttpStatus.UNAUTHORIZED, ACCESS_DENIED)
                 }
 
-        val (documentApi, documentId) =
+        val [documentApi, documentId] =
             documentenApiService.getDocumentApiAndUUIDFromURN(
                 documentUrn = bijlage.informatieObject,
             )

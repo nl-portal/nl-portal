@@ -16,11 +16,11 @@
 package nl.nlportal.berichten.graphql
 
 import java.util.UUID
+import nl.nlportal.berichten.domain.VTBBericht
+import nl.nlportal.berichten.domain.VTBBerichtType
+import nl.nlportal.berichten.domain.VTBBijlage
 import nl.nlportal.commonground.authentication.CommonGroundAuthentication
 import nl.nlportal.documentenapi.domain.Document
-import nl.nlportal.vtbapi.client.domain.VTBBericht
-import nl.nlportal.vtbapi.client.domain.VTBBerichtType
-import nl.nlportal.vtbapi.domain.VTBBerichtenPage
 import nl.nlportal.vtbapi.service.VTBBerichtenService
 import org.springframework.graphql.data.method.annotation.Argument
 import org.springframework.graphql.data.method.annotation.QueryMapping
@@ -39,7 +39,13 @@ class VTBBerichtenQuery(
         vtbBerichtenService.getBericht(
             authentication = authentication,
             id = id,
-        )
+        )?.let {
+            VTBBericht.fromApi(
+                vtbApiBericht = it
+            )
+        }
+
+
 
     @QueryMapping
     suspend fun getVTBBerichten(
@@ -47,11 +53,16 @@ class VTBBerichtenQuery(
         @Argument pageNumber: Int? = 1,
         @Argument pageSize: Int? = 20,
     ): VTBBerichtenPage =
-        vtbBerichtenService.getBerichten(
-            authentication = authentication,
-            pageNumber = pageNumber ?: 1,
-            pageSize = pageSize ?: 20,
+        VTBBerichtenPage.fromList(
+            pageNumber = pageNumber?: 1,
+            pageSize = pageSize?: 20,
+            berichten = vtbBerichtenService.getBerichten(
+                authentication = authentication,
+                pageNumber = pageNumber ?: 1,
+                pageSize = pageSize ?: 20,
+            )
         )
+
 
     @QueryMapping
     suspend fun getUnopenedVTBBerichtenCount(authentication: CommonGroundAuthentication): Int =
@@ -69,7 +80,7 @@ class VTBBerichtenQuery(
         }
         return vtbBerichtenService.getDocumenten(
             identificatie = bericht.ontvanger,
-            bijlages = bericht.bijlagen,
+            bijlages = bericht.bijlagen.map { VTBBijlage.toApi(it) },
         )
     }
 
@@ -77,7 +88,9 @@ class VTBBerichtenQuery(
     suspend fun berichtType(
         bericht: VTBBericht,
     ): VTBBerichtType =
-        vtbBerichtenService.getBerichtType(
-            url = bericht.berichtType,
+        VTBBerichtType.fromApi(
+            vtbApiBerichtType = vtbBerichtenService.getBerichtType(
+                url = bericht.berichtType,
+            )
         )
 }

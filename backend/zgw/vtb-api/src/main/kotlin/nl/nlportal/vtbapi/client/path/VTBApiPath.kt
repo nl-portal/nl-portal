@@ -1,5 +1,5 @@
 /*
- * Copyright 2015-2026 Den Haag, Ritense, the Netherlands.
+ * Copyright 2015-2024 Den Haag, Ritense, the Netherlands.
  *
  * Licensed under EUPL, Version 1.2 (the "License");
  * you may not use this file except in compliance with the License.
@@ -13,16 +13,16 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-package nl.nlportal.vtbapi.client.domain
+package nl.nlportal.vtbapi.client.path
 
-interface VTBFilters
+import nl.nlportal.vtbapi.client.domain.berichten.VTBApiFilters
+import org.springframework.web.util.UriBuilder
 
-data class VTBBijlage(
-    val informatieObject: String,
-    val omschrijving: String? = null,
-)
+open class VTBApiPath {
+    open val path: String = "/"
 
-data class VTBBijlageType(
-    val informatieObjecttype: String,
-    val omschrijving: String? = null,
-)
+    fun UriBuilder.applyFilters(filters: List<Pair<VTBApiFilters, Any>>? = null): UriBuilder =
+        apply {
+            filters?.forEach { queryParam(it.first.toString(), it.second.toString()) }
+        }
+}

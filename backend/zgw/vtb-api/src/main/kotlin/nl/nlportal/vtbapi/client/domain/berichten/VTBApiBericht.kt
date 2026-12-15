@@ -13,13 +13,13 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-package nl.nlportal.vtbapi.client.domain
+package nl.nlportal.vtbapi.client.domain.berichten
 
 import com.fasterxml.jackson.annotation.JsonValue
 import java.time.LocalDateTime
 import java.util.UUID
 
-class VTBBericht(
+class VTBApiBericht(
     val uuid: UUID,
     val url: String,
     val urn: String,
@@ -31,18 +31,18 @@ class VTBBericht(
     val geopendOp: LocalDateTime? = null,
     var geopend: Boolean? = false,
     val berichtType: String,
-    val isGerelateerdAan: List<VTBIsGerelateerdAan>? = emptyList(),
+    val isGerelateerdAan: List<VTBApiIsGerelateerdAan>? = emptyList(),
     val einddatumHandelingsTermijn: LocalDateTime? = null,
-    val bijlagen: List<VTBBijlage> = emptyList(),
+    val bijlagen: List<VTBApiBijlage> = emptyList(),
 )
 
-data class VTBIsGerelateerdAan(
+data class VTBApiIsGerelateerdAan(
     val urn: String,
 )
 
-enum class VTBBerichtFilters(
+enum class VTBApiBerichtFilters(
     @JsonValue val value: String,
-) : VTBFilters {
+) : VTBApiFilters {
     PAGE("page"),
     PAGE_SIZE("page_size"),
     GEOPENDOP_NULL("geopendOp__isnull"),

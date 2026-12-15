@@ -13,20 +13,21 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-package nl.nlportal.vtbapi.client.path
+package nl.nlportal.vtbapi.client.path.berichten
 
 import java.util.UUID
 import nl.nlportal.vtbapi.client.VTBClient
-import nl.nlportal.vtbapi.client.domain.VTBBerichtType
+import nl.nlportal.vtbapi.client.domain.berichten.VTBApiBerichtType
+import nl.nlportal.vtbapi.client.path.VTBApiPath
 import org.springframework.http.MediaType
 import org.springframework.web.reactive.function.client.awaitBody
 
-class VTBBerichtTypes(
+class VTBApiBerichtTypes(
     val client: VTBClient,
-) : VTBPath() {
+) : VTBApiPath() {
     override val path: String = "/berichten/api/v1/berichttypen"
 
-    suspend fun get(id: UUID): VTBBerichtType =
+    suspend fun get(id: UUID): VTBApiBerichtType =
         client
             .webClient
             .get()

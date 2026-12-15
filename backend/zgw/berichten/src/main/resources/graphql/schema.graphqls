@@ -12,11 +12,10 @@ extend type Query {
         onderwerp: String
     ): BerichtenPage!
 
-    # Returns the total amount of unopened VTBBerichten
+    # Returns the total amount of unopened Berichten
     getUnopenedBerichtenCount: Int!
 
     getVTBBericht(id: UUID!): VTBBericht
-
     #
     #         Returns a paginated list of all VTBBerichten
     #
@@ -37,6 +36,7 @@ type Bericht {
     geopend: Boolean!
     handelingsperspectief: BerichtHandelingsperspectief!
     uuid: UUID!
+    id: UUID
     identificatie: BerichtIdentificatie!
     onderwerp: String!
     publicatiedatum: ZonedDateTime!

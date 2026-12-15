@@ -13,19 +13,19 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-package nl.nlportal.vtbapi.client.domain
+package nl.nlportal.vtbapi.client.domain.berichten
 
 import com.fasterxml.jackson.annotation.JsonValue
 
-data class VTBBerichtType(
-    val bijlageTypen: List<VTBBijlageType>,
-    val handelingsPerspectief: VTBHandelingsPerspectief,
+data class VTBApiBerichtType(
+    val bijlageTypen: List<VTBApiBijlageType>,
+    val handelingsPerspectief: VTBApiHandelingsPerspectief,
     val mijnOverheidBerichtenbox: Boolean = false,
     val mijnOverheidBerichtenboxType: String? = null,
     val verantwoordelijkeOrganisatie: String,
 )
 
-enum class VTBHandelingsPerspectief(
+enum class VTBApiHandelingsPerspectief(
     @JsonValue val value: String,
 ) {
     BETALEN("betalen"),

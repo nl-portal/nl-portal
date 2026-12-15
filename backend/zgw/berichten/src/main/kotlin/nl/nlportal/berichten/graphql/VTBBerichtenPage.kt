@@ -13,11 +13,12 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-package nl.nlportal.vtbapi.domain
+package nl.nlportal.berichten.graphql
 
+import nl.nlportal.berichten.domain.VTBBericht
 import nl.nlportal.graphql.Page
-import nl.nlportal.vtbapi.client.domain.ResultPage
-import nl.nlportal.vtbapi.client.domain.VTBBericht
+import nl.nlportal.vtbapi.client.domain.berichten.VTBApiBericht
+
 
 class VTBBerichtenPage(
     number: Int,
@@ -31,19 +32,18 @@ class VTBBerichtenPage(
         totalElements,
     ) {
     companion object {
-        fun fromResultPage(
+        fun fromList(
             pageNumber: Int,
             pageSize: Int,
-            resultPage: ResultPage<VTBBericht>,
+            berichten: List<VTBApiBericht>,
         ): VTBBerichtenPage {
-            val berichten = resultPage.results.map { it }.sortedByDescending { it.publicatiedatum }
             berichten.forEach { it.geopend = it.geopendOp != null }
 
             return VTBBerichtenPage(
                 number = pageNumber,
                 size = pageSize,
-                content = berichten,
-                totalElements = resultPage.count,
+                content = berichten.map{ VTBBericht.fromApi(it)}.sortedByDescending { it.publicatiedatum },
+                totalElements = berichten.size,
             )
         }
     }

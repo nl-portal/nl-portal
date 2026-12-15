@@ -17,9 +17,7 @@ package nl.nlportal.berichten.graphql
 
 import nl.nlportal.berichten.domain.Bericht
 import nl.nlportal.berichten.domain.BerichtObject
-import nl.nlportal.commonground.authentication.CommonGroundAuthentication
 import nl.nlportal.graphql.Page
-import nl.nlportal.vtbapi.client.domain.VTBBericht
 import nl.nlportal.zgw.objectenapi.domain.ObjectsApiObject
 import nl.nlportal.zgw.objectenapi.domain.ResultPage
 

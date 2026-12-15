@@ -37,6 +37,7 @@ type Bericht {
     geopend: Boolean!
     handelingsperspectief: BerichtHandelingsperspectief!
     uuid: UUID!
+    id: UUID
     identificatie: BerichtIdentificatie!
     onderwerp: String!
     publicatiedatum: ZonedDateTime!
