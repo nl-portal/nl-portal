@@ -50,7 +50,7 @@ interface AppContextType {
   themes: Themes;
   messageCount: number;
   refetchThemes: () => void;
-  refetchMessageCount: () => void;
+  refetchMessages: () => void;
 }
 
 const AppContext = createContext<AppContextType>({} as AppContextType);
@@ -192,7 +192,7 @@ export const AppProvider = ({ children, themeConfig }: AppProviderProps) => {
         themes,
         messageCount,
         refetchThemes,
-        refetchMessageCount: vtbBerichtenEnabled
+        refetchMessages: vtbBerichtenEnabled
           ? refetchVtbCount
           : refetchBerichtenCount,
       }}

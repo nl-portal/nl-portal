@@ -36,7 +36,7 @@ import useRequiredParams from "../hooks/useRequiredParams";
 
 const MessageDetailsPage = () => {
   const { id } = useRequiredParams<{ id: string }>();
-  const { features, refetchMessageCount } = useContext(AppContext);
+  const { features, refetchMessages } = useContext(AppContext);
   const { restUri } = useContext(ApiContext);
   const { paths } = useOutletContext<RouterOutletContext>();
   const berichtenEnabled = features?.modules.berichten?.enabled;
@@ -61,7 +61,7 @@ const MessageDetailsPage = () => {
 
   useEffect(() => {
     try {
-      refetchMessageCount();
+      refetchMessages();
     } catch (error) {
       console.error("Error refetching messages:", error);
     }
