@@ -21,6 +21,7 @@ export type Themes<
   ThemeSlug,
   {
     slug: ThemeSlug;
+    alwaysShow?: boolean;
     productTypes: Partial<
       Record<ProductTypeSlug, { slug: ProductTypeSlug; code: ProductTypeCodes }>
     >;

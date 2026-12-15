@@ -15,8 +15,8 @@
  */
 import {
   ApiContext,
-  GetOpenProductHoofdThemasByProductenDocument,
-  GetOpenProductHoofdThemasByProductenQuery,
+  GetOpenProductHoofdThemasDocument,
+  GetOpenProductHoofdThemasQuery,
   GetUnopenedBerichtenCountDocument,
   GetUnopenedVtbBerichtenCountDocument,
 } from "@nl-portal/nl-portal-api";
@@ -33,6 +33,7 @@ import {
 import { useLocation, useNavigationType } from "react-router";
 import { stringToSlug } from "../utils/string-to-slug";
 import RouterContext from "./RouterContext";
+import type { Themes as ThemeConfig } from "../interfaces/themes";
 import UserContext from "./UserContext";
 import FullscreenSkeleton from "../components/FullscreenSkeleton";
 import {
@@ -41,8 +42,7 @@ import {
   applyFrontendTheme,
 } from "../utils/frontend-config";
 
-type Themes =
-  GetOpenProductHoofdThemasByProductenQuery["getOpenProductHoofdThemasByProducten"];
+type Themes = GetOpenProductHoofdThemasQuery["getOpenProductHoofdThemas"];
 
 interface AppContextType {
   history: string[];
@@ -55,11 +55,12 @@ interface AppContextType {
 
 const AppContext = createContext<AppContextType>({} as AppContextType);
 
-interface MessagesProviderProps {
+interface AppProviderProps {
   children: ReactNode;
+  themeConfig?: ThemeConfig;
 }
 
-export const AppProvider = ({ children }: MessagesProviderProps) => {
+export const AppProvider = ({ children, themeConfig }: AppProviderProps) => {
   const location = useLocation();
   const navType = useNavigationType();
   const [firstLoad, setFirstLoad] = useState(true);
@@ -103,28 +104,36 @@ export const AppProvider = ({ children }: MessagesProviderProps) => {
     loading: loadingThemes,
     refetch: refetchThemes,
     data: themesData,
-  } = useQuery(GetOpenProductHoofdThemasByProductenDocument, {
+  } = useQuery(GetOpenProductHoofdThemasDocument, {
     skip: !features?.toggles.openProductEnabled,
   });
 
   const themes: Themes = useMemo(
-    () => themesData?.getOpenProductHoofdThemasByProducten ?? [],
-    [themesData],
+    () =>
+      themesData?.getOpenProductHoofdThemas.filter(
+        (theme) =>
+          theme.hasProducts ||
+          themeConfig?.[stringToSlug(theme.naam)]?.alwaysShow,
+      ) ?? [],
+    [themesData, themeConfig],
   );
 
   useEffect(() => {
-    if (!themesData) return;
+    if (!themesData && !themeConfig) return;
 
     const activeThemes = themes.map((theme) => stringToSlug(theme.naam)) || [];
 
     const newNavigationItems = initNavigationItems.map((group) =>
       group.filter(
-        (item) => !item.themeSlug || activeThemes.includes(item.themeSlug),
+        (item) =>
+          !item.themeSlug ||
+          themeConfig?.[item.themeSlug]?.alwaysShow ||
+          activeThemes.includes(item.themeSlug),
       ),
     );
 
     updateNavigationItems(newNavigationItems);
-  }, [themesData, initNavigationItems, themes]);
+  }, [themesData, initNavigationItems, themes, themeConfig]);
 
   const berichtenEnabled = features?.modules.berichten?.enabled;
   const vtbBerichtenEnabled = features?.toggles.vtbBerichtenEnabled;
