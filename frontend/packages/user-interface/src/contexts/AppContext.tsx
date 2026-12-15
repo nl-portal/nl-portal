@@ -15,9 +15,8 @@
  */
 import {
   ApiContext,
-  GetOpenProductHoofdThemasByProductenDocument,
-  GetOpenProductHoofdThemasByProductenQuery,
   GetOpenProductHoofdThemasDocument,
+  GetOpenProductHoofdThemasQuery,
   GetUnopenedBerichtenCountDocument,
 } from "@nl-portal/nl-portal-api";
 import { useQuery } from "@apollo/client/react";
@@ -42,8 +41,7 @@ import {
   applyFrontendTheme,
 } from "../utils/frontend-config";
 
-type Themes =
-  GetOpenProductHoofdThemasByProductenQuery["getOpenProductHoofdThemasByProducten"];
+type Themes = GetOpenProductHoofdThemasQuery["getOpenProductHoofdThemas"];
 
 interface AppContextType {
   history: string[];
@@ -103,80 +101,38 @@ export const AppProvider = ({ children, themeConfig }: AppProviderProps) => {
 
   const {
     loading: loadingThemes,
-    refetch: refetchPersonalThemes,
+    refetch: refetchThemes,
     data: themesData,
-  } = useQuery(GetOpenProductHoofdThemasByProductenDocument, {
+  } = useQuery(GetOpenProductHoofdThemasDocument, {
     skip: !features?.toggles.openProductEnabled,
   });
 
-  const personalThemes: Themes = useMemo(
-    () => themesData?.getOpenProductHoofdThemasByProducten ?? [],
-    [themesData],
-  );
-
-  const activeThemes = useMemo(
-    () => personalThemes.map((theme) => stringToSlug(theme.naam)),
-    [personalThemes],
-  );
-  const missingAlwaysShowSlugs = useMemo(
+  const themes: Themes = useMemo(
     () =>
-      Object.values(themeConfig ?? {})
-        .filter(
-          (theme) => theme.alwaysShow && !activeThemes.includes(theme.slug),
-        )
-        .map((theme) => theme.slug),
-    [themeConfig, activeThemes],
+      themesData?.getOpenProductHoofdThemas.filter(
+        (theme) =>
+          theme.hasProducts ||
+          themeConfig?.[stringToSlug(theme.naam)]?.alwaysShow,
+      ) ?? [],
+    [themesData, themeConfig],
   );
-  const waitingForThemes = loadingThemes && !themesData;
-  const shouldFetchAlwaysShowThemes =
-    features?.toggles.openProductEnabled &&
-    !waitingForThemes &&
-    missingAlwaysShowSlugs.length > 0;
-  const { data: allThemesData, refetch: refetchAlwaysShowThemes } = useQuery(
-    GetOpenProductHoofdThemasDocument,
-    { skip: !shouldFetchAlwaysShowThemes },
-  );
-
-  const themes = useMemo(() => {
-    if (!shouldFetchAlwaysShowThemes || !allThemesData) return personalThemes;
-
-    const missingAlwaysShowThemes =
-      allThemesData.getOpenProductHoofdThemas.filter((theme) =>
-        missingAlwaysShowSlugs.includes(stringToSlug(theme.naam)),
-      );
-    return personalThemes.concat(missingAlwaysShowThemes);
-  }, [
-    personalThemes,
-    shouldFetchAlwaysShowThemes,
-    allThemesData,
-    missingAlwaysShowSlugs,
-  ]);
-
-  const refetchAllThemes = () => {
-    const requests: Promise<unknown>[] = [refetchPersonalThemes()];
-    if (shouldFetchAlwaysShowThemes) requests.push(refetchAlwaysShowThemes());
-    return Promise.all(requests);
-  };
 
   useEffect(() => {
-    if (!themesData && !missingAlwaysShowSlugs.length) return;
+    if (!themesData && !themeConfig) return;
+
+    const activeThemes = themes.map((theme) => stringToSlug(theme.naam)) || [];
+
     const newNavigationItems = initNavigationItems.map((group) =>
       group.filter(
         (item) =>
           !item.themeSlug ||
-          missingAlwaysShowSlugs.includes(item.themeSlug) ||
+          themeConfig?.[item.themeSlug]?.alwaysShow ||
           activeThemes.includes(item.themeSlug),
       ),
     );
 
     updateNavigationItems(newNavigationItems);
-  }, [
-    themesData,
-    initNavigationItems,
-    missingAlwaysShowSlugs,
-    activeThemes,
-    updateNavigationItems,
-  ]);
+  }, [themesData, initNavigationItems, themes, themeConfig]);
 
   const { refetch: refetchMessages, data: messagesData } = useQuery(
     GetUnopenedBerichtenCountDocument,
@@ -216,7 +172,7 @@ export const AppProvider = ({ children, themeConfig }: AppProviderProps) => {
         features,
         themes,
         messagesCount,
-        refetchThemes: refetchAllThemes,
+        refetchThemes,
         refetchMessages,
       }}
     >

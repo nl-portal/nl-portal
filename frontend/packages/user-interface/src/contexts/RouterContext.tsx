@@ -77,6 +77,10 @@ export const RouterProvider = ({
     setRoutes(newRoutes);
   };
 
+  const updateNavigationItems = (newNavigationItems: NavigationItem[][]) => {
+    setNavigationItems(newNavigationItems);
+  };
+
   return (
     <RouterContext.Provider
       value={{
@@ -84,7 +88,7 @@ export const RouterProvider = ({
         initNavigationItems,
         navigationItems,
         updateRoutes,
-        updateNavigationItems: setNavigationItems,
+        updateNavigationItems,
       }}
     >
       <ReactRouterProvider router={router} />
