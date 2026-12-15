@@ -24,6 +24,7 @@ flowchart TB
         objectenapi["objectenapi"]
         taak["taak"]
         berichtenmod["berichten"]
+        vtbapi["openvtb"]
         openklant2["openklant2"]
         haalcentraal2["haalcentraal2"]
         openproduct["openproduct"]
@@ -42,6 +43,7 @@ flowchart TB
     taken --> documentenapis
     
     berichten --> objectenapi
+    berichten --> berichtenmod
     berichten --> vtbapi
     berichten --> documentenapis
     

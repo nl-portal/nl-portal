@@ -2,6 +2,7 @@ name: nl-portal-docker-compose
 
 include:
     - path: "compose.localhost-${RUN_MODE:-sources}.yaml"
+    - path: "compose.network-${NETWORK:-own}.yaml"
 
 services:
 
@@ -430,6 +431,7 @@ services:
             - objecten
             - openproduct
             - openklant
+            - openvtb
 
     nl-portal-haalcentraal-personen:
         container_name: nl-portal-haalcentraal-personen

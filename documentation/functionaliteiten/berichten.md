@@ -58,9 +58,9 @@ Om berichten uit OpenVTB op te halen in plaats van Open Objecten is er een front
 | Property | Env-variabele | Standaard | Beschrijving |
 |---|---|---|---|
 | `nl-portal.frontend.toggles.vtb-berichten-enabled` | `NLPORTAL_FRONTEND_TOGGLES_VTBBERICHTENENABLED` | `false` | Zorgt er voor dat de frontend VTB berichten |
-| `nl-portal.config.vtb-api.enabled`| `NLPORTAL_CONFIG_VTBAPI_ENABLED`| `false`| Zet VTB API aan|
-| `nl-portal.config.vtb-api.properties.url`| `NLPORTAL_CONFIG_VTBAPI_PROPERTIES_URL`| | URL naar OpenVTB|
-| `nl-portal.config.vtb-api.properties.token`| `NLPORTAL_CONFIG_VTBAPI_PROPERTIES_TOKEN`| `false`| Token om te authoriseren bij OpenVTB|
+| `nl-portal.config.vtbapi.enabled`| `NLPORTAL_CONFIG_VTBAPI_ENABLED`| `false`| Zet VTB API aan|
+| `nl-portal.config.vtbapi.properties.url`| `NLPORTAL_CONFIG_VTBAPI_PROPERTIES_URL`| | URL naar OpenVTB|
+| `nl-portal.config.vtbapi.properties.token`| `NLPORTAL_CONFIG_VTBAPI_PROPERTIES_TOKEN`| | Token om te authoriseren bij OpenVTB|
 
 ```shell
 NLPORTAL_CONFIG_BERICHTEN_ENABLED=true

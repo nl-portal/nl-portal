@@ -17,7 +17,6 @@ package nl.nlportal.commonground.authentication
 
 import org.springframework.security.core.GrantedAuthority
 import org.springframework.security.oauth2.jwt.Jwt
-import org.springframework.security.oauth2.jwt.JwtTypeValidator.jwt
 
 class BedrijfAuthentication(
     jwt: Jwt,

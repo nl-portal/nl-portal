@@ -28,14 +28,15 @@ data class VTBBerichtType(
 ) {
     companion object {
         fun fromApi(
-            vtbApiBerichtType: VTBApiBerichtType
-        ): VTBBerichtType = VTBBerichtType(
-            bijlageTypen = vtbApiBerichtType.bijlageTypen.map { VTBBijlageType.fromApi(it) },
-            handelingsPerspectief = VTBHandelingsPerspectief.valueOf(vtbApiBerichtType.handelingsPerspectief.name),
-            mijnOverheidBerichtenbox = vtbApiBerichtType.mijnOverheidBerichtenbox,
-            mijnOverheidBerichtenboxType = vtbApiBerichtType.mijnOverheidBerichtenboxType,
-            verantwoordelijkeOrganisatie = vtbApiBerichtType.verantwoordelijkeOrganisatie
-        )
+            vtbApiBerichtType: VTBApiBerichtType,
+        ): VTBBerichtType =
+            VTBBerichtType(
+                bijlageTypen = vtbApiBerichtType.bijlageTypen.map { VTBBijlageType.fromApi(it) },
+                handelingsPerspectief = VTBHandelingsPerspectief.valueOf(vtbApiBerichtType.handelingsPerspectief.name),
+                mijnOverheidBerichtenbox = vtbApiBerichtType.mijnOverheidBerichtenbox,
+                mijnOverheidBerichtenboxType = vtbApiBerichtType.mijnOverheidBerichtenboxType,
+                verantwoordelijkeOrganisatie = vtbApiBerichtType.verantwoordelijkeOrganisatie,
+            )
     }
 }
 
@@ -58,10 +59,11 @@ data class VTBBijlageType(
 ) {
     companion object {
         fun fromApi(
-            vtbApiBijlageType: VTBApiBijlageType
-        ): VTBBijlageType = VTBBijlageType(
-            informatieObjecttype = vtbApiBijlageType.informatieObjecttype,
-            omschrijving = vtbApiBijlageType.omschrijving
-        )
+            vtbApiBijlageType: VTBApiBijlageType,
+        ): VTBBijlageType =
+            VTBBijlageType(
+                informatieObjecttype = vtbApiBijlageType.informatieObjecttype,
+                omschrijving = vtbApiBijlageType.omschrijving,
+            )
     }
 }

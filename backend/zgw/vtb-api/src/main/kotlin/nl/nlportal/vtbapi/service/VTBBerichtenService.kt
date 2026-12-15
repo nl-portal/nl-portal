@@ -149,7 +149,7 @@ class VTBBerichtenService(
                     throw ResponseStatusException(HttpStatus.UNAUTHORIZED, ACCESS_DENIED)
                 }
 
-        val [documentApi, documentId] =
+        val (documentApi, documentId) =
             documentenApiService.getDocumentApiAndUUIDFromURN(
                 documentUrn = bijlage.informatieObject,
             )

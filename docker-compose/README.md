@@ -9,6 +9,7 @@
       * [Local (build from source)](#local-build-from-source)
       * [Remote (published images)](#remote-published-images)
       * [From sources (active development, fast inner loop)](#from-sources-active-development-fast-inner-loop)
+    * [Side by side with the Configuration Panel](#side-by-side-with-the-configuration-panel)
     * [Starting up supporting services only](#starting-up-supporting-services-only)
       * [Including all ZGW related services](#including-all-zgw-related-services)
       * [Keycloak and database only](#keycloak-and-database-only)
@@ -17,7 +18,6 @@
     * [Regenerating fixtures](#regenerating-fixtures)
   * [Known issues](#known-issues)
 <!-- TOC -->
-
 ## Getting started
 ### Requirements
 - [Docker Desktop](https://docs.docker.com/desktop/install/)
@@ -68,8 +68,8 @@ helper container has the alias `nl-portal`.
 | Open Object                             | 8010 | `--profile zgw`, `--profile objecten`                                                                       |
 | Open Notificaties                       | 8012 | `--profile zgw`, `--profile objecten`                                                                       |
 | OpenProduct                             | 8015 | `--profile zgw`, `--profile openproduct                                                                    |
-| OpenVTB                             | 8016 | `--profile zgw`, `--profile openvtb                                                                    |
-| Redis                                   | -    | `--profile zgw`, `--profile openzaak`, `--profile objecten`, `--profile openklant`, `--profile openproduct` |
+| OpenVTB                             | 8016 | `--profile zgw`, `--profile openvtb`                                                                    |
+| Redis                                   | -    | `--profile zgw`, `--profile openzaak`, `--profile objecten`, `--profile openklant`, `--profile openproduct`, `--profile openvtb` |
 | Haalcentraal BRP                        | 5010 | `--profile haalcentraal`                                                                                    |
 | Haalcentraal Bewoning                   | 5011 | `--profile haalcentraal`                                                                                    |
 

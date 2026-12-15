@@ -36,16 +36,15 @@ class VTBBerichtenQuery(
         authentication: CommonGroundAuthentication,
         @Argument id: UUID,
     ): VTBBericht? =
-        vtbBerichtenService.getBericht(
-            authentication = authentication,
-            id = id,
-        )?.let {
-            VTBBericht.fromApi(
-                vtbApiBericht = it
-            )
-        }
-
-
+        vtbBerichtenService
+            .getBericht(
+                authentication = authentication,
+                id = id,
+            )?.let {
+                VTBBericht.fromApi(
+                    vtbApiBericht = it,
+                )
+            }
 
     @QueryMapping
     suspend fun getVTBBerichten(
@@ -54,15 +53,15 @@ class VTBBerichtenQuery(
         @Argument pageSize: Int? = 20,
     ): VTBBerichtenPage =
         VTBBerichtenPage.fromList(
-            pageNumber = pageNumber?: 1,
-            pageSize = pageSize?: 20,
-            berichten = vtbBerichtenService.getBerichten(
-                authentication = authentication,
-                pageNumber = pageNumber ?: 1,
-                pageSize = pageSize ?: 20,
-            )
+            pageNumber = pageNumber ?: 1,
+            pageSize = pageSize ?: 20,
+            berichten =
+                vtbBerichtenService.getBerichten(
+                    authentication = authentication,
+                    pageNumber = pageNumber ?: 1,
+                    pageSize = pageSize ?: 20,
+                ),
         )
-
 
     @QueryMapping
     suspend fun getUnopenedVTBBerichtenCount(authentication: CommonGroundAuthentication): Int =
@@ -89,8 +88,9 @@ class VTBBerichtenQuery(
         bericht: VTBBericht,
     ): VTBBerichtType =
         VTBBerichtType.fromApi(
-            vtbApiBerichtType = vtbBerichtenService.getBerichtType(
-                url = bericht.berichtType,
-            )
+            vtbApiBerichtType =
+                vtbBerichtenService.getBerichtType(
+                    url = bericht.berichtType,
+                ),
         )
 }

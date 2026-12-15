@@ -19,7 +19,6 @@ import nl.nlportal.berichten.domain.VTBBericht
 import nl.nlportal.graphql.Page
 import nl.nlportal.vtbapi.client.domain.berichten.VTBApiBericht
 
-
 class VTBBerichtenPage(
     number: Int,
     size: Int,
@@ -42,7 +41,7 @@ class VTBBerichtenPage(
             return VTBBerichtenPage(
                 number = pageNumber,
                 size = pageSize,
-                content = berichten.map{ VTBBericht.fromApi(it)}.sortedByDescending { it.publicatiedatum },
+                content = berichten.map { VTBBericht.fromApi(it) }.sortedByDescending { it.publicatiedatum },
                 totalElements = berichten.size,
             )
         }

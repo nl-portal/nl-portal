@@ -1,3 +1,18 @@
+/*
+ * Copyright 2015-2026 Den Haag, Ritense, the Netherlands.
+ *
+ * Licensed under EUPL, Version 1.2 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ * https://joinup.ec.europa.eu/collection/eupl/eupl-text-eupl-12
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" basis,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
 package nl.nlportal.berichten.domain
 
 import java.time.LocalDateTime
@@ -25,22 +40,23 @@ data class VTBBericht(
     companion object {
         fun fromApi(
             vtbApiBericht: VTBApiBericht,
-        ): VTBBericht = VTBBericht(
-            uuid = vtbApiBericht.uuid,
-            url = vtbApiBericht.url,
-            urn = vtbApiBericht.urn,
-            onderwerp = vtbApiBericht.onderwerp,
-            berichtTekst = vtbApiBericht.berichtTekst,
-            publicatiedatum = vtbApiBericht.publicatiedatum,
-            referentie = vtbApiBericht.referentie,
-            geopendOp = vtbApiBericht.geopendOp,
-            geopend = vtbApiBericht.geopend,
-            ontvanger = vtbApiBericht.ontvanger,
-            berichtType = vtbApiBericht.berichtType,
-            isGerelateerdAan = vtbApiBericht.isGerelateerdAan?.map { VTBIsGerelateerdAan.fromApi(it) },
-            einddatumHandelingsTermijn = vtbApiBericht.einddatumHandelingsTermijn,
-            bijlagen = vtbApiBericht.bijlagen.map { VTBBijlage.fromApi(it) },
-        )
+        ): VTBBericht =
+            VTBBericht(
+                uuid = vtbApiBericht.uuid,
+                url = vtbApiBericht.url,
+                urn = vtbApiBericht.urn,
+                onderwerp = vtbApiBericht.onderwerp,
+                berichtTekst = vtbApiBericht.berichtTekst,
+                publicatiedatum = vtbApiBericht.publicatiedatum,
+                referentie = vtbApiBericht.referentie,
+                geopendOp = vtbApiBericht.geopendOp,
+                geopend = vtbApiBericht.geopend,
+                ontvanger = vtbApiBericht.ontvanger,
+                berichtType = vtbApiBericht.berichtType,
+                isGerelateerdAan = vtbApiBericht.isGerelateerdAan?.map { VTBIsGerelateerdAan.fromApi(it) },
+                einddatumHandelingsTermijn = vtbApiBericht.einddatumHandelingsTermijn,
+                bijlagen = vtbApiBericht.bijlagen.map { VTBBijlage.fromApi(it) },
+            )
     }
 }
 
@@ -50,8 +66,9 @@ data class VTBIsGerelateerdAan(
     companion object {
         fun fromApi(
             isGerelateerdAanApi: VTBApiIsGerelateerdAan,
-        ): VTBIsGerelateerdAan = VTBIsGerelateerdAan(
-                urn = isGerelateerdAanApi.urn
+        ): VTBIsGerelateerdAan =
+            VTBIsGerelateerdAan(
+                urn = isGerelateerdAanApi.urn,
             )
     }
 }
@@ -62,17 +79,19 @@ data class VTBBijlage(
 ) {
     companion object {
         fun fromApi(
-            bijlagenApi: VTBApiBijlage
-        ): VTBBijlage = VTBBijlage(
-            informatieObject = bijlagenApi.informatieObject,
-            omschrijving = bijlagenApi.informatieObject
-        )
+            bijlagenApi: VTBApiBijlage,
+        ): VTBBijlage =
+            VTBBijlage(
+                informatieObject = bijlagenApi.informatieObject,
+                omschrijving = bijlagenApi.informatieObject,
+            )
 
         fun toApi(
-            bijlagen: VTBBijlage
-        ): VTBApiBijlage = VTBApiBijlage(
-            informatieObject = bijlagen.informatieObject,
-            omschrijving = bijlagen.informatieObject
-        )
+            bijlagen: VTBBijlage,
+        ): VTBApiBijlage =
+            VTBApiBijlage(
+                informatieObject = bijlagen.informatieObject,
+                omschrijving = bijlagen.informatieObject,
+            )
     }
 }

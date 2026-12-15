@@ -32,6 +32,6 @@ TBD
 
 ```shell
 NLPORTAL_CONFIG_VTBAPI_ENABLED=true
-NLPORTAL_CONFIG_VTBAPI_PROPERTIES_URL=https://openproduct.example.com/producten/api/v1
+NLPORTAL_CONFIG_VTBAPI_PROPERTIES_URL=https://openvtb.example.com/producten/api/v1
 NLPORTAL_CONFIG_VTBAPI_PROPERTIES_TOKEN=<token>
 ```
