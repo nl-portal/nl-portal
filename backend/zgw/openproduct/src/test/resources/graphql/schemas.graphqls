@@ -358,6 +358,7 @@ type OpenProductThema {
     taken: [TaakV2!]
     zaken: [Zaak!]
     links: [OpenProductLink!]
+    hasProducts: Boolean!
 }
 
 type OpenProductThemaHierarchy {
@@ -864,4 +865,5 @@ scalar ZonedDateTime
 scalar JSON
 scalar UUID
 scalar Date
+scalar Boolean
 
