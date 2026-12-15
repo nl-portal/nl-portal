@@ -31,3 +31,4 @@ strictPeerDependencies: false
 overrides:
   uuid@9: 11.1.1
   lodash-es: 4.18.1
+  inputmask: 5.0.9
