@@ -26,6 +26,7 @@ data class KeycloakConfig
         var credentials: KeycloakCredentials = KeycloakCredentials(""),
         @Suppress("DEPRECATION")
         var tokenExchangeVersion: TokenExchangeVersion = TokenExchangeVersion.V1,
+        var tokenExchangeEndpointUrl: String? = null,
     ) {
         data class KeycloakCredentials(
             var secret: String = "",

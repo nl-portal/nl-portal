@@ -38,6 +38,7 @@ COPY --chown=101:101 --from=build /workspace/packages/app/build /usr/share/nginx
 # nginx config template and snippets (mode-specific, from the build stage) + entrypoint (from context)
 COPY --chown=101:101 --from=build /workspace/conf/nginx.conf /etc/nginx/templates/nginx.conf.template
 COPY --chown=101:101 --from=build /workspace/conf/snippets /etc/nginx/snippets
+COPY --chown=101:101 --chmod=+x packages/app/oidc-origin.envsh /docker-entrypoint.d/15-oidc-origin.envsh
 COPY --chown=101:101 --chmod=+x packages/app/entrypoint.sh /docker-entrypoint.d/40-envsubst-config.sh
 
 # nginx-unprivileged already defaults to this user; pinned explicitly so the

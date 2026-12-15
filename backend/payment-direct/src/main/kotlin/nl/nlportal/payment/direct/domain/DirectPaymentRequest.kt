@@ -22,4 +22,5 @@ data class DirectPaymentRequest(
     val orderId: String,
     val langId: String? = null,
     val returnUrl: String? = null,
+    val isRecurring: Boolean? = null,
 )

@@ -148,6 +148,10 @@ open class DirectPaymentService(
                 hostedCheckoutSpecificInput.variant = it
             }
 
+            paymentRequest.isRecurring?.let {
+                hostedCheckoutSpecificInput.isRecurring = it
+            }
+
             val checkoutRequest =
                 CreateHostedCheckoutRequest()
                     .withOrder(

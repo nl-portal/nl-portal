@@ -13,12 +13,13 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-window.OIDC_URL = "http://localhost:8082/auth";
-window.OIDC_REALM = "nlportal";
+window.OIDC_AUTHORITY_URL = "http://localhost:8082/auth/realms/nlportal";
 window.OIDC_CLIENT_ID = "nl-portal";
 window.OIDC_REDIRECT_URI = "http://localhost:3000/keycloak/callback";
 window.OIDC_POST_LOGOUT_REDIRECT_URI = "http://localhost:3000";
 window.OIDC_AUTO_IDLE_SESSION_LOGOUT = "true";
 window.OIDC_IDLE_TIMEOUT_MINUTES = "15";
+window.OIDC_MAX_RETRIES = "3";
+window.OIDC_RETRY_DELAY_SECONDS = "1";
 window.GRAPHQL_URI = "http://localhost:8080/graphql";
 window.REST_URI = "http://localhost:8080/api";

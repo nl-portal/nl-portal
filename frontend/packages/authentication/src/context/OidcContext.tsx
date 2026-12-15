@@ -30,9 +30,13 @@ export type AuthenticationMethods = {
 };
 
 export type OidcConfig = {
-  url: string;
+  /** Full issuer URL of the OIDC provider. Takes precedence over url and realm. */
+  authorityUrl?: string;
+  /** @deprecated Use authorityUrl. Keycloak base URL, combined with realm when authorityUrl is not set. */
+  url?: string;
+  /** @deprecated Use authorityUrl. Keycloak realm, combined with url when authorityUrl is not set. */
+  realm?: string;
   clientId: string;
-  realm: string;
   redirectUri: string;
   postLogoutRedirectUri?: string;
 };
@@ -45,6 +49,10 @@ export type SessionLengthManagementProps = {
 export type OidcProviderProps = OidcConfig &
   SessionLengthManagementProps & {
     children: React.ReactNode;
+    /** Number of times a failed sign-in redirect or a timed out silent token renewal is retried before giving up. */
+    maxRetries?: number;
+    /** Delay in seconds between sign-in redirect retries. Silent token renewal retries every 5 seconds (fixed by oidc-client-ts). */
+    retryDelaySeconds?: number;
     authenticationMethods?: AuthenticationMethods;
     extraQueryParams?: Record<string, string>;
   };
@@ -62,14 +70,17 @@ const OidcContext = React.createContext<OidcContextInterface>(
 
 export const OidcProvider = ({
   authenticationMethods,
+  authorityUrl,
   url,
-  clientId,
   realm,
+  clientId,
   redirectUri,
   postLogoutRedirectUri,
   children,
   autoIdleSessionLogout,
   idleTimeoutMinutes,
+  maxRetries = 3,
+  retryDelaySeconds = 1,
   extraQueryParams,
 }: OidcProviderProps) => {
   const [oidcToken, setOidcToken] = useState("");
@@ -79,10 +90,10 @@ export const OidcProvider = ({
   );
 
   const oidcConfig = {
-    authority: `${url}/realms/${realm}`,
+    authority: authorityUrl || `${url}/realms/${realm}`,
     client_id: clientId,
     redirect_uri: generateRedirectUri(redirectUri, true),
-    accessTokenExpiringNotificationTime: 15,
+    maxSilentRenewTimeoutRetries: maxRetries,
     post_logout_redirect_uri:
       postLogoutRedirectUri || generateRedirectUri(redirectUri, false),
     extraQueryParams: filterEmptyParams(extraQueryParams),
@@ -109,6 +120,8 @@ export const OidcProvider = ({
         <ProtectedApp
           autoIdleSessionLogout={autoIdleSessionLogout}
           idleTimeoutMinutes={idleTimeoutMinutes}
+          maxRetries={maxRetries}
+          retryDelaySeconds={retryDelaySeconds}
         >
           {children}
         </ProtectedApp>
