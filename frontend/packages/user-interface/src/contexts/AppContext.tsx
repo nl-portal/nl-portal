@@ -18,6 +18,7 @@ import {
   GetOpenProductHoofdThemasDocument,
   GetOpenProductHoofdThemasQuery,
   GetUnopenedBerichtenCountDocument,
+  GetUnopenedVtbBerichtenCountDocument,
 } from "@nl-portal/nl-portal-api";
 import { useQuery } from "@apollo/client/react";
 import {
@@ -37,6 +38,7 @@ import UserContext from "./UserContext";
 import FullscreenSkeleton from "../components/FullscreenSkeleton";
 import {
   Features,
+  isBerichtenEnabled,
   loadFrontendConfig,
   applyFrontendTheme,
 } from "../utils/frontend-config";
@@ -134,22 +136,40 @@ export const AppProvider = ({ children, themeConfig }: AppProviderProps) => {
     updateNavigationItems(newNavigationItems);
   }, [themesData, initNavigationItems, themes, themeConfig]);
 
-  const { refetch: refetchMessages, data: messagesData } = useQuery(
+  const berichtenEnabled = isBerichtenEnabled(features);
+  const vtbBerichtenEnabled = features?.toggles.vtbBerichtenEnabled;
+  const countEnabled = features?.toggles.messageCountEnabled;
+  const messageCountOptions = {
+    pollInterval: features?.properties?.messageCountPollingInterval || 30000,
+    fetchPolicy: "cache-and-network",
+    skipPollAttempt: () => {
+      return !document.hasFocus();
+    },
+  } as const;
+
+  const { refetch: refetchBerichtenCount, data: berichtenData } = useQuery(
     GetUnopenedBerichtenCountDocument,
     {
-      pollInterval: features?.properties?.messageCountPollingInterval || 30000,
-      fetchPolicy: "cache-and-network",
-      skip: !features?.toggles.messageCountEnabled,
-      skipPollAttempt: () => {
-        return !document.hasFocus();
-      },
+      ...messageCountOptions,
+      skip: !countEnabled || !berichtenEnabled || vtbBerichtenEnabled,
     },
   );
 
-  const messagesCount = useMemo(
-    () => messagesData?.getUnopenedBerichtenCount || 0,
-    [messagesData],
+  const { refetch: refetchVtbCount, data: vtbData } = useQuery(
+    GetUnopenedVtbBerichtenCountDocument,
+    {
+      ...messageCountOptions,
+      skip: !countEnabled || !berichtenEnabled || !vtbBerichtenEnabled,
+    },
   );
+
+  const messagesCount = useMemo(() => {
+    if (!countEnabled || !berichtenEnabled) return 0;
+
+    return vtbBerichtenEnabled
+      ? (vtbData?.getUnopenedVTBBerichtenCount ?? 0)
+      : (berichtenData?.getUnopenedBerichtenCount ?? 0);
+  }, [vtbBerichtenEnabled, berichtenData, vtbData]);
 
   const loading = loadingConfig || loadingThemes || loadingUser;
 
@@ -173,7 +193,9 @@ export const AppProvider = ({ children, themeConfig }: AppProviderProps) => {
         themes,
         messagesCount,
         refetchThemes,
-        refetchMessages,
+        refetchMessages: vtbBerichtenEnabled
+          ? refetchVtbCount
+          : refetchBerichtenCount,
       }}
     >
       {children}

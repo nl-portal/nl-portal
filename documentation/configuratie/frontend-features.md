@@ -53,8 +53,8 @@ ook voor het aantal zaken in het voorbeeld.
 
 `nl-portal.frontend.modules-whitelist` (env `NLPORTAL_FRONTEND_MODULESWHITELIST`, kommagescheiden) bepaalt van welke
 backend-modules de frontend hoort of ze aan staan. De standaard app zet `zakenapi`, `product`, `haalcentraalhr`,
-`haalcentraal2`, `taak` en `openproduct`. De response bevat per module `enabled`, met de naam zonder `api` (`zakenapi`
-wordt `zaken`).
+`haalcentraal2`, `taak`, `openproduct` en `berichten`. De response bevat per module `enabled`, met de naam zonder
+`api` (`zakenapi` wordt `zaken`).
 
 ## Configureren
 

@@ -19,6 +19,7 @@ export const MUTATION_SUBMIT_TAAK = gql`
   mutation SubmitTaakV2($id: UUID!, $submission: JSON!) {
     submitTaakV2(id: $id, submission: $submission) {
       id
+      uuid
       portaalformulier {
         formulier {
           soort

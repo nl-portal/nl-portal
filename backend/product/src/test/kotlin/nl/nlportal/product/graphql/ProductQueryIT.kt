@@ -135,6 +135,9 @@ internal class ProductQueryIT(
         assertEquals("Lopende zaak", responseBody.requiredAt("/zaken/0/omschrijving")?.stringValue())
         assertEquals("Taak linked to Zaak", responseBody.requiredAt("/taken/0/titel")?.stringValue())
         assertEquals("7d9cd6c2-8147-46f2-9ae9-c67e8213c500", responseBody.requiredAt("/productDetails/id")?.stringValue())
+        listOf("", "/productType", "/verbruiksobjecten/0", "/productDetails").forEach {
+            assertEquals(responseBody.requiredAt("$it/id").stringValue(), responseBody.requiredAt("$it/uuid").stringValue())
+        }
     }
 
     @Test

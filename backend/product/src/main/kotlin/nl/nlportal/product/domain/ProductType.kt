@@ -15,6 +15,7 @@
  */
 package nl.nlportal.product.domain
 
+import com.fasterxml.jackson.annotation.JsonIgnore
 import com.fasterxml.jackson.annotation.JsonProperty
 import tools.jackson.databind.node.ObjectNode
 import java.util.UUID
@@ -32,4 +33,8 @@ data class ProductType(
     val parameters: ObjectNode?,
     val beslistabelmapping: Map<String, BeslisTabelConfiguration>?,
     val prefillmapping: Map<String, PrefillConfiguration>?,
-)
+) {
+    @get:JsonIgnore
+    val uuid: UUID
+        get() = requireNotNull(id) { "ProductType has no id" }
+}

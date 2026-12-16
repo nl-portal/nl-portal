@@ -167,6 +167,7 @@ internal class TaakQueryV2IT(
                 .get()
 
         assertEquals("58fad5ab-dc2f-11ec-9075-f22a405ce707", responseBody.get("id")?.stringValue())
+        assertEquals("58fad5ab-dc2f-11ec-9075-f22a405ce707", responseBody.get("uuid")?.stringValue())
         assertEquals("http://localhost:8010/api/v2/objects/4e40fb4c-a29a-4e48-944b-c34a1ff6c8f4", responseBody.requiredAt("/portaalformulier/formulier/value")?.stringValue())
     }
 
