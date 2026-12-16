@@ -100,8 +100,8 @@ Berichten uit Open VTB
 | Operatie | Beschrijving |
 |---|---|
 | `getVTBBerichten(pageNumber, pageSize): VTBBerichtenPage` | Berichten van de gebruiker, nieuwste eerst. Standaard 20 per pagina. |
-| `getVTBBericht(id): Bericht` | Eén bericht. Markeert het bericht als geopend. |
-| `getVTBUnopenedBerichtenCount: Int!` | Aantal ongeopende berichten. |
+| `getVTBBericht(id): VTBBericht` | Eén bericht. Markeert het bericht als geopend. |
+| `getUnopenedVTBBerichtenCount: Int` | Aantal ongeopende berichten. |
 
 **REST:** `GET /api/vtbberichten/{berichtId}/document/{documentId}/content` downloadt een bijlage van een geopend bericht.
 

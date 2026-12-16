@@ -26,12 +26,12 @@ TBD
 
 | Property | Env-variabele | Standaard | Beschrijving |
 |---|---|---|---|
-| `nl-portal.config.vtbapi.enabled` | `NLPORTAL_CONFIG_VTBAPI_ENABLED` | `false` | Zet VTB API aan. Vereist ook de [Documenten API](integraties-en-bouwstenen/documenten-api.md). |
-| `nl-portal.config.vtbapi.properties.url` | `NLPORTAL_CONFIG_VTBAPIPROPERTIES_URL` | | URL van de VTB API, bijvoorbeeld `https://openvtb.example.com/`. |
-| `nl-portal.config.vtbapi.properties.token` | `NLPORTAL_CONFIG_VTBAPIPROPERTIES_TOKEN` | | Token voor authorization. |
+| `nl-portal.config.vtbapi.enabled` | `NLPORTAL_CONFIG_VTBAPI_ENABLED` | `false` | Zet VTB API aan. Vereist ook de [Documenten API](documenten-api.md). |
+| `nl-portal.config.vtbapi.properties.url` | `NLPORTAL_CONFIG_VTBAPI_PROPERTIES_URL` | | URL van de VTB API, bijvoorbeeld `https://openvtb.example.com/`. |
+| `nl-portal.config.vtbapi.properties.token` | `NLPORTAL_CONFIG_VTBAPI_PROPERTIES_TOKEN` | | Token voor authorization. |
 
 ```shell
 NLPORTAL_CONFIG_VTBAPI_ENABLED=true
-NLPORTAL_CONFIG_VTBAPI_PROPERTIES_URL=https://openvtb.example.com/producten/api/v1
+NLPORTAL_CONFIG_VTBAPI_PROPERTIES_URL=https://openvtb.example.com/
 NLPORTAL_CONFIG_VTBAPI_PROPERTIES_TOKEN=<token>
 ```

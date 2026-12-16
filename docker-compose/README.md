@@ -18,6 +18,7 @@
     * [Regenerating fixtures](#regenerating-fixtures)
   * [Known issues](#known-issues)
 <!-- TOC -->
+
 ## Getting started
 ### Requirements
 - [Docker Desktop](https://docs.docker.com/desktop/install/)
@@ -34,7 +35,7 @@ The compose file is built up out of sets of containers (profiles) that each enab
 functionality, so you only start what you need. A service without a profile is a core
 requirement and is always started (even with a bare `docker compose up`). Profiles combine:
 e.g. `--profile zgw` starts the full ZGW suite, while the granular `openzaak` / `objecten` /
-`openklant` / `openproduct` profiles let you start a single component of it.
+`openklant` / `openproduct` / `openvtb` profiles let you start a single component of it.
 
 Whether (and how) the NL Portal app itself runs is a separate dimension, controlled by the
 `RUN_MODE` variable rather than a profile: `sources` (default) runs no app container and leaves the
@@ -67,8 +68,8 @@ helper container has the alias `nl-portal`.
 | OpenKlant 2 Database (postgres)         | -    | `--profile zgw`, `--profile openklant`                                                                      |
 | Open Object                             | 8010 | `--profile zgw`, `--profile objecten`                                                                       |
 | Open Notificaties                       | 8012 | `--profile zgw`, `--profile objecten`                                                                       |
-| OpenProduct                             | 8015 | `--profile zgw`, `--profile openproduct                                                                    |
-| OpenVTB                             | 8016 | `--profile zgw`, `--profile openvtb`                                                                    |
+| OpenProduct                             | 8015 | `--profile zgw`, `--profile openproduct`                                                                    |
+| OpenVTB                                 | 8016 | `--profile zgw`, `--profile openvtb`                                                                        |
 | Redis                                   | -    | `--profile zgw`, `--profile openzaak`, `--profile objecten`, `--profile openklant`, `--profile openproduct`, `--profile openvtb` |
 | Haalcentraal BRP                        | 5010 | `--profile haalcentraal`                                                                                    |
 | Haalcentraal Bewoning                   | 5011 | `--profile haalcentraal`                                                                                    |
@@ -192,23 +193,24 @@ docker compose --profile zgw up -d
 
 The following services will be started:
 
-| Service                               | Mapped port |
-|---------------------------------------|:-----------:|
-| NL Portal database (postgres)         |    5432     |
-| Keycloak                              |    8082     |
-| Keycloak database (postgres)          |      -      |
-| Open Zaak                             |    8001     |
-| Open Zaak database (postgis)          |      -      |
-| Open Objecten                         |    8010     |
-| Open Objecten database (postgis)      |      -      |
-| Open Notificaties                     |    8012     |
-| Open Notificaties database (postgres) |      -      |
-| OpenKlant 2                           |    8014     |
-| OpenKlant 2 database (postgres)       |      -      |
-| OpenProduct                           |    8015     |
-| OpenProduct database (postgres)       |      -      |
-| OpenVTB                               |    8016     |
-| Redis                                 |      -      |
+| Service                           |      Mapped port      |
+|-----------------------------------|:-------------:|
+| NL Portal database (postgres)     |  5432         |
+| Keycloak                          |  8082         |
+| Keycloak database (postgres)      |    -   |
+| Open Zaak                         | 8001 |
+| Open Zaak database (postgis)      | - |
+| Open Objecten                     | 8010 |
+| Open Objecten database (postgis)  | - |
+| Open Notificaties                 | 8012 |
+| Open Notificaties database (postgres) | - |
+| OpenKlant 2                       | 8014 |
+| OpenKlant 2 database (postgres)   | - |
+| OpenProduct                       | 8015 |
+| OpenProduct database (postgres)   | - |
+| OpenVTB                           | 8016 |
+| OpenVTB database (postgis)        | - |
+| Redis                             | - |
 
 #### Haalcentraal only
 Execute the following command:
