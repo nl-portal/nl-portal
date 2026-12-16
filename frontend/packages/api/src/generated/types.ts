@@ -59,6 +59,7 @@ export type Bericht = {
   einddatumHandelingstermijn: Scalars['ZonedDateTime']['output'];
   geopend: Scalars['Boolean']['output'];
   handelingsperspectief: BerichtHandelingsperspectief;
+  /** @deprecated Use uuid. Will be removed in 5.0.0. */
   id?: Maybe<Scalars['UUID']['output']>;
   identificatie: BerichtIdentificatie;
   onderwerp: Scalars['String']['output'];
