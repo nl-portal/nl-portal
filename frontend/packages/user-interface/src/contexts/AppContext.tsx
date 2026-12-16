@@ -48,7 +48,7 @@ interface AppContextType {
   history: string[];
   features: Features | undefined;
   themes: Themes;
-  messageCount: number;
+  messagesCount: number;
   refetchThemes: () => void;
   refetchMessages: () => void;
 }
@@ -162,7 +162,7 @@ export const AppProvider = ({ children, themeConfig }: AppProviderProps) => {
     },
   );
 
-  const messageCount = useMemo(() => {
+  const messagesCount = useMemo(() => {
     if (!countEnabled || !berichtenEnabled) return 0;
 
     return vtbBerichtenEnabled
@@ -190,7 +190,7 @@ export const AppProvider = ({ children, themeConfig }: AppProviderProps) => {
         history,
         features,
         themes,
-        messageCount,
+        messagesCount,
         refetchThemes,
         refetchMessages: vtbBerichtenEnabled
           ? refetchVtbCount
