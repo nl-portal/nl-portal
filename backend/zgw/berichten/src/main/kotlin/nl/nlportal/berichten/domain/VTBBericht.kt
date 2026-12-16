@@ -50,7 +50,7 @@ data class VTBBericht(
                 publicatiedatum = vtbApiBericht.publicatiedatum,
                 referentie = vtbApiBericht.referentie,
                 geopendOp = vtbApiBericht.geopendOp,
-                geopend = vtbApiBericht.geopend,
+                geopend = vtbApiBericht.geopendOp != null,
                 ontvanger = vtbApiBericht.ontvanger,
                 berichtType = vtbApiBericht.berichtType,
                 isGerelateerdAan = vtbApiBericht.isGerelateerdAan?.map { VTBIsGerelateerdAan.fromApi(it) },

@@ -88,12 +88,12 @@ class VTBBerichtenService(
 
         // if bericht geopendOp is not null, direct return bericht
         if (bericht.geopendOp != null) {
-            return bericht.apply { geopend = true }
+            return bericht
         }
 
         return updateBericht(
             id = id,
-        ).apply { geopend = geopendOp != null }
+        )
     }
 
     suspend fun updateBericht(id: UUID): VTBApiBericht =

@@ -42,6 +42,7 @@ data class Bericht(
         ): Bericht =
             Bericht(
                 uuid = berichtObject.uuid,
+                id = berichtObject.uuid,
                 berichtTekst = berichtObject.record.data.berichtTekst,
                 berichtType = berichtObject.record.data.berichtType,
                 bijlages = berichtObject.record.data.bijlages,

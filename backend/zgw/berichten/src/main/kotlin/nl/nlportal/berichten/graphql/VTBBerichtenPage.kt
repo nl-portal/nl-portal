@@ -35,15 +35,12 @@ class VTBBerichtenPage(
             pageNumber: Int,
             pageSize: Int,
             berichten: List<VTBApiBericht>,
-        ): VTBBerichtenPage {
-            berichten.forEach { it.geopend = it.geopendOp != null }
-
-            return VTBBerichtenPage(
+        ): VTBBerichtenPage =
+            VTBBerichtenPage(
                 number = pageNumber,
                 size = pageSize,
                 content = berichten.map { VTBBericht.fromApi(it) }.sortedByDescending { it.publicatiedatum },
                 totalElements = berichten.size,
             )
-        }
     }
 }

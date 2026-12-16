@@ -15,10 +15,12 @@
  */
 package nl.nlportal.vtbapi.client.domain.berichten
 
+import com.fasterxml.jackson.annotation.JsonInclude
 import com.fasterxml.jackson.annotation.JsonValue
 import java.time.LocalDateTime
 import java.util.UUID
 
+@JsonInclude(JsonInclude.Include.NON_NULL)
 class VTBApiBericht(
     val uuid: UUID,
     val url: String,
@@ -29,7 +31,6 @@ class VTBApiBericht(
     val referentie: String? = null,
     val ontvanger: String,
     val geopendOp: LocalDateTime? = null,
-    var geopend: Boolean? = false,
     val berichtType: String,
     val isGerelateerdAan: List<VTBApiIsGerelateerdAan>? = emptyList(),
     val einddatumHandelingsTermijn: LocalDateTime? = null,
