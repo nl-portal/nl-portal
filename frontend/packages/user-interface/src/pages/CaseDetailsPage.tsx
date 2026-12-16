@@ -85,7 +85,7 @@ const CaseDetailsPage = () => {
   // Remove task with the orderId to prevent race condition with the payment handling in the backend
   const tasks = (
     paymentStatus === PaymentStatus.SUCCESS && orderId
-      ? tasksResult?.getTakenV2.content.filter((item) => item.id !== orderId)
+      ? tasksResult?.getTakenV2.content.filter((item) => item.uuid !== orderId)
       : tasksResult?.getTakenV2.content
   ) as TaakV2[] | undefined;
 

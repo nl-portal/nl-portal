@@ -19,6 +19,7 @@ export const QUERY_GET_TAAK_BY_ID_V2 = gql`
   query GetTaakByIdV2($id: UUID!) {
     getTaakByIdV2(id: $id) {
       id
+      uuid
       soort
       koppeling {
         registratie
