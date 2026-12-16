@@ -23,7 +23,9 @@ export const QUERY_GET_BERICHTEN = gql`
       onderwerp: $onderwerp
     ) {
       content {
+        id
         uuid
+        einddatumHandelingstermijn
         publicatiedatum
         geopend
         onderwerp

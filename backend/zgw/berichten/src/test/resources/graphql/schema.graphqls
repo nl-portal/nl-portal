@@ -37,7 +37,7 @@ type Bericht {
     geopend: Boolean!
     handelingsperspectief: BerichtHandelingsperspectief!
     uuid: UUID!
-    id: UUID
+    id: UUID @deprecated(reason: "Use uuid. Will be removed in 5.0.0.")
     identificatie: BerichtIdentificatie!
     onderwerp: String!
     publicatiedatum: ZonedDateTime!

@@ -53,6 +53,7 @@ Berichten gaan verplaatst worden naar Open VTB
 | `nl-portal.config.berichten.properties.bericht-object-type-url` | `NLPORTAL_CONFIG_BERICHTEN_PROPERTIES_BERICHTOBJECTTYPEURL` | | URL van het objecttype voor berichten. |
 | `nl-portal.frontend.toggles.message-count-enabled` | `NLPORTAL_FRONTEND_TOGGLES_MESSAGECOUNTENABLED` | `false` | Toont het aantal ongelezen berichten. |
 | `nl-portal.frontend.properties.message-count-polling-interval` | `NLPORTAL_FRONTEND_PROPERTIES_MESSAGECOUNTPOLLINGINTERVAL` | `30000` | Interval in milliseconden waarmee de frontend het aantal ongelezen berichten opvraagt. |
+| `nl-portal.frontend.modules-whitelist` | `NLPORTAL_FRONTEND_MODULESWHITELIST` | | Bevat `berichten` om berichten in de frontend te tonen. Zonder `berichten` blijven berichten in 4.x zichtbaar; vanaf 5.0.0 is `berichten` in de whitelist verplicht. |
 
 Om berichten uit OpenVTB op te halen in plaats van Open Objecten is er een frontend toggle en VTB api moet aangezet worden
 | Property | Env-variabele | Standaard | Beschrijving |

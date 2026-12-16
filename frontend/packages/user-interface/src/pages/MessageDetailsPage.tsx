@@ -33,13 +33,14 @@ import AppContext from "../contexts/AppContext";
 import MessageContent from "../components/MessageContent";
 import DocumentsList from "../components/DocumentsList";
 import useRequiredParams from "../hooks/useRequiredParams";
+import { isBerichtenEnabled } from "../utils/frontend-config";
 
 const MessageDetailsPage = () => {
   const { id } = useRequiredParams<{ id: string }>();
   const { features, refetchMessages } = useContext(AppContext);
   const { restUri } = useContext(ApiContext);
   const { paths } = useOutletContext<RouterOutletContext>();
-  const berichtenEnabled = features?.modules.berichten?.enabled;
+  const berichtenEnabled = isBerichtenEnabled(features);
   const vtbBerichtenEnabled = features?.toggles.vtbBerichtenEnabled;
   const berichtenApi = vtbBerichtenEnabled ? "vtbberichten" : "berichten";
   const {

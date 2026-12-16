@@ -18,11 +18,17 @@ import { gql } from "@apollo/client";
 export const QUERY_GET_BERICHT = gql`
   query GetBericht($id: UUID!) {
     getBericht(id: $id) {
+      id
       uuid
       berichtTekst
+      berichtType
+      einddatumHandelingstermijn
       geopend
-      onderwerp
-      publicatiedatum
+      handelingsperspectief
+      identificatie {
+        type
+        value
+      }
       documenten {
         uuid
         documentapi
@@ -33,6 +39,9 @@ export const QUERY_GET_BERICHT = gql`
         bestandsnaam
         bestandsomvang
       }
+      onderwerp
+      publicatiedatum
+      referentie
     }
   }
 `;
