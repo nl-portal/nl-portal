@@ -15,6 +15,7 @@
  */
 package nl.nlportal.berichten.domain
 
+import com.fasterxml.jackson.annotation.JsonIgnore
 import com.fasterxml.jackson.annotation.JsonInclude
 import java.time.LocalDateTime
 import java.util.UUID
@@ -24,7 +25,6 @@ import nl.nlportal.zgw.objectenapi.domain.ObjectsApiObject
 data class Bericht(
     @Deprecated(message = "Use uuid", replaceWith = ReplaceWith("uuid"))
     val id: UUID? = null,
-    val uuid: UUID,
     val berichtTekst: String,
     var berichtType: BerichtType,
     val bijlages: List<String> = emptyList(),
@@ -36,12 +36,16 @@ data class Bericht(
     val publicatiedatum: LocalDateTime,
     val referentie: String? = null,
 ) {
+    @Suppress("DEPRECATION")
+    @get:JsonIgnore
+    val uuid: UUID
+        get() = requireNotNull(id) { "Bericht has no id" }
+
     companion object {
         fun fromBerichtObject(
             berichtObject: ObjectsApiObject<BerichtObject>,
         ): Bericht =
             Bericht(
-                uuid = berichtObject.uuid,
                 id = berichtObject.uuid,
                 berichtTekst = berichtObject.record.data.berichtTekst,
                 berichtType = berichtObject.record.data.berichtType,

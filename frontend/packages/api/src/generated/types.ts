@@ -1863,6 +1863,7 @@ export type Product = {
   eigenschappen?: Maybe<Scalars['JSON']['output']>;
   geldigTot?: Maybe<Scalars['LocalDateTime']['output']>;
   geldigVan: Scalars['LocalDateTime']['output'];
+  /** @deprecated Use uuid. Will be removed in 5.0.0. */
   id?: Maybe<Scalars['UUID']['output']>;
   naam: Scalars['String']['output'];
   parameters?: Maybe<Scalars['JSON']['output']>;
@@ -1871,6 +1872,7 @@ export type Product = {
   productType?: Maybe<ProductType>;
   status: Scalars['String']['output'];
   taken: Array<TaakV2>;
+  uuid: Scalars['UUID']['output'];
   verbruiksobjecten: Array<ProductVerbruiksObject>;
   zaken: Array<Zaak>;
 };
@@ -1878,8 +1880,10 @@ export type Product = {
 export type ProductDetails = {
   __typename?: 'ProductDetails';
   data: Array<Scalars['JSON']['output']>;
+  /** @deprecated Use uuid. Will be removed in 5.0.0. */
   id?: Maybe<Scalars['UUID']['output']>;
   productInstantie: Scalars['UUID']['output'];
+  uuid: Scalars['UUID']['output'];
 };
 
 export type ProductPage = {
@@ -1903,6 +1907,7 @@ export type ProductType = {
   /**  Get list of available beslistabellen, with their object configurations */
   beslistabelMappings?: Maybe<Array<Scalars['String']['output']>>;
   eigenschappen?: Maybe<Scalars['JSON']['output']>;
+  /** @deprecated Use uuid. Will be removed in 5.0.0. */
   id?: Maybe<Scalars['UUID']['output']>;
   naam: Scalars['String']['output'];
   omschrijving?: Maybe<Scalars['String']['output']>;
@@ -1910,6 +1915,7 @@ export type ProductType = {
   /**  Get list of available forms to prefill, with their object configurations */
   prefillMappings?: Maybe<Scalars['JSON']['output']>;
   productSubType?: Maybe<Scalars['String']['output']>;
+  uuid: Scalars['UUID']['output'];
   zaaktypen: Array<Scalars['UUID']['output']>;
 };
 
@@ -1932,9 +1938,11 @@ export type ProductTypesPage = {
 export type ProductVerbruiksObject = {
   __typename?: 'ProductVerbruiksObject';
   data?: Maybe<Scalars['JSON']['output']>;
+  /** @deprecated Use uuid. Will be removed in 5.0.0. */
   id?: Maybe<Scalars['UUID']['output']>;
   productInstantie: Scalars['String']['output'];
   soort?: Maybe<Scalars['String']['output']>;
+  uuid: Scalars['UUID']['output'];
 };
 
 export type ProductenPage = {
@@ -2510,6 +2518,7 @@ export type TaakUrl = {
 export type TaakV2 = {
   __typename?: 'TaakV2';
   eigenaar: Scalars['String']['output'];
+  /** @deprecated Use uuid. Will be removed in 5.0.0. */
   id: Scalars['UUID']['output'];
   identificatie: TaakIdentificatie;
   koppeling: TaakKoppeling;
@@ -2519,6 +2528,7 @@ export type TaakV2 = {
   status: TaakStatus;
   titel: Scalars['String']['output'];
   url?: Maybe<TaakUrl>;
+  uuid: Scalars['UUID']['output'];
   verloopdatum?: Maybe<Scalars['ZonedDateTime']['output']>;
 };
 

@@ -15,6 +15,7 @@
  */
 package nl.nlportal.zgw.taak.domain
 
+import com.fasterxml.jackson.annotation.JsonIgnore
 import nl.nlportal.zgw.objectenapi.domain.ObjectsApiObject
 import java.time.LocalDateTime
 import java.util.UUID
@@ -22,7 +23,6 @@ import java.util.UUID
 class TaakV2(
     @Deprecated(message = "Use uuid", replaceWith = ReplaceWith("uuid"))
     val id: UUID,
-    val uuid: UUID,
     val titel: String,
     var status: TaakStatus,
     val soort: TaakSoort,
@@ -34,12 +34,16 @@ class TaakV2(
     val ogonebetaling: OgoneBetaling?,
     val eigenaar: String,
 ) {
+    @Suppress("DEPRECATION")
+    @get:JsonIgnore
+    val uuid: UUID
+        get() = id
+
     companion object {
         fun fromObjectsApi(objectsApiTask: ObjectsApiObject<TaakObjectV2>): TaakV2 {
             val taakObjectV2 = objectsApiTask.record.data
             return TaakV2(
                 id = objectsApiTask.uuid,
-                uuid = objectsApiTask.uuid,
                 titel = taakObjectV2.titel,
                 status = taakObjectV2.status,
                 soort = taakObjectV2.soort,
