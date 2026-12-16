@@ -31,7 +31,7 @@ extend type Query {
 type Bericht {
     berichtTekst: String!
     berichtType: BerichtType!
-    bijlages: [String!]
+    bijlages: [String!]!
     einddatumHandelingstermijn: ZonedDateTime!
     geopend: Boolean!
     handelingsperspectief: BerichtHandelingsperspectief!

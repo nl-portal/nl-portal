@@ -54,6 +54,7 @@ object TestHelper {
         query {
             getBerichten(pageNumber: 1, pageSize: 10) {
                 content {
+                    id
                     uuid
                     berichtTekst
                     berichtType
@@ -106,6 +107,7 @@ object TestHelper {
         """
         query {
             getBericht(id: "a4961c4a-29a7-4cc7-9d5d-bceed1dfccba") {
+                id
                 uuid
                 berichtTekst
                 berichtType

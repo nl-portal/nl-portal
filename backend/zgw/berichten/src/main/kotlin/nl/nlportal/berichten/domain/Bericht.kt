@@ -27,7 +27,7 @@ data class Bericht(
     val uuid: UUID,
     val berichtTekst: String,
     var berichtType: BerichtType,
-    val bijlages: List<String>? = emptyList(),
+    val bijlages: List<String> = emptyList(),
     val einddatumHandelingstermijn: LocalDateTime,
     var geopend: Boolean,
     val handelingsperspectief: BerichtHandelingsperspectief,

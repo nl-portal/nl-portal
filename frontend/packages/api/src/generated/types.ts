@@ -54,7 +54,7 @@ export type Bericht = {
   __typename?: 'Bericht';
   berichtTekst: Scalars['String']['output'];
   berichtType: BerichtType;
-  bijlages?: Maybe<Array<Scalars['String']['output']>>;
+  bijlages: Array<Scalars['String']['output']>;
   documenten: Array<Document>;
   einddatumHandelingstermijn: Scalars['ZonedDateTime']['output'];
   geopend: Scalars['Boolean']['output'];

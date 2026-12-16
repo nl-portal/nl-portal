@@ -17,13 +17,16 @@ package nl.nlportal.berichten.domain
 
 import com.fasterxml.jackson.annotation.JsonInclude
 import com.fasterxml.jackson.annotation.JsonInclude.Include
+import com.fasterxml.jackson.annotation.JsonSetter
+import com.fasterxml.jackson.annotation.Nulls
 import java.time.LocalDateTime
 
 @JsonInclude(Include.NON_NULL)
 data class BerichtObject(
     val berichtTekst: String,
     var berichtType: BerichtType,
-    val bijlages: List<String>? = emptyList(),
+    @JsonSetter(nulls = Nulls.AS_EMPTY)
+    val bijlages: List<String> = emptyList(),
     val einddatumHandelingstermijn: LocalDateTime,
     var geopend: Boolean,
     val handelingsperspectief: BerichtHandelingsperspectief,

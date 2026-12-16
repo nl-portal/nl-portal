@@ -83,7 +83,7 @@ data class VTBBijlage(
         ): VTBBijlage =
             VTBBijlage(
                 informatieObject = bijlagenApi.informatieObject,
-                omschrijving = bijlagenApi.informatieObject,
+                omschrijving = bijlagenApi.omschrijving,
             )
 
         fun toApi(
@@ -91,7 +91,7 @@ data class VTBBijlage(
         ): VTBApiBijlage =
             VTBApiBijlage(
                 informatieObject = bijlagen.informatieObject,
-                omschrijving = bijlagen.informatieObject,
+                omschrijving = bijlagen.omschrijving,
             )
     }
 }

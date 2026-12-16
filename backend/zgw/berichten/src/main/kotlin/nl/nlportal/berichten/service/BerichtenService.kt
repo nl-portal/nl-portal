@@ -88,6 +88,17 @@ class BerichtenService(
         )
     }
 
+    @Deprecated(
+        "Will be removed in the 5.0.0 release",
+        ReplaceWith("getBerichten(authentication, pageNumber, pageSize, onderwerp)"),
+    )
+    suspend fun getBerichtenPage(
+        authentication: CommonGroundAuthentication,
+        pageNumber: Int,
+        pageSize: Int,
+        onderwerp: String?,
+    ): BerichtenPage = getBerichten(authentication, pageNumber, pageSize, onderwerp)
+
     suspend fun getUnopenedBerichtenCount(authentication: CommonGroundAuthentication): Int =
         getBerichten(
             authentication = authentication,
@@ -145,7 +156,7 @@ class BerichtenService(
         }
 
         val bijlageUrl =
-            bericht.bijlages?.firstOrNull { extractId(it) == documentId }
+            bericht.bijlages.firstOrNull { extractId(it) == documentId }
                 ?: run {
                     logger.debug {
                         "Access denied to document $documentId on bericht $berichtId for user ${authentication.userId}"

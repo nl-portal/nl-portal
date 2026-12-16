@@ -63,13 +63,9 @@ class BerichtenQuery(
     @SchemaMapping(typeName = "Bericht", field = "documenten")
     suspend fun documenten(
         bericht: Bericht,
-    ): List<Document> {
-        if (bericht.bijlages == null) {
-            return emptyList()
-        }
-        return berichtenService.getDocumenten(
+    ): List<Document> =
+        berichtenService.getDocumenten(
             identificatie = bericht.identificatie.value,
             bijlages = bericht.bijlages,
         )
-    }
 }
