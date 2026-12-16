@@ -55,6 +55,14 @@ export interface Features {
   };
 }
 
+/**
+ * @deprecated Treats a missing `modules.berichten` entry as enabled, for configurations from 4.0.0
+ * without `berichten` in `nl-portal.frontend.modules-whitelist`. From 5.0.0 the backend whitelist
+ * decides: a missing entry means berichten are disabled.
+ */
+export const isBerichtenEnabled = (features?: Features) =>
+  features?.modules?.berichten?.enabled !== false;
+
 type FeaturesResponse = Omit<Features, "properties" | "toggles"> & {
   properties: Omit<Features["properties"], "custom"> & { custom: string };
   toggles: Omit<Features["toggles"], "custom"> & { custom: string };

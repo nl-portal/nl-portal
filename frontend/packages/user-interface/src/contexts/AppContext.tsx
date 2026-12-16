@@ -38,6 +38,7 @@ import UserContext from "./UserContext";
 import FullscreenSkeleton from "../components/FullscreenSkeleton";
 import {
   Features,
+  isBerichtenEnabled,
   loadFrontendConfig,
   applyFrontendTheme,
 } from "../utils/frontend-config";
@@ -135,7 +136,7 @@ export const AppProvider = ({ children, themeConfig }: AppProviderProps) => {
     updateNavigationItems(newNavigationItems);
   }, [themesData, initNavigationItems, themes, themeConfig]);
 
-  const berichtenEnabled = features?.modules.berichten?.enabled;
+  const berichtenEnabled = isBerichtenEnabled(features);
   const vtbBerichtenEnabled = features?.toggles.vtbBerichtenEnabled;
   const countEnabled = features?.toggles.messageCountEnabled;
   const messageCountOptions = {

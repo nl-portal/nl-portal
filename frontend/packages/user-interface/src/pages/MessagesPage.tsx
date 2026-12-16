@@ -27,11 +27,12 @@ import { useQuery } from "@apollo/client/react";
 import SearchForm from "../components/SearchForm";
 import AppContext from "../contexts/AppContext";
 import { useContext } from "react";
+import { isBerichtenEnabled } from "../utils/frontend-config";
 
 const MessagesPage = () => {
   const intl = useIntl();
   const { features } = useContext(AppContext);
-  const berichtenEnabled = features?.modules.berichten?.enabled;
+  const berichtenEnabled = isBerichtenEnabled(features);
   const vtbBerichtenEnabled = features?.toggles.vtbBerichtenEnabled;
   const {
     data: berichtenData,
