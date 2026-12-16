@@ -59,6 +59,7 @@ export type Bericht = {
   einddatumHandelingstermijn: Scalars['ZonedDateTime']['output'];
   geopend: Scalars['Boolean']['output'];
   handelingsperspectief: BerichtHandelingsperspectief;
+  id?: Maybe<Scalars['UUID']['output']>;
   identificatie: BerichtIdentificatie;
   onderwerp: Scalars['String']['output'];
   publicatiedatum: Scalars['ZonedDateTime']['output'];
@@ -2048,7 +2049,7 @@ export type Query = {
   getTaakPaymentStatus: DirectPaymentStatus;
   /**  Get a list of tasks. Optional filter for zaak V2 */
   getTakenV2: TaakPageV2;
-  /**  Returns the total amount of unopened VTBBerichten */
+  /**  Returns the total amount of unopened Berichten */
   getUnopenedBerichtenCount: Scalars['Int']['output'];
   /**  Returns the total amount of unopened VTBBerichten */
   getUnopenedVTBBerichtenCount?: Maybe<Scalars['Int']['output']>;
