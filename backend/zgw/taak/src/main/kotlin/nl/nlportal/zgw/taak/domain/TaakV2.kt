@@ -20,7 +20,9 @@ import java.time.LocalDateTime
 import java.util.UUID
 
 class TaakV2(
+    @Deprecated(message = "Use uuid", replaceWith = ReplaceWith("uuid"))
     val id: UUID,
+    val uuid: UUID,
     val titel: String,
     var status: TaakStatus,
     val soort: TaakSoort,
@@ -37,6 +39,7 @@ class TaakV2(
             val taakObjectV2 = objectsApiTask.record.data
             return TaakV2(
                 id = objectsApiTask.uuid,
+                uuid = objectsApiTask.uuid,
                 titel = taakObjectV2.titel,
                 status = taakObjectV2.status,
                 soort = taakObjectV2.soort,

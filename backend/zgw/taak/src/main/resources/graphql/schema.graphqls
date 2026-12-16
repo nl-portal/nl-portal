@@ -90,6 +90,7 @@ type TaakUrl {
 type TaakV2 {
     eigenaar: String!
     id: UUID!
+    uuid: UUID!
     identificatie: TaakIdentificatie!
     koppeling: TaakKoppeling!
     ogonebetaling: OgoneBetaling
