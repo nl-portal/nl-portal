@@ -153,7 +153,7 @@ class OpenProductDmnService(
                     url = actie.url,
                     dmnRequest = dmnRequest,
                 ).filter { it.isNotEmpty() }
-        } catch (ex: Exception) {
+        } catch (ex: ResponseStatusException) {
             logger.warn { "Problem with getting decision: ${ex.message}" }
         }
         return emptyList()
@@ -200,13 +200,9 @@ class OpenProductDmnService(
 
     companion object {
         val logger = KotlinLogging.logger {}
-        const val NO_ACTIES_FOUND: String =
-            "Could not acties found: "
         const val NO_ACTIES_FOUND_BY_NAME: String =
             "Could not found an actie with name: "
         const val NO_PRODUCT_FOUND_BY_ID: String =
             "Could not found product with id: "
-        const val SOURCE_MAPPING_FAILED: String =
-            "Source mapping failed for DMN, check mapping of actie: "
     }
 }

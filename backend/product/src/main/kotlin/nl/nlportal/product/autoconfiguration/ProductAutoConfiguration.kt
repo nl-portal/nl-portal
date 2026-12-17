@@ -26,7 +26,6 @@ import nl.nlportal.product.graphql.ProductQuery
 import nl.nlportal.product.service.DmnService
 import nl.nlportal.product.service.PrefillService
 import nl.nlportal.product.service.ProductService
-import nl.nlportal.zakenapi.client.ZakenApiClient
 import nl.nlportal.zakenapi.service.ZakenApiService
 import nl.nlportal.zgw.objectenapi.client.ObjectsApiClient
 import nl.nlportal.zgw.taak.autoconfigure.TaakConfig
@@ -50,9 +49,9 @@ class ProductAutoConfiguration {
         webClientBuilder: WebClient.Builder,
     ): DmnClient =
         DmnClient(
-            dmnConfig.properties,
-            clientSslContextResolver,
-            webClientBuilder,
+            dmnConfigProperties = dmnConfig.properties,
+            clientSslContextResolver = clientSslContextResolver,
+            webClientBuilder = webClientBuilder,
         )
 
     @Bean
@@ -69,11 +68,11 @@ class ProductAutoConfiguration {
         authenticationMachtigingsDienstService: AuthenticationMachtigingsDienstService,
     ): ProductService =
         ProductService(
-            productConfig.properties,
-            taakObjectConfig.properties,
-            objectsApiClient,
-            zakenApiService,
-            authenticationMachtigingsDienstService,
+            productConfigProperties = productConfig.properties,
+            objectsApiTaskConfig = taakObjectConfig.properties,
+            objectsApiClient = objectsApiClient,
+            zakenApiService = zakenApiService,
+            authenticationMachtigingsDienstService = authenticationMachtigingsDienstService,
         )
 
     @Bean("dmnService")
@@ -84,14 +83,12 @@ class ProductAutoConfiguration {
         havingValue = "true",
     )
     fun dmnService(
-        objectsApiClient: ObjectsApiClient,
         dmnClient: DmnClient,
         productService: ProductService,
     ): DmnService =
         DmnService(
-            objectsApiClient,
-            dmnClient,
-            productService,
+            dmnClient = dmnClient,
+            productService = productService,
         )
 
     @Bean("prefillService")
@@ -107,9 +104,9 @@ class ProductAutoConfiguration {
         productService: ProductService,
     ): PrefillService =
         PrefillService(
-            prefillConfig.properties,
-            objectsApiClient,
-            productService,
+            prefillConfigProperties = prefillConfig.properties,
+            objectsApiClient = objectsApiClient,
+            productService = productService,
         )
 
     @Bean
@@ -119,10 +116,18 @@ class ProductAutoConfiguration {
         productService: ProductService,
         dmnService: DmnService,
         prefillService: PrefillService,
-    ): ProductQuery = ProductQuery(productService, dmnService, prefillService)
+    ): ProductQuery =
+        ProductQuery(
+            productService = productService,
+            dmnService = dmnService,
+            prefillService = prefillService,
+        )
 
     @Bean
     @ConditionalOnBean(ProductService::class)
     @ConditionalOnProperty(prefix = "nl-portal.config.product", name = ["enabled"], havingValue = "true")
-    fun productMutation(productService: ProductService): ProductMutation = ProductMutation(productService)
+    fun productMutation(productService: ProductService): ProductMutation =
+        ProductMutation(
+            productService = productService,
+        )
 }
