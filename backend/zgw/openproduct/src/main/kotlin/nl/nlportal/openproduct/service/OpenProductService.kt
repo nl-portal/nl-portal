@@ -29,6 +29,7 @@ import nl.nlportal.documentenapi.service.DocumentenApiService
 import nl.nlportal.openproduct.client.OpenProductClient
 import nl.nlportal.openproduct.client.OpenProductTypeClient
 import nl.nlportal.openproduct.client.domain.OpenProductActie
+import nl.nlportal.openproduct.client.domain.OpenProductActieType
 import nl.nlportal.openproduct.client.domain.OpenProductActiesFilters
 import nl.nlportal.openproduct.client.domain.OpenProductBestand
 import nl.nlportal.openproduct.client.domain.OpenProductBestandenFilters
@@ -1212,6 +1213,7 @@ class OpenProductService(
     suspend fun getProductActies(
         productTypeId: UUID,
         naam: String? = null,
+        type: OpenProductActieType? = null,
     ): List<OpenProductActie> {
         try {
             val extraSearchVariables =
@@ -1221,7 +1223,12 @@ class OpenProductService(
 
             naam?.let {
                 extraSearchVariables.add(
-                    OpenProductActiesFilters.NAAM to naam,
+                    OpenProductActiesFilters.NAAM to it,
+                )
+            }
+            type?.let {
+                extraSearchVariables.add(
+                    OpenProductActiesFilters.TYPE to it.toString(),
                 )
             }
             return getActies(

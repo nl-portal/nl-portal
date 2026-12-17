@@ -8,6 +8,7 @@
       "naam": "watkanikregelen-belastingen",
       "url": "http://localhost:9000/engine-rest/decision-definition/key/alg-belastingen",
       "producttype_uuid": "dee273e9-2aa8-40ae-84b7-cb7da3c075ba",
+      "type": "dmn",
       "mapping": {
         "product": [
           {
@@ -40,6 +41,7 @@
       "naam": "watkanikregelen-parkeren",
       "url": "http://localhost:9000/engine-rest/decision-definition/key/alg-belastingen",
       "producttype_uuid": "dee273e9-2aa8-40ae-84b7-cb7da3c075ba",
+      "type": "dmn",
       "mapping": {
         "product": [
           {
@@ -65,6 +67,34 @@
             "value": "https://openformulieren-zgw.test.denhaag.nl"
           }
         ]
+      }
+    },
+    {
+      "uuid": "5c2aee07-1703-417a-aad5-e796fc352b32",
+      "naam": "prefill-actie",
+      "url": "https://openformulieren-zgw.test.denhaag.nl/bericht-of-antwoord-voor-de-directeur-gemeentebelastingen",
+      "producttype_uuid": "dee273e9-2aa8-40ae-84b7-cb7da3c075ba",
+      "type": "formulier",
+      "mapping": {
+        "variabelen": {
+          "product": {
+            "pid": "$.uuid"
+          }
+        }
+      }
+    },
+    {
+      "uuid": "05112389-8657-4663-b720-4b494eb995af",
+      "naam": "api-actie",
+      "url": "http://dummy/api",
+      "producttype_uuid": "dee273e9-2aa8-40ae-84b7-cb7da3c075ba",
+      "type": "api",
+      "mapping": {
+        "variabelen": {
+          "product": {
+            "pid": "$.uuid"
+          }
+        }
       }
     }
   ]

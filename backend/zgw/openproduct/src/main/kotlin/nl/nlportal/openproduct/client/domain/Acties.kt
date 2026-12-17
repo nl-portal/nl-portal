@@ -15,7 +15,12 @@
  */
 package nl.nlportal.openproduct.client.domain
 
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties
+import com.fasterxml.jackson.annotation.JsonInclude
 import com.fasterxml.jackson.annotation.JsonProperty
+import com.fasterxml.jackson.annotation.JsonSubTypes
+import com.fasterxml.jackson.annotation.JsonSubTypes.Type
+import com.fasterxml.jackson.annotation.JsonTypeInfo
 import com.fasterxml.jackson.annotation.JsonValue
 import java.util.UUID
 import tools.jackson.databind.node.ObjectNode
@@ -26,10 +31,17 @@ data class OpenProductActie(
     val url: String,
     @JsonProperty("producttype_uuid")
     val productTypeUuid: UUID? = null,
-    val mapping: Map<String, List<OpenProductActieMappingVariable>>? = emptyMap(),
+    val type: OpenProductActieType? = OpenProductActieType.DMN,
+    @JsonTypeInfo(include = JsonTypeInfo.As.EXTERNAL_PROPERTY, property = "type", use = JsonTypeInfo.Id.NAME)
+    @JsonSubTypes(
+        Type(OpenProductActieDmnMapping::class, name = "dmn"),
+        Type(OpenProductActieFormMapping::class, name = "formulier"),
+        Type(OpenProductActieApiMapping::class, name = "api"),
+    )
+    val mapping: OpenProductActieMapping? = null,
 )
 
-data class OpenProductActieMappingVariable(
+data class OpenProductActieDmnMappingVariable(
     val name: String,
     val classType: OpenProductDmnVariableType,
     val regex: String?,
@@ -53,6 +65,10 @@ data class OpenProductDmnRequestMapping(
 data class OpenProductDmnVariable(
     val value: Any,
     val type: OpenProductDmnVariableType,
+)
+
+data class OpenProductActieFormApiVariable(
+    val product: Map<String, String>,
 )
 
 enum class OpenProductDmnVariableType(
@@ -90,6 +106,38 @@ enum class OpenProductPrefillObjectIdentificatieType(
     BSN("bsn"),
 }
 
+enum class OpenProductActieType(
+    @JsonValue val value: String,
+) {
+    DMN("dmn"),
+    FORMULIER("formulier"),
+    API("api"),
+    ;
+
+    override fun toString() = this.value
+}
+
+interface OpenProductActieMapping
+
+@JsonIgnoreProperties(ignoreUnknown = true)
+@JsonInclude(JsonInclude.Include.NON_NULL)
+data class OpenProductActieDmnMapping(
+    val static: List<OpenProductActieDmnMappingVariable>? = null,
+    val product: List<OpenProductActieDmnMappingVariable>,
+) : OpenProductActieMapping
+
+@JsonIgnoreProperties(ignoreUnknown = true)
+@JsonInclude(JsonInclude.Include.NON_NULL)
+data class OpenProductActieFormMapping(
+    val variabelen: OpenProductActieFormApiVariable,
+) : OpenProductActieMapping
+
+@JsonIgnoreProperties(ignoreUnknown = true)
+@JsonInclude(JsonInclude.Include.NON_NULL)
+data class OpenProductActieApiMapping(
+    val variabelen: OpenProductActieFormApiVariable,
+) : OpenProductActieMapping
+
 enum class OpenProductActiesFilters(
     @JsonValue val value: String,
 ) : OpenProductFilters {
@@ -104,6 +152,7 @@ enum class OpenProductActiesFilters(
     PRODUCTTYPE_NAAM("producttype__naam"),
     PRODUCTTYPE_UUID("producttype__uuid"),
     UNIFORM_PRODUCT_NAAM("uniforme_product_naam"),
+    TYPE("type"),
     ;
 
     override fun toString() = this.value

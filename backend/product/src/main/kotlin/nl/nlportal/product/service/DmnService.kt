@@ -35,7 +35,6 @@ import java.util.UUID
 
 @Deprecated("Use instead openproduct functionality")
 class DmnService(
-    val objectsApiClient: ObjectsApiClient,
     val dmnClient: DmnClient,
     val productService: ProductService,
 ) {
@@ -100,12 +99,12 @@ class DmnService(
             if (beslisTabelConfiguration.variabelen.containsKey(it.key)) {
                 variablesMapping.putAll(
                     mapBeslisTabelVariablesWithSource(
-                        beslisTabelConfiguration.variabelen[it.key]!!,
-                        it.value,
+                        beslisTabelVariables = beslisTabelConfiguration.variabelen[it.key],
+                        source = it.value,
                     ),
                 )
             } else {
-                logger.warn { "Could not find beslisTabel variables for key ${it.key}" }
+                logger.debug { "Could not find beslisTabel variables for key ${it.key}" }
             }
         }
 
@@ -163,12 +162,12 @@ class DmnService(
             val source = productService.getSourceAsJson(it.key, it.value, authentication)
 
             if (source == null) {
-                logger.warn { "Could not find objects for key ${it.key} with uuid ${it.value}" }
+                logger.debug { "Could not find objects for key ${it.key} with uuid ${it.value}" }
             } else {
                 if (beslisTabelVariables.containsKey(it.key)) {
                     variablesMapping.putAll(
                         mapBeslisTabelVariablesWithSource(
-                            beslisTabelVariables[it.key]!!,
+                            beslisTabelVariables[it.key],
                             source,
                         ),
                     )
@@ -248,11 +247,11 @@ class DmnService(
     }
 
     private fun mapBeslisTabelVariablesWithSource(
-        beslisTabelVariables: List<BeslisTabelVariable>,
+        beslisTabelVariables: List<BeslisTabelVariable>?,
         source: String,
     ): Map<String, DmnVariable> {
         val variablesMapping = mutableMapOf<String, DmnVariable>()
-        beslisTabelVariables.forEach {
+        beslisTabelVariables?.forEach {
             if (it.classType != DmnVariableType.JSON) {
                 if (it.regex != null) {
                     variablesMapping.put(
