@@ -1,0 +1,34 @@
+{
+    "url": "http://localhost:8010/api/v2/objects/58fad5ab-dc2f-11ec-9075-f22a405ce709",
+    "uuid": "58fad5ab-dc2f-11ec-9075-f22a405ce709",
+    "type": "http://localhost:8011/api/v1/objecttypes/3e852115-277a-4570-873a-9a64be3aeb35",
+    "record": {
+        "index": 1,
+        "typeVersion": 1,
+        "data": {
+            "titel": "Bekijk de website",
+            "status": "open",
+            "soort": "url",
+            "verloopdatum": "2023-09-20T18:25:43.524Z",
+            "eigenaar": "gzac",
+            "identificatie": {
+                "type": "bsn",
+                "value": "569312863"
+            },
+            "koppeling": {
+                "registratie": "zaak",
+                "uuid": "5551a7c5-4e92-43e6-8d23-80359b7e22b7"
+            },
+            "url": {
+                "uri": "https://example.com"
+            },
+            "verwerker_taak_id": "58fad5ab-dc2f-11ec-9075-f22a405ce709"
+        },
+        "geometry": null,
+        "startAt": "2022-06-01",
+        "endAt": null,
+        "registrationAt": "2022-06-02",
+        "correctionFor": null,
+        "correctedBy": null
+    }
+}
