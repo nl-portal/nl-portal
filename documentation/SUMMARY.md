@@ -29,6 +29,7 @@
     * [Documenten API](functionaliteiten/integraties-en-bouwstenen/documenten-api.md)
     * [Besluiten API](functionaliteiten/integraties-en-bouwstenen/besluiten-api.md)
     * [Objecten API](functionaliteiten/integraties-en-bouwstenen/objecten-api.md)
+    * [Open VTB](functionaliteiten/integraties-en-bouwstenen/vtb-api.md)
     * [Betalingen](functionaliteiten/integraties-en-bouwstenen/betalingen.md)
     * [Virusscan](functionaliteiten/integraties-en-bouwstenen/virusscan.md)
     * [Verificatie](functionaliteiten/integraties-en-bouwstenen/verificatie.md)

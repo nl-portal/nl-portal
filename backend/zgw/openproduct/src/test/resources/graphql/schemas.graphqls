@@ -660,7 +660,8 @@ type TaakUrl {
 
 type TaakV2 {
     eigenaar: String!
-    id: UUID!
+    id: UUID! @deprecated(reason: "Use uuid. Will be removed in 5.0.0.")
+    uuid: UUID!
     identificatie: TaakIdentificatie!
     koppeling: TaakKoppeling!
     ogonebetaling: OgoneBetaling

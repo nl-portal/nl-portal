@@ -14,10 +14,15 @@
  * limitations under the License.
  */
 import { describe, it, expect } from "vitest";
-import MessagesPage from "../../pages/MessagesPage";
+import { render, screen, waitFor } from "@testing-library/react";
+import { MockMessagesPage } from "../mock/pages/MessagesPage.mock";
 
 describe("MessagesPage", () => {
-  it("is truthy", () => {
-    expect(MessagesPage).toBeTruthy();
+  it("shows berichten when berichten is not in the modules whitelist", async () => {
+    render(MockMessagesPage());
+
+    await waitFor(() => {
+      expect(screen.getByText("Uw aanvraag is ontvangen")).toBeVisible();
+    });
   });
 });
