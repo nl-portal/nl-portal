@@ -1,34 +1,38 @@
-# Verzoeken, Taken, Berichten
+# Open VTB
 
-Met het VTB component een inwoner of ondernemer zijn verzoeken, taken of berichten.
-De verzoeken, taken en berichten komen uit [Open VTB](https://github.com/maykinmedia/open-vtb).
+{% hint style="info" %}
+Beschikbaar in een toekomstige versie van NL Portal.
+{% endhint %}
+
+{% hint style="warning" %}
+De koppeling met Open VTB is opt-in en nog in ontwikkeling. Standaard komen berichten uit de
+[Objecten API](objecten-api.md). Open VTB gaat in een toekomstige major versie de berichten en taken uit de Objecten API
+vervangen, zodra Open VTB daar volwassen genoeg voor is.
+{% endhint %}
+
+[Open VTB](https://github.com/maykinmedia/open-vtb) is een register met API's voor verzoeken, taken en berichten.
 
 ## Werking
 
-Taken worden getoond in de frontend bij zaken en op de overzicht pagina's
-Berichten heeft een eigen menu item waar alle berichten van de gebruiker getoond worden
+NL Portal haalt alleen berichten uit Open VTB, zie [Berichten uit Open VTB](../berichten.md#berichten-uit-open-vtb).
+Taken en verzoeken uit Open VTB worden nog niet ondersteund.
 
+Een bijlage van een bericht verwijst met een URN naar een document in een [Documenten API](documenten-api.md):
 
-### Begrippen in VTB
+```
+urn:<organisatie>:<bron>:<documenten-api>:drc:enkelvoudiginformatieobject:uuid:<uuid>
+```
 
-#### Taken
-Gaat het taken patroon uit Open Object vervangen
-
-#### Berichten
-Berichten worden aangemaakt door een backend systeem en zal het berichten patroon uit Open Object vervangen
-
-##### Verzoeken
-TBD
+Het vierde deel is de naam van een configuratie onder `nl-portal.config.documentenapis.properties.configurations`. Een
+URN met een andere vorm of een onbekende naam geeft een fout bij het ophalen van het bericht.
 
 ## Configuratie
 
-### Open VTB
-
 | Property | Env-variabele | Standaard | Beschrijving |
 |---|---|---|---|
-| `nl-portal.config.vtbapi.enabled` | `NLPORTAL_CONFIG_VTBAPI_ENABLED` | `false` | Zet VTB API aan. Vereist ook de [Documenten API](documenten-api.md). |
-| `nl-portal.config.vtbapi.properties.url` | `NLPORTAL_CONFIG_VTBAPI_PROPERTIES_URL` | | URL van de VTB API, bijvoorbeeld `https://openvtb.example.com/`. |
-| `nl-portal.config.vtbapi.properties.token` | `NLPORTAL_CONFIG_VTBAPI_PROPERTIES_TOKEN` | | Token voor authorization. |
+| `nl-portal.config.vtbapi.enabled` | `NLPORTAL_CONFIG_VTBAPI_ENABLED` | `false` | (toekomstige versie) Zet de koppeling met Open VTB aan. Vereist ook de [Documenten API](documenten-api.md). |
+| `nl-portal.config.vtbapi.properties.url` | `NLPORTAL_CONFIG_VTBAPI_PROPERTIES_URL` | | (toekomstige versie) URL van Open VTB, bijvoorbeeld `https://openvtb.example.com/`. |
+| `nl-portal.config.vtbapi.properties.token` | `NLPORTAL_CONFIG_VTBAPI_PROPERTIES_TOKEN` | | (toekomstige versie) Token voor Open VTB. |
 
 ```shell
 NLPORTAL_CONFIG_VTBAPI_ENABLED=true

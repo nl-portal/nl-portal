@@ -20,6 +20,7 @@ De env-variabelen volgen de relaxed binding van Spring Boot, zie de [Deployment 
 | `nl-portal.frontend.toggles.open-product-enabled` | `NLPORTAL_FRONTEND_TOGGLES_OPENPRODUCTENABLED` | Toont thema's en producten, zie [Producten](../functionaliteiten/producten.md). |
 | `nl-portal.frontend.toggles.overview-intro-enabled` | `NLPORTAL_FRONTEND_TOGGLES_OVERVIEWINTROENABLED` | Toont een introductietekst op de overzichtspagina. |
 | `nl-portal.frontend.toggles.overview-maintenance-alert-enabled` | `NLPORTAL_FRONTEND_TOGGLES_OVERVIEWMAINTENANCEALERTENABLED` | Toont een onderhoudsmelding op de overzichtspagina. |
+| `nl-portal.frontend.toggles.vtb-berichten-enabled` | `NLPORTAL_FRONTEND_TOGGLES_VTBBERICHTENENABLED` | (toekomstige versie) Haalt [berichten](../functionaliteiten/berichten.md#berichten-uit-open-vtb) uit Open VTB. |
 | `nl-portal.frontend.toggles.custom` | `NLPORTAL_FRONTEND_TOGGLES_CUSTOM` | Eigen toggles als JSON-tekst, voor maatwerk in een eigen frontend-app. |
 
 Toggles staan standaard uit.
