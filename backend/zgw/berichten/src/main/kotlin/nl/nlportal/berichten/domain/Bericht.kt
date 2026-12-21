@@ -15,16 +15,19 @@
  */
 package nl.nlportal.berichten.domain
 
+import com.fasterxml.jackson.annotation.JsonIgnore
 import com.fasterxml.jackson.annotation.JsonInclude
 import java.time.LocalDateTime
 import java.util.UUID
+import nl.nlportal.zgw.objectenapi.domain.ObjectsApiObject
 
 @JsonInclude(JsonInclude.Include.NON_NULL)
 data class Bericht(
+    @Deprecated(message = "Use uuid", replaceWith = ReplaceWith("uuid"))
     val id: UUID? = null,
     val berichtTekst: String,
-    val berichtType: BerichtType,
-    val bijlages: List<String>,
+    var berichtType: BerichtType,
+    val bijlages: List<String> = emptyList(),
     val einddatumHandelingstermijn: LocalDateTime,
     var geopend: Boolean,
     val handelingsperspectief: BerichtHandelingsperspectief,
@@ -32,4 +35,28 @@ data class Bericht(
     val onderwerp: String,
     val publicatiedatum: LocalDateTime,
     val referentie: String? = null,
-)
+) {
+    @Suppress("DEPRECATION")
+    @get:JsonIgnore
+    val uuid: UUID
+        get() = requireNotNull(id) { "Bericht has no id" }
+
+    companion object {
+        fun fromBerichtObject(
+            berichtObject: ObjectsApiObject<BerichtObject>,
+        ): Bericht =
+            Bericht(
+                id = berichtObject.uuid,
+                berichtTekst = berichtObject.record.data.berichtTekst,
+                berichtType = berichtObject.record.data.berichtType,
+                bijlages = berichtObject.record.data.bijlages,
+                einddatumHandelingstermijn = berichtObject.record.data.einddatumHandelingstermijn,
+                geopend = berichtObject.record.data.geopend,
+                handelingsperspectief = berichtObject.record.data.handelingsperspectief,
+                identificatie = berichtObject.record.data.identificatie,
+                onderwerp = berichtObject.record.data.onderwerp,
+                publicatiedatum = berichtObject.record.data.publicatiedatum,
+                referentie = berichtObject.record.data.referentie,
+            )
+    }
+}

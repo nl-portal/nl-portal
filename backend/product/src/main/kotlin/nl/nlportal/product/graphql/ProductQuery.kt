@@ -211,7 +211,12 @@ class ProductQuery(
     @SchemaMapping(typeName = "Product", field = "productType")
     suspend fun productType(
         product: Product,
-    ): ProductType? = productService.getObjectsApiObjectById<ProductType>(product.productTypeId)?.record?.data
+    ): ProductType? =
+        productService
+            .getObjectsApiObjectById<ProductType>(product.productTypeId)
+            ?.apply { record.data.id = uuid }
+            ?.record
+            ?.data
 
     @SchemaMapping(typeName = "Product", field = "productDetails")
     suspend fun productDetails(
