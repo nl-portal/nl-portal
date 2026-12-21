@@ -10,6 +10,7 @@ gebruiken. Een bouwsteen heeft zelf meestal geen eigen scherm; de [functionalite
 | [Documenten API](documenten-api.md) | ZGW Documenten API (Open Zaak, DMS) | Zaken, Taken, Berichten, Producten |
 | [Besluiten API](besluiten-api.md) | ZGW Besluiten API (Open Zaak) | Zaken |
 | [Objecten API](objecten-api.md) | Objecten API (Open Object) | Zaken, Taken, Berichten, Formulieren, Producten |
+| [Open VTB](vtb-api.md) | Open VTB | Berichten (toekomstige versie) |
 | [Betalingen](betalingen.md) | Worldline Direct | Taken |
 | [Virusscan](virusscan.md) | ClamAV | Taken |
 | [Verificatie](verificatie.md) | Verificatieservice | Contactgegevens |

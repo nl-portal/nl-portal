@@ -25,7 +25,7 @@
     "@gemeente-denhaag/design-tokens": "1.6.2",
     "@gemeente-denhaag/icons": "4.3.0",
     "@gemeente-denhaag/link": "4.2.3",
-    "@gemeente-denhaag/status-badge": "^2.0.0",
+    "@gemeente-denhaag/status-badge": "2.0.0",
     "@nl-portal/nl-portal-api": "workspace:*",
     "@nl-portal/nl-portal-authentication": "workspace:*",
     "@nl-portal/nl-portal-localization": "workspace:*",

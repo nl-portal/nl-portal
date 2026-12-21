@@ -24,7 +24,7 @@ object Versions {
     const val commonsCodec = "1.23.0"
     const val graphqlJavaScalars = "24.0"
     const val kotlinLogging = "8.0.7"
-    const val springCloud = "5.1.0"
+    const val springCloud = "5.1.1"
     const val netty = "4.2.21.Final" // override Boot 4.1.0 BOM (4.2.15.Final), CVE-2026-44891/-55831/-55833 fix
 
     // Test versions

@@ -30,6 +30,7 @@ export const QUERY_GET_TAKEN_V2 = gql`
     ) {
       content {
         id
+        uuid
         soort
         koppeling {
           registratie

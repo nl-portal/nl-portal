@@ -15,6 +15,7 @@
  */
 package nl.nlportal.product.domain
 
+import com.fasterxml.jackson.annotation.JsonIgnore
 import tools.jackson.databind.node.ObjectNode
 import java.util.UUID
 
@@ -23,4 +24,8 @@ data class ProductDetails(
     var id: UUID?,
     val productInstantie: UUID,
     val data: List<ObjectNode>,
-)
+) {
+    @get:JsonIgnore
+    val uuid: UUID
+        get() = requireNotNull(id) { "ProductDetails has no id" }
+}

@@ -59,11 +59,13 @@ export type Bericht = {
   einddatumHandelingstermijn: Scalars['ZonedDateTime']['output'];
   geopend: Scalars['Boolean']['output'];
   handelingsperspectief: BerichtHandelingsperspectief;
+  /** @deprecated Use uuid. Will be removed in 5.0.0. */
   id?: Maybe<Scalars['UUID']['output']>;
   identificatie: BerichtIdentificatie;
   onderwerp: Scalars['String']['output'];
   publicatiedatum: Scalars['ZonedDateTime']['output'];
   referentie?: Maybe<Scalars['String']['output']>;
+  uuid: Scalars['UUID']['output'];
 };
 
 export enum BerichtHandelingsperspectief {
@@ -965,6 +967,7 @@ export type OgoneBetaling = {
 };
 
 export enum OnderwerpObjectIndentificatorType {
+  Bericht = 'BERICHT',
   Product = 'PRODUCT',
   Zaak = 'ZAAK'
 }
@@ -1860,6 +1863,7 @@ export type Product = {
   eigenschappen?: Maybe<Scalars['JSON']['output']>;
   geldigTot?: Maybe<Scalars['LocalDateTime']['output']>;
   geldigVan: Scalars['LocalDateTime']['output'];
+  /** @deprecated Use uuid. Will be removed in 5.0.0. */
   id?: Maybe<Scalars['UUID']['output']>;
   naam: Scalars['String']['output'];
   parameters?: Maybe<Scalars['JSON']['output']>;
@@ -1868,6 +1872,7 @@ export type Product = {
   productType?: Maybe<ProductType>;
   status: Scalars['String']['output'];
   taken: Array<TaakV2>;
+  uuid: Scalars['UUID']['output'];
   verbruiksobjecten: Array<ProductVerbruiksObject>;
   zaken: Array<Zaak>;
 };
@@ -1875,8 +1880,10 @@ export type Product = {
 export type ProductDetails = {
   __typename?: 'ProductDetails';
   data: Array<Scalars['JSON']['output']>;
+  /** @deprecated Use uuid. Will be removed in 5.0.0. */
   id?: Maybe<Scalars['UUID']['output']>;
   productInstantie: Scalars['UUID']['output'];
+  uuid: Scalars['UUID']['output'];
 };
 
 export type ProductPage = {
@@ -1900,6 +1907,7 @@ export type ProductType = {
   /**  Get list of available beslistabellen, with their object configurations */
   beslistabelMappings?: Maybe<Array<Scalars['String']['output']>>;
   eigenschappen?: Maybe<Scalars['JSON']['output']>;
+  /** @deprecated Use uuid. Will be removed in 5.0.0. */
   id?: Maybe<Scalars['UUID']['output']>;
   naam: Scalars['String']['output'];
   omschrijving?: Maybe<Scalars['String']['output']>;
@@ -1907,6 +1915,7 @@ export type ProductType = {
   /**  Get list of available forms to prefill, with their object configurations */
   prefillMappings?: Maybe<Scalars['JSON']['output']>;
   productSubType?: Maybe<Scalars['String']['output']>;
+  uuid: Scalars['UUID']['output'];
   zaaktypen: Array<Scalars['UUID']['output']>;
 };
 
@@ -1929,9 +1938,11 @@ export type ProductTypesPage = {
 export type ProductVerbruiksObject = {
   __typename?: 'ProductVerbruiksObject';
   data?: Maybe<Scalars['JSON']['output']>;
+  /** @deprecated Use uuid. Will be removed in 5.0.0. */
   id?: Maybe<Scalars['UUID']['output']>;
   productInstantie: Scalars['String']['output'];
   soort?: Maybe<Scalars['String']['output']>;
+  uuid: Scalars['UUID']['output'];
 };
 
 export type ProductenPage = {
@@ -2049,6 +2060,8 @@ export type Query = {
   getTakenV2: TaakPageV2;
   /**  Returns the total amount of unopened Berichten */
   getUnopenedBerichtenCount: Scalars['Int']['output'];
+  /**  Returns the total amount of unopened VTBBerichten */
+  getUnopenedVTBBerichtenCount?: Maybe<Scalars['Int']['output']>;
   /**  Get DigitaleAdressen of authenticated user. */
   getUserDigitaleAdressen?: Maybe<Array<DigitaleAdresResponse>>;
   /**  Get KlantContact by id of authenticated user. */
@@ -2056,6 +2069,8 @@ export type Query = {
   getUserKlantContacten: Array<OpenKlant2Klantcontact>;
   /**  Get Partij by Id for authenticated user. */
   getUserPartij?: Maybe<OpenKlant2Partij>;
+  getVTBBericht?: Maybe<VtbBericht>;
+  getVTBBerichten?: Maybe<VtbBerichtenPage>;
   /**  Gets a zaak by id */
   getZaak: Zaak;
   getZaken: ZaakPage;
@@ -2356,6 +2371,17 @@ export type QueryGetUserPartijArgs = {
 };
 
 
+export type QueryGetVtbBerichtArgs = {
+  id: Scalars['UUID']['input'];
+};
+
+
+export type QueryGetVtbBerichtenArgs = {
+  pageNumber?: InputMaybe<Scalars['Int']['input']>;
+  pageSize?: InputMaybe<Scalars['Int']['input']>;
+};
+
+
 export type QueryGetZaakArgs = {
   id: Scalars['UUID']['input'];
 };
@@ -2492,6 +2518,7 @@ export type TaakUrl = {
 export type TaakV2 = {
   __typename?: 'TaakV2';
   eigenaar: Scalars['String']['output'];
+  /** @deprecated Use uuid. Will be removed in 5.0.0. */
   id: Scalars['UUID']['output'];
   identificatie: TaakIdentificatie;
   koppeling: TaakKoppeling;
@@ -2501,6 +2528,7 @@ export type TaakV2 = {
   status: TaakStatus;
   titel: Scalars['String']['output'];
   url?: Maybe<TaakUrl>;
+  uuid: Scalars['UUID']['output'];
   verloopdatum?: Maybe<Scalars['ZonedDateTime']['output']>;
 };
 
@@ -2524,6 +2552,74 @@ export type UpdateProductRequestInput = {
   dataobject?: InputMaybe<Scalars['JSON']['input']>;
   uuid: Scalars['UUID']['input'];
   verbruiksobject?: InputMaybe<Scalars['JSON']['input']>;
+};
+
+export type VtbBericht = {
+  __typename?: 'VTBBericht';
+  berichtTekst: Scalars['String']['output'];
+  berichtType: VtbBerichtType;
+  documenten: Array<Document>;
+  einddatumHandelingsTermijn?: Maybe<Scalars['ZonedDateTime']['output']>;
+  geopend?: Maybe<Scalars['Boolean']['output']>;
+  geopendOp?: Maybe<Scalars['ZonedDateTime']['output']>;
+  isGerelateerdAan?: Maybe<Array<Maybe<VtbIsGerelateerdAan>>>;
+  onderwerp: Scalars['String']['output'];
+  publicatiedatum?: Maybe<Scalars['ZonedDateTime']['output']>;
+  referentie?: Maybe<Scalars['String']['output']>;
+  uuid: Scalars['UUID']['output'];
+};
+
+export type VtbBerichtType = {
+  __typename?: 'VTBBerichtType';
+  bijlageTypen: Array<Maybe<VtbBijlageType>>;
+  handelingsPerspectief: VtbHandelingsPerspectief;
+  mijnOverheidBerichtenbox: Scalars['Boolean']['output'];
+  mijnOverheidBerichtenboxType?: Maybe<Scalars['String']['output']>;
+  verantwoordelijkeOrganisatie: Scalars['String']['output'];
+};
+
+export type VtbBerichtenPage = {
+  __typename?: 'VTBBerichtenPage';
+  /**  The elements on this page */
+  content: Array<VtbBericht>;
+  /**  The requested page number */
+  number: Scalars['Int']['output'];
+  /**  The number of elements on this page */
+  numberOfElements: Scalars['Int']['output'];
+  /**  The requested page size */
+  size: Scalars['Int']['output'];
+  /**  The total number of elements */
+  totalElements: Scalars['Int']['output'];
+  /**  The total number of available pages */
+  totalPages: Scalars['Int']['output'];
+};
+
+export type VtbBijlage = {
+  __typename?: 'VTBBijlage';
+  informatieObject: Scalars['String']['output'];
+  omschrijving?: Maybe<Scalars['String']['output']>;
+};
+
+export type VtbBijlageType = {
+  __typename?: 'VTBBijlageType';
+  informatieObjecttype: Scalars['String']['output'];
+  omschrijving?: Maybe<Scalars['String']['output']>;
+};
+
+export enum VtbHandelingsPerspectief {
+  Betalen = 'BETALEN',
+  GeenHandelingsPerspectief = 'GEEN_HANDELINGS_PERSPECTIEF',
+  Incasso = 'INCASSO',
+  InformatieGeven = 'INFORMATIE_GEVEN',
+  InformatieKrijgen = 'INFORMATIE_KRIJGEN',
+  ReactieOntvangen = 'REACTIE_ONTVANGEN',
+  UitnodigingVoorGesprek = 'UITNODIGING_VOOR_GESPREK',
+  VernieuwingNodig = 'VERNIEUWING_NODIG'
+}
+
+export type VtbIsGerelateerdAan = {
+  __typename?: 'VTBIsGerelateerdAan';
+  urn?: Maybe<Scalars['String']['output']>;
 };
 
 export type VerificatieCreateInput = {

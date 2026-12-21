@@ -19,6 +19,7 @@ export const QUERY_GET_BERICHT = gql`
   query GetBericht($id: UUID!) {
     getBericht(id: $id) {
       id
+      uuid
       berichtTekst
       berichtType
       einddatumHandelingstermijn
