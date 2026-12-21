@@ -79,6 +79,10 @@ class BerichtenQueryIT(
         assertEquals("NOTIFICATIE", responseBody.requiredAt("/content/0/berichtType")?.stringValue())
         assertEquals(false, responseBody.requiredAt("/content/0/geopend")?.booleanValue())
         assertEquals("2024-07-18T18:25:43.524", responseBody.requiredAt("/content/0/publicatiedatum")?.stringValue())
+        assertEquals(
+            responseBody.requiredAt("/content/0/uuid").stringValue(),
+            responseBody.requiredAt("/content/0/id").stringValue(),
+        )
     }
 
     @WithBurgerUser("999990755")
@@ -113,6 +117,8 @@ class BerichtenQueryIT(
 
         assertEquals("NOTIFICATIE", responseBody.get("berichtType").stringValue())
         assertEquals(true, responseBody.get("geopend").booleanValue())
+        assertEquals("a4961c4a-29a7-4cc7-9d5d-bceed1dfccba", responseBody.get("id").stringValue())
+        assertEquals(responseBody.get("uuid").stringValue(), responseBody.get("id").stringValue())
     }
 
     @WithBurgerUser("999990755")

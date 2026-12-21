@@ -24,6 +24,7 @@ export const QUERY_GET_BERICHTEN = gql`
     ) {
       content {
         id
+        uuid
         einddatumHandelingstermijn
         publicatiedatum
         geopend

@@ -98,7 +98,8 @@ type Product {
     eigenschappen: JSON
     geldigTot: LocalDateTime
     geldigVan: LocalDateTime!
-    id: UUID
+    id: UUID @deprecated(reason: "Use uuid. Will be removed in 5.0.0.")
+    uuid: UUID!
     naam: String!
     parameters: JSON
     productSubType: String
@@ -112,7 +113,8 @@ type Product {
 
 type ProductDetails {
     data: [JSON!]!
-    id: UUID
+    id: UUID @deprecated(reason: "Use uuid. Will be removed in 5.0.0.")
+    uuid: UUID!
     productInstantie: UUID!
 }
 
@@ -138,7 +140,8 @@ type ProductPage {
 
 type ProductType {
     eigenschappen: JSON
-    id: UUID
+    id: UUID @deprecated(reason: "Use uuid. Will be removed in 5.0.0.")
+    uuid: UUID!
     naam: String!
     omschrijving: String
     parameters: JSON
@@ -154,7 +157,8 @@ type ProductType {
 
 type ProductVerbruiksObject {
     data: JSON
-    id: UUID
+    id: UUID @deprecated(reason: "Use uuid. Will be removed in 5.0.0.")
+    uuid: UUID!
     productInstantie: String!
     soort: String
 }
@@ -219,7 +223,8 @@ type TaakUrl {
 
 type TaakV2 {
     eigenaar: String!
-    id: UUID!
+    id: UUID! @deprecated(reason: "Use uuid. Will be removed in 5.0.0.")
+    uuid: UUID!
     identificatie: TaakIdentificatie!
     koppeling: TaakKoppeling!
     ogonebetaling: OgoneBetaling

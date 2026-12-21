@@ -14,6 +14,18 @@ extend type Query {
 
     # Returns the total amount of unopened Berichten
     getUnopenedBerichtenCount: Int!
+
+    getVTBBericht(id: UUID!): VTBBericht
+    #
+    #         Returns a paginated list of all VTBBerichten
+    #
+    getVTBBerichten(
+        pageNumber: Int
+        pageSize: Int
+    ):  VTBBerichtenPage
+
+    # Returns the total amount of unopened VTBBerichten
+    getUnopenedVTBBerichtenCount: Int
 }
 
 type Bericht {
@@ -23,7 +35,8 @@ type Bericht {
     einddatumHandelingstermijn: ZonedDateTime!
     geopend: Boolean!
     handelingsperspectief: BerichtHandelingsperspectief!
-    id: UUID
+    uuid: UUID!
+    id: UUID @deprecated(reason: "Use uuid. Will be removed in 5.0.0.")
     identificatie: BerichtIdentificatie!
     onderwerp: String!
     publicatiedatum: ZonedDateTime!
@@ -68,3 +81,4 @@ type BerichtenPage {
     # The total number of available pages
     totalPages: Int!
 }
+
