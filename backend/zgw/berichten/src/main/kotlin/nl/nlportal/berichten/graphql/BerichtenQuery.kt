@@ -46,7 +46,7 @@ class BerichtenQuery(
         @Argument pageSize: Int? = 20,
         @Argument onderwerp: String? = null,
     ): BerichtenPage =
-        berichtenService.getBerichtenPage(
+        berichtenService.getBerichten(
             authentication = authentication,
             pageNumber = pageNumber ?: 1,
             pageSize = pageSize ?: 20,

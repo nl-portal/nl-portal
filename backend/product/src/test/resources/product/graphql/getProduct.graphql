@@ -1,14 +1,21 @@
 query {
     getProduct(id: "2d725c07-2f26-4705-8637-438a42b5ac2d") {
             id,
+            uuid,
             naam,
+            productType {
+                id,
+                uuid
+            },
             verbruiksobjecten{
                 id,
+                uuid,
                 soort,
                 data
             },
             productDetails {
                 id,
+                uuid,
                 data
             },
             zaken {

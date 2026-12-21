@@ -35,4 +35,14 @@ class BedrijfAuthentication(
     fun getKvkNummer() = this.userId
 
     override fun getUserRepresentation() = "KVK:${getKvkNummer()}"
+
+    override fun getUrn(): String {
+        var urn = URN_PREFIX + URN_SEPERATOR + URN_HR_PREFIX + URN_SEPERATOR + URN_KVKNUMMER_PREFIX + URN_SEPERATOR + getKvkNummer()
+        val vestigingsNummer = getVestigingsNummer()
+        if (vestigingsNummer != null) {
+            return urn + URN_SEPERATOR + URN_VESTIGINGNUMMER_PREFIX + URN_SEPERATOR + vestigingsNummer
+        }
+
+        return urn
+    }
 }
