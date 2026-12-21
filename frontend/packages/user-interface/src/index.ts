@@ -47,6 +47,7 @@ export * from "./constants/currency-format";
 
 export * from "./interfaces/navigation-item";
 export * from "./interfaces/paths";
+export * from "./interfaces/product-types";
 export * from "./interfaces/themes";
 
 export { default as useDownload } from "./hooks/useDownload";
