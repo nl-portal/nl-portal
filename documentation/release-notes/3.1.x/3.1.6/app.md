@@ -16,6 +16,13 @@ Deze release bevat NL-Portal Backend Libraries 3.1.6 en NL-Portal Frontend Libra
   [GHSA-383m-684w-464x](https://github.com/nl-portal/nl-portal/security/advisories/GHSA-383m-684w-464x).
 * Zaken van een product of thema zijn voor een ondernemer met een machtiging beperkt tot de
   zaaktypen van de machtiging.
+* De frontend image weigert weergave in een frame. Zie de release notes van
+  [NL-Portal Frontend Libraries 3.1.6](frontend-libraries.md#bugfixes) en
+  [GHSA-whmm-mpfr-hj9g](https://github.com/nl-portal/nl-portal/security/advisories/GHSA-whmm-mpfr-hj9g).
+* `connect-src` van de frontend image staat `http://localhost:*` niet meer toe en de ongeldige
+  `Access-Control-Allow-Origin`-headers zijn verwijderd. Zie de release notes van
+  [NL-Portal Frontend Libraries 3.1.6](frontend-libraries.md#bugfixes) en
+  [GHSA-8xfp-rv2g-94vp](https://github.com/nl-portal/nl-portal/security/advisories/GHSA-8xfp-rv2g-94vp).
 
 ## Breaking changes
 
@@ -24,8 +31,17 @@ Deze release bevat NL-Portal Backend Libraries 3.1.6 en NL-Portal Frontend Libra
   gold voor die ondernemer geen beperking. Zie [Migratie](#migratie).
 * Voor eigen code op basis van de backend libraries, zie
   [NL-Portal Backend Libraries 3.1.6](backend-libraries.md#breaking-changes).
+* Het portaal kan niet meer in een `<iframe>` worden geladen. Zie [Migratie](#migratie).
 
 ## Migratie
+
+### Frontend
+
+* Controleer dat `OIDC_URL`, `GRAPHQL_URI` en `REST_URI` alle adressen bevatten waarmee de frontend
+  verbindt. `http://localhost:*` wordt niet meer standaard toegestaan.
+* Een installatie die het portaal bewust in een frame laadt, kan dat niet meer.
+
+### Machtigingsdienst
 
 Alleen nodig als `NLPORTAL_AUTHENTICATION_MACHTINGSDIENST_RESOURCEURL` is ingesteld en ondernemers
 met een dienst die niet in het JSON-bestand staat alles moeten kunnen zien:
