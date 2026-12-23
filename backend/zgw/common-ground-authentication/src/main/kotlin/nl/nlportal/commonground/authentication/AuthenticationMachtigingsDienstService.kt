@@ -28,6 +28,8 @@ class AuthenticationMachtigingsDienstService(
 ) {
     var authenticationMachtingDiensten: List<AuthenticationMachtigingsDienst> = emptyList()
 
+    private var machtigingsDienstenUnavailable = false
+
     init {
         try {
             if (authenticationMachtingsDienstConfig.resourceUrl != null) {
@@ -36,6 +38,7 @@ class AuthenticationMachtigingsDienstService(
                 this.authenticationMachtingDiensten = Mapper.get().readValue(json, object : TypeReference<List<AuthenticationMachtigingsDienst>>() {})
             }
         } catch (ex: Exception) {
+            machtigingsDienstenUnavailable = true
             logger.warn { "Could not load json from ${authenticationMachtingsDienstConfig.resourceUrl} with reason ${ex.message}" }
         }
     }
@@ -47,105 +50,79 @@ class AuthenticationMachtigingsDienstService(
 
     fun hasMachtingDienst(authentication: CommonGroundAuthentication): Boolean = authentication.machtigingsDienstUUIDs(authenticationMachtingsDienstConfig.allMachtigingUuid) != null
 
-    fun zaakTypes(authentication: CommonGroundAuthentication): List<UUID>? {
-        if (authentication !is BedrijfAuthentication) {
-            return null
-        }
-        val zaakTypeList = mutableListOf<UUID>()
-        authentication.machtigingsDienstUUIDs(authenticationMachtingsDienstConfig.allMachtigingUuid)?.forEach {
-            val machtigingsDienst = getAuthenticationMachtingDienst(it)
-            if (machtigingsDienst != null) {
-                zaakTypeList.addAll(machtigingsDienst.zaakTypes)
-            }
-        }
+    /**
+     * Zaaktypes a mandated business user may access: null when unrestricted, empty when denied.
+     */
+    fun zaakTypes(authentication: CommonGroundAuthentication): List<UUID>? = allowedTypes(authentication) { it.zaakTypes }
 
-        return when {
-            zaakTypeList.isEmpty() -> {
-                null
-            }
-
-            else -> {
-                zaakTypeList
-            }
-        }
-    }
-
-    fun taakTypes(authentication: CommonGroundAuthentication): List<String>? {
-        if (authentication !is BedrijfAuthentication) {
-            return null
-        }
-        val taakTypeList = mutableListOf<String>()
-        authentication.machtigingsDienstUUIDs(authenticationMachtingsDienstConfig.allMachtigingUuid)?.forEach {
-            val machtigingsDienst = getAuthenticationMachtingDienst(it)
-            if (machtigingsDienst != null) {
-                taakTypeList.addAll(machtigingsDienst.taakTypes)
-            }
-        }
-        return when {
-            taakTypeList.isEmpty() -> {
-                null
-            }
-
-            else -> {
-                taakTypeList
-            }
-        }
-    }
+    /**
+     * Taaktypes a mandated business user may access: null when unrestricted, empty when denied.
+     */
+    fun taakTypes(authentication: CommonGroundAuthentication): List<String>? = allowedTypes(authentication) { it.taakTypes }
 
     fun isAllowedZaakType(
         authentication: CommonGroundAuthentication,
         zaakTypeUUID: UUID,
     ): Boolean {
-        if (authentication !is BedrijfAuthentication) {
-            return true
-        }
-        val zaaktypes = zaakTypes(authentication)
-
-        if (!zaaktypes.isNullOrEmpty()) {
-            return zaaktypes.contains(zaakTypeUUID)
-        }
-
-        return true
+        val zaaktypes = zaakTypes(authentication) ?: return true
+        return zaaktypes.contains(zaakTypeUUID)
     }
 
     fun isAllowedZaakTypes(
         authentication: CommonGroundAuthentication,
         zaakTypeUUIDs: List<UUID>,
     ): Boolean {
-        if (authentication !is BedrijfAuthentication) {
-            return true
-        }
-        val zaaktypes = zaakTypes(authentication)
+        val zaaktypes = zaakTypes(authentication) ?: return true
+        return zaakTypeUUIDs.any { it in zaaktypes }
+    }
 
-        val allowedZaaktypes = mutableSetOf<UUID>()
-
-        if (!zaaktypes.isNullOrEmpty()) {
-            zaakTypeUUIDs.forEach {
-                if (zaaktypes.contains(it)) {
-                    allowedZaaktypes.add(it)
-                }
-            }
-
-            return allowedZaaktypes.isNotEmpty()
-        }
-
-        return true
+    /**
+     * The given zaaktypes limited to those the mandate allows; unchanged when the user is unrestricted.
+     */
+    fun filterAllowedZaakTypes(
+        authentication: CommonGroundAuthentication,
+        zaakTypeUUIDs: List<UUID>,
+    ): List<UUID> {
+        val zaaktypes = zaakTypes(authentication) ?: return zaakTypeUUIDs
+        return zaakTypeUUIDs.filter { it in zaaktypes }
     }
 
     fun isAllowedTaakType(
         authentication: CommonGroundAuthentication,
         taakType: String,
     ): Boolean {
+        val taaktypes = taakTypes(authentication) ?: return true
+        return taaktypes.contains(taakType)
+    }
+
+    /**
+     * Types of one kind a mandated business user may access: null when unrestricted, empty when denied.
+     *
+     * Denied when the machtigingsdiensten could not be loaded, or when no configured dienst matches the mandate
+     * and [AuthenticationMachtigingsDienstConfig.allowUnknownDiensten] is off. Matched diensten without types of
+     * this kind leave it unrestricted.
+     */
+    private fun <T> allowedTypes(
+        authentication: CommonGroundAuthentication,
+        types: (AuthenticationMachtigingsDienst) -> List<T>,
+    ): List<T>? {
         if (authentication !is BedrijfAuthentication) {
-            return true
+            return null
         }
-        val taaktypes = taakTypes(authentication)
-
-        if (!taaktypes.isNullOrEmpty()) {
-            return taaktypes.contains(taakType)
+        val uuids = authentication.machtigingsDienstUUIDs(authenticationMachtingsDienstConfig.allMachtigingUuid) ?: return null
+        if (machtigingsDienstenUnavailable) {
+            logger.warn { "Denied mandate $uuids: machtigingsdiensten could not be loaded" }
+            return emptyList()
         }
-
-        return true
+        val diensten = uuids.mapNotNull { getAuthenticationMachtingDienst(it) }
+        if (diensten.isEmpty() && authenticationMachtingsDienstConfig.resourceUrl != null) {
+            if (authenticationMachtingsDienstConfig.allowUnknownDiensten) {
+                return null
+            }
+            logger.warn { "Denied mandate $uuids: no configured machtigingsdienst matches" }
+            return emptyList()
+        }
+        return diensten.flatMap(types).ifEmpty { null }
     }
 
     companion object {

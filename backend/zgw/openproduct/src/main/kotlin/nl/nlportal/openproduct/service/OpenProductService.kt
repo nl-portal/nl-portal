@@ -1262,7 +1262,11 @@ class OpenProductService(
                     ObjectSearchParameter("status", nl.nlportal.zgw.objectenapi.domain.Comparator.EQUAL_TO, "open"),
                 )
 
-            authenticationMachtigingsDienstService.taakTypes(authentication)?.let {
+            val mandateTaakTypes = authenticationMachtigingsDienstService.taakTypes(authentication)
+            if (mandateTaakTypes?.isEmpty() == true) {
+                return emptyList()
+            }
+            mandateTaakTypes?.let {
                 objectSearchParameters.add(ObjectSearchParameter("eigenaar", Comparator.IN_LIST, it.joinToString("|")))
             }
 

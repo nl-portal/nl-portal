@@ -11,6 +11,13 @@ zaaktypen en taaktypen die daarbij horen, en toont alleen die zaken en taken.
 * Een gebruiker ziet alleen zaken en taken van die typen. Een lege lijst betekent: geen beperking voor dat soort.
 * Bevat de claim de `all-machtiging-uuid`, dan geldt er geen beperking.
 * De beperking geldt alleen voor ondernemers (inloggen met KvK-nummer). Voor inwoners verandert er niets.
+* Staat geen van de diensten uit het token in de configuratie, dan ziet de gebruiker geen zaken en taken. Gebruik
+  `all-machtiging-uuid` voor een dienst die alles mag zien, of `allow-unknown-diensten` om onbekende diensten geen
+  beperking te geven.
+* Kan `resource-url` niet worden geladen, dan ziet elke gebruiker met een machtiging geen zaken en taken. De log bevat
+  dan `Could not load json from`.
+* Bij zaken van een product of thema ziet de gebruiker alleen de zaaktypen die zowel bij het product of thema horen als
+  door de dienst zijn toegestaan.
 
 {% hint style="info" %}
 Beschikbaar in een toekomstige versie van NL Portal: een dienst kan ook producttypen beperken. De ondernemer ziet dan
@@ -27,6 +34,7 @@ De properties staan onder `nl-portal.authentication.machtingsdienst` (met de sch
 |---|---|---|---|
 | `resource-url` | `NLPORTAL_AUTHENTICATION_MACHTINGSDIENST_RESOURCEURL` | | Locatie van een JSON-bestand met de diensten, bijvoorbeeld `file:/config/machtigingsdiensten.json` of `classpath:machtigingsdiensten.json`. |
 | `all-machtiging-uuid` | `NLPORTAL_AUTHENTICATION_MACHTINGSDIENST_ALLMACHTIGINGUUID` | | UUID van de dienst die alles mag zien. |
+| `allow-unknown-diensten` | `NLPORTAL_AUTHENTICATION_MACHTINGSDIENST_ALLOWUNKNOWNDIENSTEN` | `false` | Bij `true` geldt geen beperking voor een gebruiker van wie geen enkele dienst uit het token in de configuratie staat (het gedrag van vóór 4.0.2). Geldt niet als `resource-url` niet kan worden geladen. |
 | `configurations` | `NLPORTAL_AUTHENTICATION_MACHTINGSDIENST_CONFIGURATIONS_<n>_...` | leeg | (toekomstige versie) Diensten direct in de configuratie, als alternatief voor `resource-url`. Worden samengevoegd met de diensten uit `resource-url`. |
 
 Een dienst heeft de velden `uuid`, `naam`, `zaakTypes` (UUID's van zaaktypen) en `taakTypes` (waarden van het veld
