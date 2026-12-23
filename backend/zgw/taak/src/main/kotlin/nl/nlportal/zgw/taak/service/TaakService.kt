@@ -185,6 +185,11 @@ open class TaakService(
         status: TaakStatus?,
         title: String?,
     ): ResultPage<ObjectsApiObject<T>> {
+        val mandateTaakTypes = authenticationMachtigingsDienstService.taakTypes(authentication)
+        if (mandateTaakTypes?.isEmpty() == true) {
+            return ResultPage(count = 0, results = emptyList())
+        }
+
         val objectSearchParameters = mutableListOf<ObjectSearchParameter>()
 
         objectSearchParameters.addAll(getUserSearchParameters(authentication))
@@ -219,7 +224,7 @@ open class TaakService(
             )
         }
 
-        authenticationMachtigingsDienstService.taakTypes(authentication)?.let {
+        mandateTaakTypes?.let {
             objectSearchParameters.add(ObjectSearchParameter("eigenaar", Comparator.IN_LIST, it.joinToString("|")))
         }
 

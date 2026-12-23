@@ -38,8 +38,10 @@ import org.springframework.boot.test.context.SpringBootTest
 import org.springframework.test.context.DynamicPropertyRegistry
 import org.springframework.test.context.DynamicPropertySource
 import java.net.URI
+import java.util.concurrent.CopyOnWriteArrayList
 import nl.nlportal.core.util.Mapper
 import org.junit.jupiter.api.Assertions.assertEquals
+import org.junit.jupiter.api.Assertions.assertFalse
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.springframework.boot.test.autoconfigure.graphql.tester.AutoConfigureHttpGraphQlTester
 import org.springframework.graphql.test.tester.HttpGraphQlTester
@@ -97,8 +99,11 @@ internal class ProductQueryIT(
         }
     }
 
+    private val zakenSearchBodies = CopyOnWriteArrayList<String>()
+
     @BeforeEach
     internal fun setUp() {
+        zakenSearchBodies.clear()
         setupMockServer()
         url = server?.url("/").toString()
         objectsApiClientConfig.properties.url = URI(url)
@@ -156,6 +161,9 @@ internal class ProductQueryIT(
                 .get()
 
         assertEquals("Lopende zaak", responseBody.requiredAt("/0/omschrijving")?.textValue())
+        assertEquals(1, zakenSearchBodies.size)
+        assertTrue(zakenSearchBodies[0].contains("7d9cd6c2-8147-46f2-9ae9-c67e8213c300"))
+        assertTrue(zakenSearchBodies[0].contains("7d9cd6c2-8147-46f2-9ae9-c67e8213c301"))
     }
 
     @Test
@@ -175,6 +183,9 @@ internal class ProductQueryIT(
                 .get()
 
         assertEquals("Lopende zaak", responseBody.requiredAt("/0/omschrijving")?.textValue())
+        assertEquals(1, zakenSearchBodies.size)
+        assertTrue(zakenSearchBodies[0].contains("7d9cd6c2-8147-46f2-9ae9-c67e8213c300"))
+        assertFalse(zakenSearchBodies[0].contains("7d9cd6c2-8147-46f2-9ae9-c67e8213c301"))
     }
 
     @Test
@@ -462,6 +473,7 @@ internal class ProductQueryIT(
                                 }
                             }
                             "POST /zaken/api/v1/zaken/_zoek" -> {
+                                zakenSearchBodies.add(request.body.readUtf8())
                                 TestHelper.mockResponseFromFile("/product/data/get-zaken.json")
                             }
                             "POST /api/v2/objects" -> {

@@ -33,6 +33,7 @@ import okhttp3.mockwebserver.MockWebServer
 import okhttp3.mockwebserver.RecordedRequest
 import org.junit.jupiter.api.AfterEach
 import org.junit.jupiter.api.Assertions.assertEquals
+import org.junit.jupiter.api.Assertions.assertFalse
 import org.junit.jupiter.api.BeforeEach
 import org.junit.jupiter.api.Tag
 import org.junit.jupiter.api.Test
@@ -222,6 +223,39 @@ internal class TaakQueryV2IT(
         assertEquals("2023-09-20T18:25:43.524", responseBody.get("verloopdatum")?.textValue())
         assertEquals("http://localhost:8010/api/v2/objects/4e40fb4c-a29a-4e48-944b-c34a1ff6c8f4", responseBody.requiredAt("/portaalformulier/formulier/value")?.textValue())
         assertEquals("Jan", responseBody.requiredAt("/portaalformulier/data/voornaam")?.textValue())
+    }
+
+    @Test
+    @WithBedrijfUser(
+        kvkNummer = "14127293",
+        machtigingsDienst = "0781d1a1-0000-0000-0000-00000000ffff",
+    )
+    fun `should get no tasks for bedrijf with unknown machtigingsdienst`() {
+        val responseBody =
+            httpGraphQlTester
+                .document(getTakenPayloadV2)
+                .execute()
+                .errors()
+                .verify()
+                .path("getTakenV2")
+                .entity(JsonNode::class.java)
+                .get()
+
+        assertEquals(0, responseBody.get("totalElements")?.intValue())
+        assertEquals(0, responseBody.get("content")?.size())
+    }
+
+    @Test
+    @WithBedrijfUser(
+        kvkNummer = "14127293",
+        machtigingsDienst = "0781d1a1-0000-0000-0000-00000000ffff",
+    )
+    fun `should deny task by id for bedrijf with unknown machtigingsdienst`() {
+        httpGraphQlTester
+            .document(getTaakByIdPayloadV2Bedrijf)
+            .execute()
+            .errors()
+            .satisfy { errors -> assertFalse(errors.isEmpty()) }
     }
 
     @Test

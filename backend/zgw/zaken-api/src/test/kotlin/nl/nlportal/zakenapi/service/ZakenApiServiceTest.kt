@@ -32,6 +32,8 @@ import org.mockito.Mock
 import org.mockito.MockitoAnnotations
 import org.mockito.kotlin.any
 import org.mockito.kotlin.doReturn
+import org.mockito.kotlin.never
+import org.mockito.kotlin.verify
 import org.mockito.kotlin.whenever
 import org.mockito.kotlin.wheneverBlocking
 import org.springframework.core.io.buffer.DataBuffer
@@ -222,6 +224,18 @@ class ZakenApiServiceTest {
                 .wrap(bytes),
         )
     }
+
+    @Test
+    fun `getZaken returns an empty page without calling the Zaken API when the mandate is denied`() =
+        runTest {
+            whenever(authenticationMachtigingsDienstService.zaakTypes(authentication)).thenReturn(emptyList())
+
+            val zaakPage = zakenApiService.getZaken(page = 1, authentication = authentication)
+
+            assertEquals(0, zaakPage.totalElements)
+            assertTrue(zaakPage.content.isEmpty())
+            verify(zakenApiClient, never()).zoeken()
+        }
 
     companion object {
         private const val TEST_TEXT_FILE = "src/test/resources/config/data/example-text-file.txt"

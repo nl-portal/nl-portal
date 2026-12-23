@@ -99,6 +99,10 @@
         * [Backend Libraries](release-notes/3.1.x/3.1.5/backend-libraries.md)
         * [Frontend Libraries](release-notes/3.1.x/3.1.5/frontend-libraries.md)
         * [App](release-notes/3.1.x/3.1.5/app.md)
+    * 3.1.6
+        * [Backend Libraries](release-notes/3.1.x/3.1.6/backend-libraries.md)
+        * [Frontend Libraries](release-notes/3.1.x/3.1.6/frontend-libraries.md)
+        * [App](release-notes/3.1.x/3.1.6/app.md)
 
 ## Contributing to NL portal
 

@@ -59,6 +59,11 @@ class ZakenApiService(
         omschrijving: String? = null,
         identificatieContains: String? = null,
     ): ZaakPage {
+        val mandateZaakTypes = authenticationMachtigingsDienstService.zaakTypes(authentication)
+        if (mandateZaakTypes?.isEmpty() == true) {
+            return ZaakPage(number = page, size = pageSize ?: 20, content = emptyList(), totalElements = 0)
+        }
+
         val request =
             zakenApiClient.zoeken()
                 .search()
@@ -84,7 +89,7 @@ class ZakenApiService(
             request.ofOmschrijving(it)
         }
 
-        authenticationMachtigingsDienstService.zaakTypes(authentication)?.let {
+        mandateZaakTypes?.let {
             request.ofZaakTypes(it)
         }
 
