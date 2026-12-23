@@ -83,6 +83,7 @@ export * from "./contexts/RouterContext";
 export { default as NotificationContext } from "./contexts/NotificationContext";
 export * from "./contexts/NotificationContext";
 
+export * from "./utils/get-breadcrumb-matches";
 export * from "./utils/person-data";
 export * from "./utils/parse-config";
 export * from "./utils/verify-config";
