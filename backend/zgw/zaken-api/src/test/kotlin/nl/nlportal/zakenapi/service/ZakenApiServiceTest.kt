@@ -45,6 +45,15 @@ import org.mockito.kotlin.doReturn
 import org.mockito.kotlin.whenever
 import org.springframework.core.io.buffer.DataBuffer
 import org.springframework.core.io.buffer.DefaultDataBufferFactory
+import nl.nlportal.zakenapi.client.request.SearchZaken
+import nl.nlportal.zakenapi.domain.ResultPage
+import org.junit.jupiter.api.Assertions.assertEquals
+import org.junit.jupiter.api.Assertions.assertTrue
+import org.mockito.kotlin.mock
+import org.mockito.kotlin.never
+import org.mockito.kotlin.verify
+import org.mockito.kotlin.wheneverBlocking
+import java.util.UUID
 
 class ZakenApiServiceTest {
     @Mock(answer = Answers.RETURNS_DEEP_STUBS)
@@ -150,6 +159,69 @@ class ZakenApiServiceTest {
             assertNull(content)
         }
 
+    @Test
+    fun `getZaken returns an empty page without calling the Zaken API when the mandate is denied`() =
+        runTest {
+            whenever(authenticationMachtigingsDienstService.zaakTypes(authentication)).thenReturn(emptyList())
+
+            val zaakPage = zakenApiService.getZaken(page = 1, authentication = authentication)
+
+            assertEquals(0, zaakPage.totalElements)
+            assertTrue(zaakPage.content.isEmpty())
+            verify(zakenApiClient, never()).zoeken()
+        }
+
+    @Test
+    fun `getZaken requests only the zaaktypes the mandate allows`() =
+        runTest {
+            val search = mockSearch()
+            whenever(authenticationMachtigingsDienstService.zaakTypes(authentication)).thenReturn(listOf(ZAAKTYPE_X))
+
+            zakenApiService.getZaken(page = 1, authentication = authentication, zaakTypeUUIDs = listOf(ZAAKTYPE_X, ZAAKTYPE_Y))
+
+            verify(search).ofZaakTypes(listOf(ZAAKTYPE_X))
+        }
+
+    @Test
+    fun `getZaken returns an empty page when no requested zaaktype is allowed`() =
+        runTest {
+            whenever(authenticationMachtigingsDienstService.zaakTypes(authentication)).thenReturn(listOf(ZAAKTYPE_X))
+
+            val zaakPage = zakenApiService.getZaken(page = 1, authentication = authentication, zaakTypeUUIDs = listOf(ZAAKTYPE_Y))
+
+            assertEquals(0, zaakPage.totalElements)
+            verify(zakenApiClient, never()).zoeken()
+        }
+
+    @Test
+    fun `getZaken requests all given zaaktypes without a mandate`() =
+        runTest {
+            val search = mockSearch()
+            whenever(authenticationMachtigingsDienstService.zaakTypes(authentication)).thenReturn(null)
+
+            zakenApiService.getZaken(page = 1, authentication = authentication, zaakTypeUUIDs = listOf(ZAAKTYPE_X, ZAAKTYPE_Y))
+
+            verify(search).ofZaakTypes(listOf(ZAAKTYPE_X, ZAAKTYPE_Y))
+        }
+
+    @Test
+    fun `getZaken requests the mandate zaaktypes when no zaaktypes are given`() =
+        runTest {
+            val search = mockSearch()
+            whenever(authenticationMachtigingsDienstService.zaakTypes(authentication)).thenReturn(listOf(ZAAKTYPE_X))
+
+            zakenApiService.getZaken(page = 1, authentication = authentication)
+
+            verify(search).ofZaakTypes(listOf(ZAAKTYPE_X))
+        }
+
+    private fun mockSearch(): SearchZaken {
+        val search = mock<SearchZaken>(defaultAnswer = Answers.RETURNS_SELF)
+        whenever(zakenApiClient.zoeken().search()).thenReturn(search)
+        wheneverBlocking { search.retrieve() }.thenReturn(ResultPage(count = 0, results = emptyList()))
+        return search
+    }
+
     private fun getTestFileContent(): Flow<DataBuffer> {
         val bytes =
             File(TEST_TEXT_FILE)
@@ -164,5 +236,7 @@ class ZakenApiServiceTest {
     companion object {
         private const val TEST_TEXT_FILE = "src/test/resources/config/data/example-text-file.txt"
         private const val TEST_TEXT_FILE_CONTENT = "Test file content"
+        private val ZAAKTYPE_X = UUID.fromString("496f51fd-ccdb-406e-805a-e7602ae78a2b")
+        private val ZAAKTYPE_Y = UUID.fromString("744ca059-f412-49d4-8963-5800e4afd486")
     }
 }
