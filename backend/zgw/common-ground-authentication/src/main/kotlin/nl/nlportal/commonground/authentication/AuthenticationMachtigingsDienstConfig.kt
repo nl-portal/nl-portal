@@ -22,4 +22,5 @@ import java.util.UUID
 data class AuthenticationMachtigingsDienstConfig(
     val resourceUrl: String? = null,
     val allMachtigingUuid: UUID? = null,
+    val allowUnknownDiensten: Boolean = false,
 )

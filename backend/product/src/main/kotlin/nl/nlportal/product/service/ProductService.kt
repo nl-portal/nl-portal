@@ -184,7 +184,7 @@ class ProductService(
         }
 
         if (zaakTypes.isNotEmpty()) {
-            request.ofZaakTypes(zaakTypes.toList())
+            request.ofZaakTypes(authenticationMachtigingsDienstService.filterAllowedZaakTypes(authentication, zaakTypes.toList()))
         }
 
         return request
@@ -382,7 +382,11 @@ class ProductService(
                 ObjectSearchParameter("status", Comparator.EQUAL_TO, "open"),
             )
 
-        authenticationMachtigingsDienstService.taakTypes(authentication)?.let {
+        val mandateTaakTypes = authenticationMachtigingsDienstService.taakTypes(authentication)
+        if (mandateTaakTypes?.isEmpty() == true) {
+            return emptyList()
+        }
+        mandateTaakTypes?.let {
             objectSearchParameters.add(ObjectSearchParameter("eigenaar", Comparator.IN_LIST, it.joinToString("|")))
         }
 
