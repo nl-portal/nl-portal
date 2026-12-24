@@ -58,10 +58,13 @@
 ## Release notes
 
 * [Release notes](release-notes/release-notes.md)
-    * [4.0.0](release-notes/4.0.0/release-notes.md)
-    * [4.0.1](release-notes/4.0.1/release-notes.md)
-    * [4.0.2](release-notes/4.0.2/release-notes.md)
-    * [4.1.0](release-notes/4.1.0/release-notes.md)
+* [4.0.0](release-notes/4.0.0/README.md)
+    * [Migratie-instructies](release-notes/4.0.0/migrations.md)
+* [4.0.1](release-notes/4.0.1/README.md)
+* [4.0.2](release-notes/4.0.2/README.md)
+    * [Migratie-instructies](release-notes/4.0.2/migrations.md)
+* [4.1.0](release-notes/4.1.0/README.md)
+    * [Migratie-instructies](release-notes/4.1.0/migrations.md)
 
 ## Support
 
