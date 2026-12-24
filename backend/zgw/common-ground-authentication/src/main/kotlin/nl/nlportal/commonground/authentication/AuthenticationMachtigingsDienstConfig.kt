@@ -22,6 +22,7 @@ import java.util.UUID
 data class AuthenticationMachtigingsDienstConfig(
     var resourceUrl: String? = null,
     var allMachtigingUuid: UUID? = null,
+    var allowUnknownDiensten: Boolean = false,
     var configurations: List<AuthenticationMachtigingsDienst> = emptyList(),
 ) {
     fun getMachtigingsDienstListFromConfiguration(): List<AuthenticationMachtigingsDienst> = configurations
