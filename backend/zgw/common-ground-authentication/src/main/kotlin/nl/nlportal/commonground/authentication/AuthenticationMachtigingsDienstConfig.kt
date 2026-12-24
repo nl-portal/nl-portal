@@ -23,6 +23,7 @@ data class AuthenticationMachtigingsDienstConfig(
     @Deprecated("Will be removed in the 5.0.0 release, use the configurations in application.yaml or in environment variables")
     var resourceUrl: String? = null,
     var allMachtigingUuid: UUID? = null,
+    var allowUnknownDiensten: Boolean = false,
     var configurations: List<AuthenticationMachtigingsDienst> = emptyList(),
 ) {
     fun getMachtigingsDienstListFromConfiguration(): List<AuthenticationMachtigingsDienst> = configurations

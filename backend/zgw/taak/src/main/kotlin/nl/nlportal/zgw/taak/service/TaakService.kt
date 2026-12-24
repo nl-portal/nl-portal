@@ -29,6 +29,7 @@ import nl.nlportal.zgw.objectenapi.domain.UpdateObjectsApiObjectRequest
 import nl.nlportal.zgw.taak.autoconfigure.TaakConfig.TaakConfigProperties
 import nl.nlportal.zgw.taak.domain.TaakIdentificatie
 import nl.nlportal.zgw.taak.domain.TaakObjectV2
+import nl.nlportal.zgw.taak.domain.TaakSoort
 import nl.nlportal.zgw.taak.domain.TaakStatus
 import nl.nlportal.zgw.taak.domain.TaakV2
 import nl.nlportal.zgw.taak.graphql.TaakPageV2
@@ -126,6 +127,11 @@ open class TaakService(
         return submittedTask
     }
 
+    /**
+     * Completes an open form task (`portaalformulier`) of the caller and stores the submission.
+     * Other kinds of tasks are completed elsewhere: `ogonebetaling` by the payment provider's postsale,
+     * `url` by the back office.
+     */
     suspend fun submitTaakV2(
         authentication: CommonGroundAuthentication,
         id: UUID,
@@ -139,6 +145,12 @@ open class TaakService(
             throw ResponseStatusException(
                 HttpStatus.BAD_REQUEST,
                 String.format("Status is niet open, taak [%s] kan niet afgerond worden", id),
+            )
+        }
+        if (objectsApiTask.record.data.soort != TaakSoort.PORTAALFORMULIER) {
+            throw ResponseStatusException(
+                HttpStatus.BAD_REQUEST,
+                "Taak $id is geen formuliertaak en kan niet ingediend worden",
             )
         }
 
@@ -177,6 +189,11 @@ open class TaakService(
         status: TaakStatus?,
         title: String?,
     ): ResultPage<ObjectsApiObject<T>> {
+        val mandateTaakTypes = authenticationMachtigingsDienstService.taakTypes(authentication)
+        if (mandateTaakTypes?.isEmpty() == true) {
+            return ResultPage(count = 0, results = emptyList())
+        }
+
         val objectSearchParameters = mutableListOf<ObjectSearchParameter>()
 
         objectSearchParameters.addAll(getUserSearchParameters(authentication))
@@ -211,7 +228,7 @@ open class TaakService(
             )
         }
 
-        authenticationMachtigingsDienstService.taakTypes(authentication)?.let {
+        mandateTaakTypes?.let {
             objectSearchParameters.add(ObjectSearchParameter("eigenaar", Comparator.IN_LIST, it.joinToString("|")))
         }
 
