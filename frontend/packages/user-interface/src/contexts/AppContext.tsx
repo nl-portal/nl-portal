@@ -15,9 +15,10 @@
  */
 import {
   ApiContext,
-  GetOpenProductHoofdThemasByProductenDocument,
-  GetOpenProductHoofdThemasByProductenQuery,
+  GetOpenProductHoofdThemasDocument,
+  GetOpenProductHoofdThemasQuery,
   GetUnopenedBerichtenCountDocument,
+  GetUnopenedVtbBerichtenCountDocument,
 } from "@nl-portal/nl-portal-api";
 import { useQuery } from "@apollo/client/react";
 import {
@@ -32,16 +33,17 @@ import {
 import { useLocation, useNavigationType } from "react-router";
 import { stringToSlug } from "../utils/string-to-slug";
 import RouterContext from "./RouterContext";
+import type { Themes as ThemeConfig } from "../interfaces/themes";
 import UserContext from "./UserContext";
 import FullscreenSkeleton from "../components/FullscreenSkeleton";
 import {
   Features,
+  isBerichtenEnabled,
   loadFrontendConfig,
   applyFrontendTheme,
 } from "../utils/frontend-config";
 
-type Themes =
-  GetOpenProductHoofdThemasByProductenQuery["getOpenProductHoofdThemasByProducten"];
+type Themes = GetOpenProductHoofdThemasQuery["getOpenProductHoofdThemas"];
 
 interface AppContextType {
   history: string[];
@@ -54,11 +56,12 @@ interface AppContextType {
 
 const AppContext = createContext<AppContextType>({} as AppContextType);
 
-interface MessagesProviderProps {
+interface AppProviderProps {
   children: ReactNode;
+  themeConfig?: ThemeConfig;
 }
 
-export const AppProvider = ({ children }: MessagesProviderProps) => {
+export const AppProvider = ({ children, themeConfig }: AppProviderProps) => {
   const location = useLocation();
   const navType = useNavigationType();
   const [firstLoad, setFirstLoad] = useState(true);
@@ -102,45 +105,71 @@ export const AppProvider = ({ children }: MessagesProviderProps) => {
     loading: loadingThemes,
     refetch: refetchThemes,
     data: themesData,
-  } = useQuery(GetOpenProductHoofdThemasByProductenDocument, {
+  } = useQuery(GetOpenProductHoofdThemasDocument, {
     skip: !features?.toggles.openProductEnabled,
   });
 
   const themes: Themes = useMemo(
-    () => themesData?.getOpenProductHoofdThemasByProducten ?? [],
-    [themesData],
+    () =>
+      themesData?.getOpenProductHoofdThemas.filter(
+        (theme) =>
+          theme.hasProducts ||
+          themeConfig?.[stringToSlug(theme.naam)]?.alwaysShow,
+      ) ?? [],
+    [themesData, themeConfig],
   );
 
   useEffect(() => {
-    if (!themesData) return;
+    if (!themesData && !themeConfig) return;
 
     const activeThemes = themes.map((theme) => stringToSlug(theme.naam)) || [];
 
     const newNavigationItems = initNavigationItems.map((group) =>
       group.filter(
-        (item) => !item.themeSlug || activeThemes.includes(item.themeSlug),
+        (item) =>
+          !item.themeSlug ||
+          themeConfig?.[item.themeSlug]?.alwaysShow ||
+          activeThemes.includes(item.themeSlug),
       ),
     );
 
     updateNavigationItems(newNavigationItems);
-  }, [themesData, initNavigationItems, themes]);
+  }, [themesData, initNavigationItems, themes, themeConfig]);
 
-  const { refetch: refetchMessages, data: messagesData } = useQuery(
+  const berichtenEnabled = isBerichtenEnabled(features);
+  const vtbBerichtenEnabled = features?.toggles.vtbBerichtenEnabled;
+  const countEnabled = features?.toggles.messageCountEnabled;
+  const messageCountOptions = {
+    pollInterval: features?.properties?.messageCountPollingInterval || 30000,
+    fetchPolicy: "cache-and-network",
+    skipPollAttempt: () => {
+      return !document.hasFocus();
+    },
+  } as const;
+
+  const { refetch: refetchBerichtenCount, data: berichtenData } = useQuery(
     GetUnopenedBerichtenCountDocument,
     {
-      pollInterval: features?.properties?.messageCountPollingInterval || 30000,
-      fetchPolicy: "cache-and-network",
-      skip: !features?.toggles.messageCountEnabled,
-      skipPollAttempt: () => {
-        return !document.hasFocus();
-      },
+      ...messageCountOptions,
+      skip: !countEnabled || !berichtenEnabled || vtbBerichtenEnabled,
     },
   );
 
-  const messagesCount = useMemo(
-    () => messagesData?.getUnopenedBerichtenCount || 0,
-    [messagesData],
+  const { refetch: refetchVtbCount, data: vtbData } = useQuery(
+    GetUnopenedVtbBerichtenCountDocument,
+    {
+      ...messageCountOptions,
+      skip: !countEnabled || !berichtenEnabled || !vtbBerichtenEnabled,
+    },
   );
+
+  const messagesCount = useMemo(() => {
+    if (!countEnabled || !berichtenEnabled) return 0;
+
+    return vtbBerichtenEnabled
+      ? (vtbData?.getUnopenedVTBBerichtenCount ?? 0)
+      : (berichtenData?.getUnopenedBerichtenCount ?? 0);
+  }, [vtbBerichtenEnabled, berichtenData, vtbData]);
 
   const loading = loadingConfig || loadingThemes || loadingUser;
 
@@ -164,7 +193,9 @@ export const AppProvider = ({ children }: MessagesProviderProps) => {
         themes,
         messagesCount,
         refetchThemes,
-        refetchMessages,
+        refetchMessages: vtbBerichtenEnabled
+          ? refetchVtbCount
+          : refetchBerichtenCount,
       }}
     >
       {children}

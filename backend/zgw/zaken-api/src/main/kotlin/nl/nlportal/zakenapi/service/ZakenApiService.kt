@@ -60,6 +60,17 @@ class ZakenApiService(
         identificatieContains: String? = null,
         zaakTypeUUIDs: List<UUID> = emptyList(),
     ): ZaakPage {
+        val mandateZaakTypes = authenticationMachtigingsDienstService.zaakTypes(authentication)
+        val zaakTypeFilter =
+            when {
+                mandateZaakTypes == null -> zaakTypeUUIDs
+                zaakTypeUUIDs.isEmpty() -> mandateZaakTypes
+                else -> zaakTypeUUIDs.filter { it in mandateZaakTypes }
+            }
+        if (mandateZaakTypes != null && zaakTypeFilter.isEmpty()) {
+            return ZaakPage(number = page, size = pageSize ?: 20, content = emptyList(), totalElements = 0)
+        }
+
         val request =
             zakenApiClient
                 .zoeken()
@@ -86,18 +97,12 @@ class ZakenApiService(
             request.ofOmschrijving(it)
         }
 
-        // collect all zaaktype uuids
-        val zaakTypeUUIDFilter = zaakTypeUUIDs.toMutableSet()
-        authenticationMachtigingsDienstService.zaakTypes(authentication)?.let {
-            zaakTypeUUIDFilter.addAll(it)
-        }
-
         if (zakenApiConfigProperties.zaakTypesIdsExcluded.isNotEmpty()) {
             request.notInZaakTypes(zakenApiConfigProperties.zaakTypesIdsExcluded)
         }
 
-        if (zaakTypeUUIDFilter.isNotEmpty()) {
-            request.ofZaakTypes(zaakTypeUUIDFilter.toList())
+        if (zaakTypeFilter.isNotEmpty()) {
+            request.ofZaakTypes(zaakTypeFilter.distinct())
         }
 
         return request.retrieve().let {

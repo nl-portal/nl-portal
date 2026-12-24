@@ -15,6 +15,7 @@
  */
 package nl.nlportal.product.domain
 
+import com.fasterxml.jackson.annotation.JsonIgnore
 import com.fasterxml.jackson.annotation.JsonProperty
 import tools.jackson.databind.node.ObjectNode
 import java.time.LocalDateTime
@@ -38,6 +39,10 @@ class Product(
     val zaken: List<UUID>,
     val documenten: List<String>,
 ) {
+    @get:JsonIgnore
+    val uuid: UUID
+        get() = requireNotNull(id) { "Product has no id" }
+
     companion object {
         fun fromObjectsApiProduct(objectsApiTask: ObjectsApiObject<Product>): Product {
             objectsApiTask.record.data.id = objectsApiTask.uuid

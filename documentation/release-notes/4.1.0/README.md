@@ -9,7 +9,7 @@ De volgende functionaliteiten zijn nieuw toegevoegd:
 * **Prefill voor acties van Open Product.**  
   Een actie kan een formulier openen dat is voorgevuld met gegevens uit het product. NL Portal maakt daarvoor een prefill-object in de Objecten API (`nl-portal.config.openproduct.properties.prefill.type-url`). Zie [Producten](../../functionaliteiten/producten.md).
 * **Machtigingsdienst: producttypen en diensten in de configuratie.**  
-  Een dienst kan nu ook producttypen beperken (`productTypes`): de ondernemer ziet dan alleen producten, thema's en hoofdthema's van die producttypen. Diensten kunnen ook direct in de configuratie staan (`nl-portal.authentication.machtingsdienst.configurations`), naast of in plaats van `resource-url`. Zie [Machtigingsdienst](../../functionaliteiten/integraties-en-bouwstenen/machtigingsdienst.md).
+  Een dienst kan nu ook producttypen beperken (`productTypes`): de ondernemer ziet dan alleen producten, thema's en hoofdthema's van die producttypen. Diensten kunnen ook direct in de configuratie staan (`nl-portal.authentication.machtingsdienst.configurations`), naast of in plaats van `resource-url`. Staat geen van de diensten uit het token in de configuratie, dan ziet de ondernemer ook geen producten en thema's, net als bij zaken en taken sinds 4.0.2. Zie [Machtigingsdienst](../../functionaliteiten/integraties-en-bouwstenen/machtigingsdienst.md).
 * **Aantal taken in het voorbeeld instelbaar.**  
   `nl-portal.frontend.properties.overview-current-tasks-preview-length` (standaard `5`) bepaalt het aantal taken op de overzichtspagina en de themapagina's. De themapagina's gebruiken ook `overview-current-cases-preview-length` voor het aantal zaken. Zie [Frontend-features](../../configuratie/frontend-features.md#eigenschappen).
 * **Form.io wordt pas geladen als een taakformulier opent.**
@@ -50,14 +50,7 @@ De volgende bugs zijn opgelost
 
 ## Migratie-instructies
 
-**[ADDRESS BEFORE RELEASE, nl-portal-issues#187] Uploads naar meer dan één Documenten API.**  
-Heb je meer dan één configuratie onder `nl-portal.config.documentenapis.properties.configurations` en moeten uploads naar een andere configuratie dan `default-document-api`, zet dan op die `portalFileUpload` componenten de eigenschap `documentapi` op de naam van de configuratie. Zie [Documenten uploaden](../../functionaliteiten/taken.md#documenten-uploaden).
-
-**[ADDRESS BEFORE RELEASE, nl-portal-issues#188] Maatwerk op de Machtigingsdienst.**  
-Pas aanroepen aan naar `getAuthenticationMachtingsDienst`, `hasMachtingsDienst` en `authenticationMachtingsDiensten`.
-
-**Frontend: `OIDC_AUTHORITY_URL` instellen (aanbevolen).**  
-`OIDC_URL` en `OIDC_REALM` werken nog, maar zijn deprecated. Vervang ze in de configuratie van de frontend door `OIDC_AUTHORITY_URL` met de volledige issuer-URL. Voor Keycloak is dat `<OIDC_URL>/realms/<OIDC_REALM>`, bijvoorbeeld `https://keycloak.example.com/realms/nl-portal`. Gebruik je een eigen `config.js`, pas dan `window.OIDC_URL` en `window.OIDC_REALM` op dezelfde manier aan.
+Zie [Migratie-instructies](migrations.md).
 
 ## Bekende problemen
 

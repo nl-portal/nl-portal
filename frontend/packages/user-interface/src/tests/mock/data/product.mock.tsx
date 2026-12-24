@@ -13,11 +13,11 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-import { QUERY_GET_OPEN_PRODUCT_HOOFD_THEMAS_BY_PRODUCTEN } from "@nl-portal/nl-portal-api";
+import { GetOpenProductHoofdThemasDocument } from "@nl-portal/nl-portal-api";
 
 export const getProduct = {
   request: {
-    query: QUERY_GET_OPEN_PRODUCT_HOOFD_THEMAS_BY_PRODUCTEN,
+    query: GetOpenProductHoofdThemasDocument,
     variables: {},
   },
   result: {
@@ -26,16 +26,19 @@ export const getProduct = {
         {
           uuid: "41f71c2e-9e0c-4a1b-8d39-709669b256c2",
           naam: "Belastingzaken",
+          hasProducts: true,
           __typename: "OpenProductThema",
         },
         {
           uuid: "b95cfbf6-8578-410b-b108-a42fd20af843",
           naam: "Parkeren",
+          hasProducts: true,
           __typename: "OpenProductThema",
         },
         {
           uuid: "1a25f58c-8e7b-425f-b466-7e6f8ca1268b",
           naam: "Hoofdthema",
+          hasProducts: true,
           __typename: "OpenProductThema",
         },
       ],

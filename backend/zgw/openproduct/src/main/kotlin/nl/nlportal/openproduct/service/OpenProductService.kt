@@ -117,7 +117,11 @@ class OpenProductService(
                 searchVariables.addAll(extraSearchVariables)
             }
 
-            authenticationMachtigingsDienstService.productTypes(authentication)?.let {
+            val mandateProductTypes = authenticationMachtigingsDienstService.productTypes(authentication)
+            if (mandateProductTypes?.isEmpty() == true) {
+                return ResultPage(count = 0, results = emptyList())
+            }
+            mandateProductTypes?.let {
                 searchVariables.add(OpenProductThemasFilters.PRODUCTTYPEN_UUID_IN to it.joinToString(","))
             }
 
@@ -138,12 +142,30 @@ class OpenProductService(
      */
     suspend fun getHoofdThemas(
         authentication: CommonGroundAuthentication,
-    ): List<OpenProductThema> =
-        getThemas(
-            authentication = authentication,
-            pageNumber = 1,
-            pageSize = 999,
-        ).results.filter { it.hoofdThema == null }
+        checkHasProducts: Boolean? = null,
+    ): List<OpenProductThema> {
+        val themas =
+            getThemas(
+                authentication = authentication,
+                pageNumber = 1,
+                pageSize = 999,
+            ).results.filter {
+                it.hoofdThema == null
+            }
+
+        themas.forEach { thema ->
+            val producten =
+                getProducten(
+                    authentication = authentication,
+                    pageNumber = 1,
+                    pageSize = 100,
+                    themaUUID = thema.uuid,
+                )
+
+            thema.hasProducts = producten.count > 0
+        }
+        return themas
+    }
 
     /**
      * Get published hoofd themas based of the products of the authenticated user
@@ -791,6 +813,7 @@ class OpenProductService(
         productTypeId: String? = null,
         productTypeCodes: List<String>? = null,
         productTypeIds: List<UUID>? = null,
+        themaUUID: UUID? = null,
     ): ResultPage<OpenProductProduct> {
         val searchVariables =
             mutableListOf(
@@ -821,14 +844,22 @@ class OpenProductService(
             searchVariables.add(OpenProductProductenFilters.PRODUCTTYPE_UUID to it)
         }
 
+        val mandateProductTypes = authenticationMachtigingsDienstService.productTypes(authentication)
         val allowedProductTypes =
             authenticationMachtigingsDienstService.filterAllowedProductTypes(
                 authentication = authentication,
                 productTypeUUIDs = productTypeIds,
             )
+        if (mandateProductTypes != null && allowedProductTypes.isEmpty()) {
+            return ResultPage(count = 0, results = emptyList())
+        }
 
         if (allowedProductTypes.isNotEmpty()) {
             searchVariables.add(OpenProductProductenFilters.PRODUCTTYPE_UUID_IN to allowedProductTypes.joinToString(","))
+        }
+
+        themaUUID?.let {
+            searchVariables.add(OpenProductProductenFilters.THEMA_UUID to it.toString())
         }
 
         return openProductClient.path<Producten>().get(
