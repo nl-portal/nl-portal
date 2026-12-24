@@ -1,0 +1,21 @@
+{
+  "count": 1,
+  "next": null,
+  "previous": null,
+  "results": [
+    {
+      "uuid": "5c2aee07-1703-417a-aad5-e796fc352b32",
+      "naam": "prefill-actie",
+      "url": "https://openformulieren-zgw.test.denhaag.nl/bericht-of-antwoord-voor-de-directeur-gemeentebelastingen",
+      "producttype_uuid": "dee273e9-2aa8-40ae-84b7-cb7da3c075ba",
+      "type": "formulier",
+      "mapping": {
+        "variabelen": {
+          "product": {
+            "pid": "$.uuid"
+          }
+        }
+      }
+    }
+  ]
+}
