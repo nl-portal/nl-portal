@@ -28,6 +28,7 @@ import okhttp3.mockwebserver.MockWebServer
 import okhttp3.mockwebserver.RecordedRequest
 import org.junit.jupiter.api.AfterAll
 import org.junit.jupiter.api.Assertions.assertEquals
+import org.junit.jupiter.api.Assertions.assertFalse
 import org.junit.jupiter.api.BeforeAll
 import org.junit.jupiter.api.BeforeEach
 import org.junit.jupiter.api.Test
@@ -702,6 +703,59 @@ internal class ZaakQueryIT(
         assertEquals("Eerste status", responseBody.requiredAt("/statussen/0/omschrijving")?.stringValue())
         assertEquals("Derde status", responseBody.requiredAt("/statussen/2/omschrijving")?.stringValue())
         assertEquals("klantportaal", responseBody.requiredAt("/besluiten/0/identificatie")?.stringValue())
+    }
+
+    @Test
+    @WithBedrijfUser(
+        kvkNummer = "123",
+        machtigingsDienst = "0781d1a1-0000-0000-0000-00000000ffff",
+    )
+    fun getZakenBedrijfMetOnbekendeMachtigingsDienst() {
+        val query =
+            """
+            query {
+                getZaken(page: 1) {
+                    totalElements
+                    content {
+                        uuid
+                    }
+                }
+            }
+            """.trimIndent()
+        val responseBody =
+            httpGraphQlTester
+                .document(query)
+                .execute()
+                .errors()
+                .verify()
+                .path("getZaken")
+                .entity(JsonNode::class.java)
+                .get()
+
+        assertEquals(0, responseBody.requiredAt("/totalElements")?.intValue())
+        assertEquals(0, responseBody.requiredAt("/content")?.size())
+    }
+
+    @Test
+    @WithBedrijfUser(
+        kvkNummer = "123",
+        machtigingsDienst = "0781d1a1-0000-0000-0000-00000000ffff",
+    )
+    fun getZaakWithOnbekendeMachtigingsDienst() {
+        val query =
+            """
+            query {
+                getZaak(id: "5d479908-fbb7-49c2-98c9-9afecf8de79a") {
+                    uuid
+                }
+            }
+            """.trimIndent()
+
+        httpGraphQlTester
+            .document(query)
+            .execute()
+            .errors()
+            .satisfy { errors -> assertFalse(errors.isEmpty()) }
     }
 
     @Test

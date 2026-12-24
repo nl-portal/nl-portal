@@ -25,6 +25,7 @@ import okhttp3.mockwebserver.MockWebServer
 import okhttp3.mockwebserver.RecordedRequest
 import org.junit.jupiter.api.AfterEach
 import org.junit.jupiter.api.Assertions.assertEquals
+import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.BeforeEach
 import org.junit.jupiter.api.Tag
 import org.junit.jupiter.api.Test
@@ -36,6 +37,7 @@ import org.springframework.boot.test.context.SpringBootTest
 import org.springframework.boot.webtestclient.autoconfigure.AutoConfigureWebTestClient
 import org.springframework.graphql.test.tester.HttpGraphQlTester
 import tools.jackson.databind.JsonNode
+import java.util.concurrent.CopyOnWriteArrayList
 
 @SpringBootTest
 @AutoConfigureHttpGraphQlTester
@@ -93,13 +95,38 @@ internal class TaakMutationV2IT(
             .errors()
     }
 
+    @Test
+    @WithBurgerUser("569312863")
+    fun `should not submit url Taak`() {
+        assertSubmitRejected(URL_TAAK_ID)
+    }
+
+    @Test
+    @WithBurgerUser("569312863")
+    fun `should not submit ogonebetaling Taak`() {
+        assertSubmitRejected(OGONEBETALING_TAAK_ID)
+    }
+
+    private fun assertSubmitRejected(taakId: String) {
+        httpGraphQlTester
+            .document(updateTaakPayloadV2.replace(FORM_TAAK_ID, taakId))
+            .execute()
+            .errors()
+            .satisfy { assertTrue(it.isNotEmpty()) }
+
+        assertTrue(receivedRequests.any { it == "GET /api/v2/objects/$taakId" })
+        assertTrue(receivedRequests.none { it.startsWith("PUT ") || it.startsWith("PATCH ") })
+    }
+
     fun setupMockObjectsApiServer() {
+        receivedRequests.clear()
         val dispatcher: Dispatcher =
             object : Dispatcher() {
                 @Throws(InterruptedException::class)
                 override fun dispatch(request: RecordedRequest): MockResponse {
                     val path = request.path?.substringBefore('?')
                     val queryParams = request.path?.substringAfter('?')?.split('&') ?: emptyList()
+                    receivedRequests.add(request.method + " " + path)
                     val response =
                         when (request.method + " " + path) {
                             "GET /api/v2/objects" -> {
@@ -120,6 +147,14 @@ internal class TaakMutationV2IT(
                                 TestHelper.mockResponseFromFile("/data/put-objectsapi-task-response-v2.json")
                             }
 
+                            "GET /api/v2/objects/$URL_TAAK_ID" -> {
+                                TestHelper.mockResponseFromFile("/data/get-url-taskv2.json")
+                            }
+
+                            "GET /api/v2/objects/$OGONEBETALING_TAAK_ID" -> {
+                                TestHelper.mockResponseFromFile("/data/get-ogonebetaling-taskv2.json")
+                            }
+
                             else -> {
                                 MockResponse().setResponseCode(404)
                             }
@@ -128,5 +163,13 @@ internal class TaakMutationV2IT(
                 }
             }
         server.dispatcher = dispatcher
+    }
+
+    private val receivedRequests = CopyOnWriteArrayList<String>()
+
+    companion object {
+        private const val FORM_TAAK_ID = "58fad5ab-dc2f-11ec-9075-f22a405ce708"
+        private const val URL_TAAK_ID = "58fad5ab-dc2f-11ec-9075-f22a405ce709"
+        private const val OGONEBETALING_TAAK_ID = "58fad5ab-dc2f-11ec-9075-f22a405ce710"
     }
 }
