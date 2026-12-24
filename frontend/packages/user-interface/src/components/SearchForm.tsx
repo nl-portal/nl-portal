@@ -85,7 +85,7 @@ const SearchForm = ({
               <FormattedMessage id={errorTranslationId} />
             </FormFieldErrorMessage>
           )}
-          <Button type="submit">
+          <Button type="submit" purpose="primary">
             <FormattedMessage id={`searchForm.${translationId}.searchButton`} />
           </Button>
         </div>
