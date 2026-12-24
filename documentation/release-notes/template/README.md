@@ -21,7 +21,7 @@ Er zijn geen deprecations
 
 ## Migratie-instructies
 
-Er zijn geen migratie-instructies
+Zie [Migratie-instructies](migrations.md).
 
 ## Bekende problemen
 
@@ -32,4 +32,6 @@ Checklist bij de release (verwijder dit blok in de release notes):
 - Vervang in documentation/ elke aanduiding "Beschikbaar in een toekomstige versie van NL Portal." en
   "(toekomstige versie)" van functionaliteit in deze release door "Beschikbaar vanaf NL Portal x.x.x.".
   Zie bijdragen/documentatie-schrijven.md.
+- Geen migratie-instructies? Verwijder migrations.md en de regel in SUMMARY.md, en zet onder
+  Migratie-instructies: "Er is geen migratie nodig.".
 -->
