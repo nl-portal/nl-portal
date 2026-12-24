@@ -118,7 +118,11 @@ class OpenProductService(
                 searchVariables.addAll(extraSearchVariables)
             }
 
-            authenticationMachtigingsDienstService.productTypes(authentication)?.let {
+            val mandateProductTypes = authenticationMachtigingsDienstService.productTypes(authentication)
+            if (mandateProductTypes?.isEmpty() == true) {
+                return ResultPage(count = 0, results = emptyList())
+            }
+            mandateProductTypes?.let {
                 searchVariables.add(OpenProductThemasFilters.PRODUCTTYPEN_UUID_IN to it.joinToString(","))
             }
 
@@ -841,11 +845,15 @@ class OpenProductService(
             searchVariables.add(OpenProductProductenFilters.PRODUCTTYPE_UUID to it)
         }
 
+        val mandateProductTypes = authenticationMachtigingsDienstService.productTypes(authentication)
         val allowedProductTypes =
             authenticationMachtigingsDienstService.filterAllowedProductTypes(
                 authentication = authentication,
                 productTypeUUIDs = productTypeIds,
             )
+        if (mandateProductTypes != null && allowedProductTypes.isEmpty()) {
+            return ResultPage(count = 0, results = emptyList())
+        }
 
         if (allowedProductTypes.isNotEmpty()) {
             searchVariables.add(OpenProductProductenFilters.PRODUCTTYPE_UUID_IN to allowedProductTypes.joinToString(","))
