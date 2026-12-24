@@ -12,7 +12,7 @@ Schrijf in het Nederlands. Documenteer functionaliteit in dezelfde pull request 
 | Over NL Portal | `over-nl-portal/` | Wat NL Portal is, architectuur, open source, impressies. |
 | Functionaliteiten | `functionaliteiten/` | Eén pagina per functionaliteit. Bouwstenen en koppelingen staan in `functionaliteiten/integraties-en-bouwstenen/`. |
 | Configuratie | `configuratie/` | Opzetten, deployen en de basisconfiguratie die nodig is om NL Portal te draaien. |
-| Release notes | `release-notes/` | Eén pagina per versie in `release-notes/<versie>/`, op basis van `release-notes/template/release-notes.md`. |
+| Release notes | `release-notes/` | Een map per versie, `release-notes/<versie>/`, met de pagina's van die versie, zoals `release-notes.md` (op basis van `release-notes/template/release-notes.md`) en `migrations.md`. |
 | Support | `support/` | Community, support en best practices. |
 | Product management | `product-management/` | Governance en roadmap. |
 | Bijdragen | `bijdragen/` | Werkwijze voor bijdragers. |
@@ -96,7 +96,7 @@ Laat de toelichting weg als de kop genoeg zegt.
 
 Migratie-instructies volgen hetzelfde patroon, als alinea zonder inspringing.
 
-Zet een nieuwe versie als subpagina onder Release notes in `SUMMARY.md`.
+Zet een nieuwe versie in `SUMMARY.md` onder de groep Release notes: een regel `* <versie>` zonder link, met de pagina's van die versie als subpagina's. De URL wordt dan `/release-notes/<versie>/release-notes`.
 
 ## Inhoudsopgave
 
@@ -107,7 +107,6 @@ cd documentation
 bash check_summary.sh
 ```
 
-Het script meldt pagina's die niet in `SUMMARY.md` staan, met een regel die je kunt overnemen. Een groep in de
-inhoudsopgave heeft altijd een eigen pagina (bijvoorbeeld een `README.md` in de map).
+Het script meldt pagina's die niet in `SUMMARY.md` staan, met een regel die je kunt overnemen.
 
 Gebruik relatieve links tussen pagina's (`../configuratie/keycloak.md`), zodat ze in elke GitBook-ruimte werken.
