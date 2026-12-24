@@ -25,7 +25,7 @@ export const getBreadcrumbMatches = (matches: UIMatch[]) => {
     if (!handle?.label) return false;
 
     // An index route can match its parent's path with a trailing slash.
-    const path = match.pathname.replace(/\/+$/, "");
+    const path = match.pathname.replace(/\/$/, "");
     if (path === previousPath) return false;
 
     previousPath = path;
