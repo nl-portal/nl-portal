@@ -34,8 +34,8 @@ class DocumentApisTest(
 
     @Test
     fun `exampleorg documentapi should resolve to localhost config`() {
-        assertEquals("https://example.org/documenten/api/v1", documentApisConfig.properties.getConfig("example").url)
-        assertEquals("e09b8bc5-5831-4618-ab28-111111111111", documentApisConfig.properties.getConfig("example").secret)
+        assertEquals("https://example-documentapi.org/documenten/api/v1", documentApisConfig.properties.getConfig("example-documentapi").url)
+        assertEquals("e09b8bc5-5831-4618-ab28-111111111111", documentApisConfig.properties.getConfig("example-documentapi").secret)
     }
 
     @Test
@@ -51,9 +51,9 @@ class DocumentApisTest(
     @Test
     fun `exampleorg url should resolve to example`() {
         assertEquals(
-            "example",
+            "example-documentapi",
             documentApisConfig.properties.getConfigForDocumentUrl(
-                "https://example.org/documenten/api/v1/adsf/api/v1/werwer/5f1e2695-8b68-448q",
+                "https://example-documentapi.org/documenten/api/v1/adsf/api/v1/werwer/5f1e2695-8b68-448q",
             ),
         )
     }
