@@ -20,10 +20,10 @@ export const nlPortalButton = {
       <button
         ref="button"
         type="${ctx.component.action === "submit" ? "submit" : "button"}"
-        class="denhaag-button"
+        class="nl-button nl-button--primary${ctx.disabled ? " nl-button--disabled" : ""}"
         ${ctx.disabled ? "disabled" : ""}
       >
-        <span class="denhaag-button__label">
+        <span class="nl-button__label">
           ${escape(ctx.t(ctx.component.label || ""))}
         </span>
       </button>
