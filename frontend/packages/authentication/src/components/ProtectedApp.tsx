@@ -113,7 +113,7 @@ export const ProtectedApp = ({
                   children: intl.formatMessage({
                     id: "auth.inactive.logout",
                   }),
-                  variant: "secondary-action",
+                  purpose: "secondary",
                   onClick: () => {
                     auth.signoutRedirect();
                   },
@@ -122,7 +122,7 @@ export const ProtectedApp = ({
                   children: intl.formatMessage({
                     id: "auth.inactive.stayLoggedIn",
                   }),
-                  variant: "primary-action",
+                  purpose: "primary",
                   onClick: () => {
                     setShowLogoutWarning(false);
                     toggle();

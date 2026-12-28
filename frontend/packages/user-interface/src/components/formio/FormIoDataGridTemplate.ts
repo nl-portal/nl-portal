@@ -59,7 +59,7 @@ export const nlPortalDataGrid = {
             <button
               ref="${datagridKey}-removeRow"
               type="button"
-              class="denhaag-button denhaag-button--danger removeRow"
+              class="nl-button nl-button--primary nl-button--negative removeRow"
               aria-label="${removeLabel}">
               ${removeLabel}
             </button>
@@ -98,7 +98,7 @@ export const nlPortalDataGrid = {
             <button
               ref="${datagridKey}-addRow"
               type="button"
-              class="denhaag-button denhaag-button--primary addRow"
+              class="nl-button nl-button--primary addRow"
               aria-label="${addLabel}">
               ${addLabel}
             </button>
@@ -113,7 +113,7 @@ export const nlPortalDataGrid = {
             <button
               ref="${datagridKey}-addRow"
               type="button"
-              class="denhaag-button denhaag-button--primary addRow"
+              class="nl-button nl-button--primary addRow"
               aria-label="${addLabel}">
               ${addLabel}
             </button>
