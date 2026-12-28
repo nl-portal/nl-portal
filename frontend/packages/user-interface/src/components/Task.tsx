@@ -62,14 +62,22 @@ const Task = ({ task, openInContext }: Props) => {
     switch (task.soort) {
       case TaakSoort.Portaalformulier: {
         return (
-          <ButtonLink href={taskUrl} onClick={handleClick}>
+          <ButtonLink
+            appearance="primary-action-button"
+            href={taskUrl}
+            onClick={handleClick}
+          >
             <FormattedMessage id="task.portaalformulier.button" />
           </ButtonLink>
         );
       }
       case TaakSoort.Url: {
         return (
-          <ButtonLink href={taskUrl} target="_blank">
+          <ButtonLink
+            appearance="primary-action-button"
+            href={taskUrl}
+            target="_blank"
+          >
             <ChevronRightIcon />
           </ButtonLink>
         );
@@ -83,8 +91,9 @@ const Task = ({ task, openInContext }: Props) => {
 
           return (
             <Button
+              purpose="primary"
               onClick={() => startPayment(paymentRequestPayload)}
-              disabled={loading}
+              htmlDisabled={loading}
             >
               <FormattedMessage id="task.ogonebetaling.button" />
             </Button>
