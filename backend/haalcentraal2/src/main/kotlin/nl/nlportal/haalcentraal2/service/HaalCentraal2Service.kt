@@ -16,6 +16,8 @@
 package nl.nlportal.haalcentraal2.service
 
 import io.github.oshai.kotlinlogging.KotlinLogging
+import java.time.LocalDate
+import java.time.format.DateTimeFormatter
 import nl.nlportal.commonground.authentication.BurgerAuthentication
 import nl.nlportal.commonground.authentication.CommonGroundAuthentication
 import nl.nlportal.haalcentraal2.autoconfiguration.HaalCentraal2ModuleConfiguration.HaalCentraal2ConfigurationProperties
@@ -28,8 +30,7 @@ import nl.nlportal.haalcentraal2.domain.bewoning.BewoningenApiResponse
 import nl.nlportal.haalcentraal2.domain.brp.AanduidingNaamGebruikBrpNaam
 import nl.nlportal.haalcentraal2.domain.brp.BrpApiRequest
 import nl.nlportal.haalcentraal2.domain.brp.BrpPersoon
-import java.time.LocalDate
-import java.time.format.DateTimeFormatter
+import org.springframework.web.server.ResponseStatusException
 
 class HaalCentraal2Service(
     val haalCentraal2ConfigurationProperties: HaalCentraal2ConfigurationProperties,
@@ -62,7 +63,7 @@ class HaalCentraal2Service(
         adresseerbaarObjectIdentificatie: String,
     ): BewoningenApiResponse? =
         try {
-            if (authentication is BurgerAuthentication) {
+            if (authentication is BurgerAuthentication && haalCentraal2ConfigurationProperties.bewoningApiUrl.isNotEmpty()) {
                 val bewoningenApiRequest =
                     BewoningenApiRequest(
                         type = "BewoningMetPeildatum",
@@ -71,10 +72,10 @@ class HaalCentraal2Service(
                     )
                 haalCentraal2BewoningClient.path<Bewoningen>().post(bewoningenApiRequest, authentication)
             } else {
-                logger.warn { "Authentication is not supported" }
+                logger.warn { "Authentication is not supported or bewoning url is not set" }
                 null
             }
-        } catch (ex: Exception) {
+        } catch (ex: ResponseStatusException) {
             logger.error(ex) { "Something went wrong with 'getBewoningen' - error: ${ex.message}" }
             null
         }
