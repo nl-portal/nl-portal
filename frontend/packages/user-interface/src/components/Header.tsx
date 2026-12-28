@@ -19,7 +19,7 @@ import {
   HeaderProps as HeaderComponentProps,
 } from "@gemeente-denhaag/header";
 import { LocaleContext } from "@nl-portal/nl-portal-localization";
-import { UIMatch, useMatches } from "react-router";
+import { useMatches } from "react-router";
 import { useIntl } from "react-intl";
 import { useLogout } from "@nl-portal/nl-portal-authentication";
 import AppContext from "../contexts/AppContext";
@@ -27,6 +27,7 @@ import PortalLink from "./PortalLink";
 import RouterContext from "../contexts/RouterContext";
 import UserContext from "../contexts/UserContext";
 import { Paths } from "../interfaces/paths";
+import { getBreadcrumbMatches } from "../utils/get-breadcrumb-matches";
 
 type HeaderProps = {
   logo?: AnchorHTMLAttributes<HTMLAnchorElement>;
@@ -42,24 +43,12 @@ const Header = ({ logo, paths }: HeaderProps) => {
   const { username, usernameVolmacht } = useContext(UserContext);
   const intl = useIntl();
 
-  const matches = useMatches() as UIMatch<unknown, { label?: string }>[];
+  const matches = useMatches();
   const breadcrumbs = useMemo(() => {
-    const list = matches
-      .filter((item) => {
-        const array = item.id?.split("-");
-        return (
-          (array?.length === 1 || array?.[array.length - 1] !== "0") &&
-          item.handle?.label
-        );
-      })
-      .map((item) => {
-        return {
-          href: item.pathname,
-          label: intl.formatMessage({
-            id: item.handle?.label,
-          }),
-        };
-      });
+    const list = getBreadcrumbMatches(matches).map(({ pathname, handle }) => ({
+      href: pathname,
+      label: intl.formatMessage({ id: handle.label }),
+    }));
     return { navigationPath: list, Link: PortalLink };
   }, [matches, intl]);
 

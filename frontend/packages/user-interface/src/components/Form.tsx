@@ -94,12 +94,12 @@ export const Form = ({
       {(!hideSubmit || onCancel) && (
         <div className="utrecht-button-group">
           {!hideSubmit && (
-            <Button type="submit" disabled={loading}>
+            <Button type="submit" purpose="primary" htmlDisabled={loading}>
               <FormattedMessage id={submitTranslationId || `form.submit`} />
             </Button>
           )}
           {onCancel && (
-            <Button variant="secondary-action" onClick={onCancel}>
+            <Button purpose="secondary" onClick={onCancel}>
               <FormattedMessage id={cancelTranslationId || `form.cancel`} />
             </Button>
           )}
