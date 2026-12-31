@@ -13,9 +13,39 @@ De pagina's voor producten neem je op in een eigen frontend-app, zie
 * **Themapagina**: per thema de producten, en een voorbeeld van de taken en zaken bij die producten.
 * **Productpagina**: de gegevens van het product, de taken,
   de zaken, de documenten en de acties.
-* **Acties**: per producttype kunnen acties zijn vastgelegd. Een actie met een DMN-tabel wordt geëvalueerd met gegevens
+* **Acties**: per producttype kunnen acties zijn vastgelegd. 
+* **DMN actie** Een actie met het type `dmn` kan een DMN-tabel wordt geëvalueerd met gegevens
   uit het product; de uitkomst bepaalt welke knoppen of links de gebruiker ziet, bijvoorbeeld een link naar een
   formulier om het product te verlengen.
+  *example mapping*:
+  ```
+  mapping": {
+        "static": [
+          {
+            "name": "formulieren",
+            "value": "https://openformulieren-zgw.test.denhaag.nl",
+            "classType": "String"
+          }
+        ],
+        "product": [
+          {
+            "name": "pid",
+            "regex": "$.uuid",
+            "classType": "String"
+          },
+          {
+            "name": "geldigheideinddatum",
+            "regex": "$.eind_datum",
+            "classType": "String"
+          },
+          {
+            "name": "aantaluren",
+            "regex": "$.verbruiksobject.uren",
+            "classType": "String"
+          }
+        ]
+      }
+  ```
 
 Een gebruiker ziet alleen producten waarvan hij eigenaar is (BSN, KvK-nummer of vestigingsnummer). NL Portal toont
 alleen gepubliceerde thema's en producttypen.
@@ -23,10 +53,20 @@ alleen gepubliceerde thema's en producttypen.
 {% hint style="info" %}
 Beschikbaar in een toekomstige versie van NL Portal:
 
-* **Prefill**: een actie kan een formulier openen dat is voorgevuld met gegevens uit het product. NL Portal maakt
+* **Prefill**: een actie met type `formulier` kan een formulier openen dat is voorgevuld met gegevens uit het product. NL Portal maakt
   daarvoor een prefill-object in de [Objecten API](integraties-en-bouwstenen/objecten-api.md) en stuurt de gebruiker
   naar de URL van de actie met `?initial_data_reference=<objectId>`. Het formulier (bijvoorbeeld Open Formulieren) haalt
   de gegevens daarna op.
+  *example mapping*:
+  ```
+  "mapping": {
+        "variabelen": {
+          "product": {
+            "pid": "$.uuid"
+          }
+        }
+      }
+  ```
 * **Machtigingsdienst**: is de [Machtigingsdienst](integraties-en-bouwstenen/machtigingsdienst.md) ingesteld met
   producttypen, dan ziet een ondernemer alleen producten, thema's en hoofdthema's van die producttypen.
 {% endhint %}
