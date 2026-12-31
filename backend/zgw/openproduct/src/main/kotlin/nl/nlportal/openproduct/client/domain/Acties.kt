@@ -32,13 +32,14 @@ data class OpenProductActie(
     @JsonProperty("producttype_uuid")
     val productTypeUuid: UUID? = null,
     val type: OpenProductActieType? = OpenProductActieType.DMN,
+    val method: OpenProductActieApiMethodType? = OpenProductActieApiMethodType.BLANK,
     @JsonTypeInfo(include = JsonTypeInfo.As.EXTERNAL_PROPERTY, property = "type", use = JsonTypeInfo.Id.NAME)
     @JsonSubTypes(
         Type(OpenProductActieDmnMapping::class, name = "dmn"),
         Type(OpenProductActieFormMapping::class, name = "formulier"),
         Type(OpenProductActieApiMapping::class, name = "api"),
     )
-    val mapping: OpenProductActieMapping? = null,
+    val mapping: OpenProductActieMapping? = OpenProductActieDmnMapping(),
 )
 
 data class OpenProductActieDmnMappingVariable(
@@ -117,25 +118,36 @@ enum class OpenProductActieType(
     override fun toString() = this.value
 }
 
+enum class OpenProductActieApiMethodType(
+    @JsonValue val method: String,
+) {
+    GET("get"),
+    POST("post"),
+    BLANK(""),
+    ;
+
+    override fun toString() = this.method
+}
+
 interface OpenProductActieMapping
 
 @JsonIgnoreProperties(ignoreUnknown = true)
 @JsonInclude(JsonInclude.Include.NON_NULL)
 data class OpenProductActieDmnMapping(
     val static: List<OpenProductActieDmnMappingVariable>? = null,
-    val product: List<OpenProductActieDmnMappingVariable>,
+    val product: List<OpenProductActieDmnMappingVariable>? = emptyList(),
 ) : OpenProductActieMapping
 
 @JsonIgnoreProperties(ignoreUnknown = true)
 @JsonInclude(JsonInclude.Include.NON_NULL)
 data class OpenProductActieFormMapping(
-    val variabelen: OpenProductActieFormApiVariable,
+    val variabelen: OpenProductActieFormApiVariable? = null,
 ) : OpenProductActieMapping
 
 @JsonIgnoreProperties(ignoreUnknown = true)
 @JsonInclude(JsonInclude.Include.NON_NULL)
 data class OpenProductActieApiMapping(
-    val variabelen: OpenProductActieFormApiVariable,
+    val variabelen: OpenProductActieFormApiVariable? = null,
 ) : OpenProductActieMapping
 
 enum class OpenProductActiesFilters(

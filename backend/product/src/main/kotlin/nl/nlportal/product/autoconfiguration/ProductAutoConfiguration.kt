@@ -83,10 +83,12 @@ class ProductAutoConfiguration {
         havingValue = "true",
     )
     fun dmnService(
+        objectsApiClient: ObjectsApiClient,
         dmnClient: DmnClient,
         productService: ProductService,
     ): DmnService =
         DmnService(
+            objectsApiClient = objectsApiClient,
             dmnClient = dmnClient,
             productService = productService,
         )

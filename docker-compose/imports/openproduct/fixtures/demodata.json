@@ -703,6 +703,7 @@
       "naam": "api-actie",
       "producttype": 1,
       "type": "api",
+      "method": "post",
       "direct_url": "http://dummy/api",
       "mapping": {
         "variabelen": {

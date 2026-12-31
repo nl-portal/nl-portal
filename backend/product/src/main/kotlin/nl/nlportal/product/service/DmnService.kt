@@ -35,6 +35,7 @@ import java.util.UUID
 
 @Deprecated("Use instead openproduct functionality")
 class DmnService(
+    val objectsApiClient: ObjectsApiClient,
     val dmnClient: DmnClient,
     val productService: ProductService,
 ) {

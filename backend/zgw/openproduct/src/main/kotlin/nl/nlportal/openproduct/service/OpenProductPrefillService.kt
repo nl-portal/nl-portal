@@ -86,7 +86,7 @@ class OpenProductPrefillService(
         prefillData[PRODUCT_UUID] = productId.toString()
         val prefillMapping = actie.mapping as? OpenProductActieFormMapping
 
-        if (prefillMapping != null) {
+        if (prefillMapping?.variabelen != null) {
             prefillData.putAll(
                 mapPrefillVariables(
                     variables = prefillMapping.variabelen.product,

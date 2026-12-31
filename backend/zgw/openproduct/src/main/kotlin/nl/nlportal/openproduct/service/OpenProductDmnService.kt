@@ -123,7 +123,7 @@ class OpenProductDmnService(
             if (dmnMapping != null) {
                 variablesMapping.putAll(
                     mapActieMappingVariables(
-                        actieMappingVariables = dmnMapping.product,
+                        actieMappingVariables = dmnMapping.product!!,
                         source = Mapper.get().writeValueAsString(product),
                     ),
                 )
@@ -153,7 +153,7 @@ class OpenProductDmnService(
                     url = actie.url,
                     dmnRequest = dmnRequest,
                 ).filter { it.isNotEmpty() }
-        } catch (ex: ResponseStatusException) {
+        } catch (ex: Exception) {
             logger.warn { "Problem with getting decision: ${ex.message}" }
         }
         return emptyList()
