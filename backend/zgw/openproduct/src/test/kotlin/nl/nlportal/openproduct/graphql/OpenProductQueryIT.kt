@@ -264,6 +264,7 @@ class OpenProductQueryIT(
                 @Throws(InterruptedException::class)
                 override fun dispatch(request: RecordedRequest): MockResponse {
                     val path = request.path?.substringBefore('?')
+                    val queryParams = request.path?.substringAfter('?')?.split('&') ?: emptyList()
                     val response =
                         when (request.method + " " + path) {
                             "GET /producten/694242af-d906-470b-b7e1-eb3527886854" -> {
@@ -299,7 +300,11 @@ class OpenProductQueryIT(
                             }
 
                             "GET /acties" -> {
-                                TestHelper.mockResponseFromFile("/config/data/get-acties.json")
+                                if (queryParams.any { it.contains("type=dmn") }) {
+                                    TestHelper.mockResponseFromFile("/config/data/get-acties-dmn.json")
+                                } else {
+                                    TestHelper.mockResponseFromFile("/config/data/get-acties.json")
+                                }
                             }
 
                             "GET /enkelvoudiginformatieobjecten/${KNOWN_DOC_ID}" -> {

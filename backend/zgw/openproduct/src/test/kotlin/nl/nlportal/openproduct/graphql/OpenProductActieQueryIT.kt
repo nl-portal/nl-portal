@@ -156,7 +156,7 @@ class OpenProductActieQueryIT(
                 .get()
 
         assertEquals("f9d7f166-bcea-4448-a984-4e717e558458", responseBody.requiredAt("/objectId")?.stringValue())
-        assertEquals("http://localhost:9000/engine-rest/decision-definition/key/alg-belastingen", responseBody.requiredAt("/formulierUrl")?.stringValue())
+        assertEquals("https://openformulieren-zgw.test.denhaag.nl/bericht-of-antwoord-voor-de-directeur-gemeentebelastingen", responseBody.requiredAt("/formulierUrl")?.stringValue())
     }
 
     @Test
@@ -178,6 +178,7 @@ class OpenProductActieQueryIT(
                 @Throws(InterruptedException::class)
                 override fun dispatch(request: RecordedRequest): MockResponse {
                     val path = request.path?.substringBefore('?')
+                    val queryParams = request.path?.substringAfter('?')?.split('&') ?: emptyList()
                     val response =
                         when (request.method + " " + path) {
                             "GET /acties/2435b986-7742-4cef-91f2-e1162c2f19c9" -> {
@@ -185,7 +186,11 @@ class OpenProductActieQueryIT(
                             }
 
                             "GET /acties" -> {
-                                TestHelper.mockResponseFromFile("/config/data/get-acties.json")
+                                if (queryParams.any { it.contains("type=formulier") }) {
+                                    TestHelper.mockResponseFromFile("/config/data/get-acties-prefill.json")
+                                } else {
+                                    TestHelper.mockResponseFromFile("/config/data/get-acties.json")
+                                }
                             }
 
                             "GET /producten/694242af-d906-470b-b7e1-eb3527886854" -> {
